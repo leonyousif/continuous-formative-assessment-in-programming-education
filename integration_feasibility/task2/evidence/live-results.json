@@ -1,0 +1,161 @@
+{
+  "executed_at_utc": "2026-10-27T04:57:52.975033+00:00",
+  "cases": [
+    {
+      "case": "publish_A_waiting",
+      "outcome": "pass",
+      "detail": {
+        "reference": "7ac6dc7e10992fd19ab35333",
+        "state": "waiting",
+        "idempotent": false,
+        "binding": "a1_main",
+        "verified_at_utc": "2026-10-27T04:56:14.021456+00:00"
+      }
+    },
+    {
+      "case": "publish_A_processing",
+      "outcome": "pass",
+      "detail": {
+        "reference": "01e0cce95d7ec78b120c71dd",
+        "state": "processing",
+        "idempotent": false,
+        "binding": "a1_main",
+        "verified_at_utc": "2026-10-27T04:56:24.913660+00:00"
+      }
+    },
+    {
+      "case": "publish_A_available",
+      "outcome": "pass",
+      "detail": {
+        "reference": "d089973690f6b67ef17c2534",
+        "state": "available",
+        "idempotent": false,
+        "binding": "a1_main",
+        "verified_at_utc": "2026-10-27T04:56:35.922099+00:00"
+      }
+    },
+    {
+      "case": "publish_b1_main_available",
+      "outcome": "pass",
+      "detail": {
+        "reference": "c017637efc95c6dc4292a198",
+        "state": "available",
+        "idempotent": false,
+        "binding": "b1_main",
+        "verified_at_utc": "2026-10-27T04:56:46.863118+00:00"
+      }
+    },
+    {
+      "case": "publish_a1_other_available",
+      "outcome": "pass",
+      "detail": {
+        "reference": "e30b24ee87b9b1d5cabaab57",
+        "state": "available",
+        "idempotent": false,
+        "binding": "a1_other",
+        "verified_at_utc": "2026-10-27T04:56:57.851379+00:00"
+      }
+    },
+    {
+      "case": "publish_invalid_other_error",
+      "outcome": "pass",
+      "detail": {
+        "reference": "f3a0c1ab54d79e3b50ee138d",
+        "state": "error",
+        "idempotent": false,
+        "binding": "invalid_other",
+        "verified_at_utc": "2026-10-27T04:57:09.030264+00:00"
+      }
+    },
+    {
+      "case": "same_delivery_is_idempotent",
+      "outcome": "pass",
+      "detail": {
+        "reference": "d089973690f6b67ef17c2534",
+        "state": "available",
+        "idempotent": true,
+        "binding": "a1_main",
+        "verified_at_utc": "2026-10-27T04:57:17.788886+00:00"
+      }
+    },
+    {
+      "case": "student_A_own_feedback",
+      "outcome": "pass",
+      "detail": {
+        "binding": "a1_main",
+        "feedback_visible": true
+      }
+    },
+    {
+      "case": "student_B_own_feedback",
+      "outcome": "pass",
+      "detail": {
+        "binding": "b1_main",
+        "feedback_visible": true
+      }
+    },
+    {
+      "case": "teacher_A_feedback",
+      "outcome": "pass",
+      "detail": {
+        "binding": "a1_main",
+        "feedback_visible": true
+      }
+    },
+    {
+      "case": "teacher_B_feedback",
+      "outcome": "pass",
+      "detail": {
+        "binding": "b1_main",
+        "feedback_visible": true
+      }
+    },
+    {
+      "case": "student_A_denied_B",
+      "outcome": "pass",
+      "detail": "nopermission"
+    },
+    {
+      "case": "student_B_denied_A",
+      "outcome": "pass",
+      "detail": "nopermission"
+    },
+    {
+      "case": "unenrolled_user_denied",
+      "outcome": "pass",
+      "detail": "requireloginerror"
+    },
+    {
+      "case": "anonymous_denied",
+      "outcome": "pass",
+      "detail": "invalidtoken"
+    },
+    {
+      "case": "reject_changed_user_id",
+      "outcome": "pass",
+      "detail": "Identity does not match trusted local Moodle binding"
+    },
+    {
+      "case": "reject_changed_assignment_id",
+      "outcome": "pass",
+      "detail": "Identity does not match trusted local Moodle binding"
+    },
+    {
+      "case": "reject_changed_attempt_number",
+      "outcome": "pass",
+      "detail": "Identity does not match trusted local Moodle binding"
+    },
+    {
+      "case": "reject_changed_modified_at",
+      "outcome": "pass",
+      "detail": "Identity does not match trusted local Moodle binding"
+    },
+    {
+      "case": "reject_live_revision_mismatch",
+      "outcome": "pass",
+      "detail": "Submission identity or revision has changed"
+    }
+  ],
+  "passed": 20,
+  "failed": 0
+}

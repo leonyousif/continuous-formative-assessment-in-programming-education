@@ -1,0 +1,17 @@
+PASS source_fidelity_a1_main
+PASS source_fidelity_b1_main
+PASS source_fidelity_a1_other
+PASS source_fidelity_invalid_other
+PASS student_cannot_write_feedback
+PASS reopen_A_and_submit_revision_2
+PASS new_attempt_waiting
+PASS new_attempt_processing
+PASS lost_observation_then_idempotent_retry
+PASS new_attempt_source_fidelity
+PASS old_attempt_history_source_fidelity
+PASS other_assignment_unchanged
+FAIL same_attempt_content_change_rejected: KeyError: 'attempt_number'
+PASS restored_content_accepts_original_result
+PASS restored_content_source_fidelity
+PASS final_database_snapshot
+Extended cases: 15 passed, 1 failed

@@ -1,0 +1,15 @@
+{
+  "original_source_checksums_unchanged": true,
+  "changed_sources": [],
+  "initial_live": {
+    "passed": 20,
+    "failed": 0
+  },
+  "extended_live": {
+    "passed": 16,
+    "failed": 0
+  },
+  "final_records": 5,
+  "numeric_grades": 0,
+  "python_syntax": "passed"
+}

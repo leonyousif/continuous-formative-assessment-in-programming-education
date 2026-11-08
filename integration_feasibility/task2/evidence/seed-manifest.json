@@ -1,0 +1,82 @@
+{
+    "site": "http:\/\/localhost:8080",
+    "course_id": 2,
+    "bindings": {
+        "a1_main": {
+            "fixture": "a1",
+            "content_hash": "695f2539de49e13ad4254268984d5fc459a51d0039d318cff34a36260e7dc308",
+            "identity": {
+                "course_id": 2,
+                "course_module_id": 2,
+                "assignment_id": 1,
+                "user_id": 3,
+                "submission_id": 1,
+                "attempt_number": 0,
+                "modified_at": 1793076944
+            }
+        },
+        "b1_main": {
+            "fixture": "b1",
+            "content_hash": "650dd4f84a192c2a006fd9ac6fd0f67b4c777f37ff87fbfc22823a0f58ffe52d",
+            "identity": {
+                "course_id": 2,
+                "course_module_id": 2,
+                "assignment_id": 1,
+                "user_id": 4,
+                "submission_id": 2,
+                "attempt_number": 0,
+                "modified_at": 1793076944
+            }
+        },
+        "a1_other": {
+            "fixture": "a1",
+            "content_hash": "695f2539de49e13ad4254268984d5fc459a51d0039d318cff34a36260e7dc308",
+            "identity": {
+                "course_id": 2,
+                "course_module_id": 3,
+                "assignment_id": 2,
+                "user_id": 3,
+                "submission_id": 3,
+                "attempt_number": 0,
+                "modified_at": 1793076944
+            }
+        },
+        "invalid_other": {
+            "fixture": "invalid",
+            "content_hash": "9b55a929a31497dd5633e8b4c1d609a5c87a2934898ac9cf648c5a3808882bd2",
+            "identity": {
+                "course_id": 2,
+                "course_module_id": 3,
+                "assignment_id": 2,
+                "user_id": 4,
+                "submission_id": 4,
+                "attempt_number": 0,
+                "modified_at": 1793076944
+            }
+        }
+    },
+    "users": {
+        "a": {
+            "id": 3,
+            "username": "task2a"
+        },
+        "b": {
+            "id": 4,
+            "username": "task2b"
+        },
+        "teacher": {
+            "id": 5,
+            "username": "task2teacher"
+        },
+        "connector": {
+            "id": 6,
+            "username": "task2connector"
+        },
+        "outsider": {
+            "id": 7,
+            "username": "task2outsider"
+        }
+    },
+    "service_id": 2,
+    "created_at_utc": "2026-10-27T04:55:44+00:00"
+}

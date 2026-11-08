@@ -1,0 +1,39 @@
+{
+  "run_id": "a63174e55fb843dca8a9b4f57fdc40ab",
+  "started_at_utc": "2026-11-06T17:08:48.426998+00:00",
+  "checks": {},
+  "failures": [
+    "Traceback (most recent call last):\n  File \"D:\\compTHESISagy\\integration_feasibility\\revision_ingestion\\scripts\\test_verification.py\", line 391, in run\n    self.simultaneous('concurrent_identical')\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\compTHESISagy\\integration_feasibility\\revision_ingestion\\scripts\\test_verification.py\", line 216, in simultaneous\n    validated = wait_for(lambda: self.markers(folder, 'validated') if len(self.markers(folder, 'validated')) == 2 else None,\n                         'both HTTP requests validated', seconds=20)\n  File \"D:\\compTHESISagy\\integration_feasibility\\revision_ingestion\\scripts\\test_verification.py\", line 42, in wait_for\n    raise AssertionError('Timed out: ' + description)\nAssertionError: Timed out: both HTTP requests validated\n"
+  ],
+  "environment": {
+    "php": "8.3.36",
+    "moodle": "5.2.4 (Build: 20261005)",
+    "dbport": 55433,
+    "lock_factory": "\\core\\lock\\postgres_lock_factory",
+    "database": "PostgreSQL 18.3 on x86_64-windows, compiled by msvc-19.44.35225, 64-bit"
+  },
+  "instrumentation": {
+    "canonical_sha256": "01b11303843c53484c7a9972f5b09f25a1e8cb1e3767d5d3b21aed9bf1b76a4d",
+    "instrumented_sha256": "df05ddcc3a9c1665ab1e26a9a721a4530355ecf377ff8c5264af9e05dd4dec78",
+    "only_runtime_plugin_changed": true,
+    "phases": [
+      "validated before lock",
+      "attempting lock",
+      "locked before row lookup/store"
+    ]
+  },
+  "workers": [
+    {
+      "pid": 6080,
+      "port": 8082
+    },
+    {
+      "pid": 5532,
+      "port": 8083
+    }
+  ],
+  "fixture_restored_exactly": true,
+  "runtime_instrumentation_removed": true,
+  "workers_stopped": true,
+  "finished_at_utc": "2026-11-06T17:09:26.879267+00:00"
+}

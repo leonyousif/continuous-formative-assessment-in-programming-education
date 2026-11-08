@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ruleset xmlns="http://pmd.sourceforge.net/ruleset/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 http://pmd.sourceforge.net/ruleset_2_0_0.xsd" name="majordomo-overlay">
+    <description>Cohort overlay: Zita's bundled ruleset minus disabled rules, plus per-rule property overrides.</description>
+    <rule ref="rulesets/rules.xml">
+        <exclude name="ShortVariable" />
+        <exclude name="UnusedAssignment" />
+        <exclude name="OneDeclarationPerLine" />
+        <exclude name="ForLoopVariableCount" />
+        <exclude name="AvoidReassigningLoopVariables" />
+        <exclude name="UnusedFormalParameter" />
+        <exclude name="CognitiveComplexity" />
+    </rule>
+    <rule ref="rulesets/rules.xml/ShortVariable">
+        <properties>
+            <property name="violationSuppressRegex" value=".*like [ijxyrgb]$" />
+        </properties>
+    </rule>
+    <rule ref="rulesets/rules.xml/UnusedAssignment">
+        <properties>
+            <property name="checkUnusedPrefixIncrement" value="false" />
+            <property name="reportUnusedVariables" value="false" />
+        </properties>
+    </rule>
+    <rule ref="rulesets/rules.xml/OneDeclarationPerLine">
+        <properties>
+            <property name="strictMode" value="false" />
+        </properties>
+    </rule>
+    <rule ref="rulesets/rules.xml/ForLoopVariableCount">
+        <properties>
+            <property name="maximumVariables" value="1" />
+        </properties>
+    </rule>
+    <rule ref="rulesets/rules.xml/AvoidReassigningLoopVariables">
+        <properties>
+            <property name="foreachReassign" value="deny" />
+            <property name="forReassign" value="deny" />
+        </properties>
+    </rule>
+    <rule ref="rulesets/rules.xml/UnusedFormalParameter">
+        <properties>
+            <property name="checkAll" value="false" />
+        </properties>
+    </rule>
+    <rule ref="rulesets/rules.xml/CognitiveComplexity">
+        <properties>
+            <property name="reportLevel" value="10" />
+        </properties>
+    </rule>
+</ruleset>

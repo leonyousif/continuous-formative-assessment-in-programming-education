@@ -1,0 +1,86 @@
+{
+  "a1": {
+    "outcomes": {
+      "pass": 180,
+      "fail": 78,
+      "N/A": 0
+    },
+    "visible_rules": 35,
+    "metrics": {
+      "total_lines": 9,
+      "code_lines": 7,
+      "blank_lines": 1,
+      "comment_lines": 1,
+      "function_count": 2,
+      "class_count": 0,
+      "max_nesting_depth": 1,
+      "variable_declaration_count": 0,
+      "unique_identifiers": 2,
+      "unique_keywords": 6
+    },
+    "zita_exit": 0
+  },
+  "a2": {
+    "outcomes": {
+      "pass": 196,
+      "fail": 62,
+      "N/A": 0
+    },
+    "visible_rules": 36,
+    "metrics": {
+      "total_lines": 14,
+      "code_lines": 12,
+      "blank_lines": 1,
+      "comment_lines": 1,
+      "function_count": 2,
+      "class_count": 0,
+      "max_nesting_depth": 3,
+      "variable_declaration_count": 1,
+      "unique_identifiers": 5,
+      "unique_keywords": 8
+    },
+    "zita_exit": 0
+  },
+  "b1": {
+    "outcomes": {
+      "pass": 179,
+      "fail": 79,
+      "N/A": 0
+    },
+    "visible_rules": 34,
+    "metrics": {
+      "total_lines": 9,
+      "code_lines": 7,
+      "blank_lines": 1,
+      "comment_lines": 1,
+      "function_count": 2,
+      "class_count": 0,
+      "max_nesting_depth": 1,
+      "variable_declaration_count": 0,
+      "unique_identifiers": 2,
+      "unique_keywords": 4
+    },
+    "zita_exit": 0
+  },
+  "invalid": {
+    "outcomes": {
+      "pass": 1,
+      "fail": 2,
+      "N/A": 255
+    },
+    "visible_rules": 1,
+    "metrics": {
+      "total_lines": 5,
+      "code_lines": 3,
+      "blank_lines": 1,
+      "comment_lines": 1,
+      "function_count": 0,
+      "class_count": 0,
+      "max_nesting_depth": 1,
+      "variable_declaration_count": 0,
+      "unique_identifiers": 0,
+      "unique_keywords": 3
+    },
+    "zita_exit": 0
+  }
+}

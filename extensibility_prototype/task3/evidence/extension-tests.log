@@ -1,0 +1,26 @@
+test_data_escaping (test_baseline.BaselineTests.test_data_escaping) ... ok
+test_duplicate_registrations_rejected (test_baseline.BaselineTests.test_duplicate_registrations_rejected) ... ok
+test_error_is_provisional (test_baseline.BaselineTests.test_error_is_provisional) ... ok
+test_extension_failure_is_explicit (test_baseline.BaselineTests.test_extension_failure_is_explicit) ... ok
+test_incompatible_presenter (test_baseline.BaselineTests.test_incompatible_presenter) ... ok
+test_inputs_immutable (test_baseline.BaselineTests.test_inputs_immutable) ... ok
+test_invalid_numeric_values (test_baseline.BaselineTests.test_invalid_numeric_values) ... ok
+test_known_values_and_association (test_baseline.BaselineTests.test_known_values_and_association) ... ok
+test_pending_hides_value (test_baseline.BaselineTests.test_pending_hides_value) ... ok
+test_source_mutation_rejected (test_baseline.BaselineTests.test_source_mutation_rejected) ... ok
+test_versions_rejected (test_baseline.BaselineTests.test_versions_rejected) ... ok
+test_zero_and_missing_are_distinct (test_baseline.BaselineTests.test_zero_and_missing_are_distinct) ... ok
+test_baseline_card_unchanged_with_extension (test_extension.ExtensionTests.test_baseline_card_unchanged_with_extension) ... ok
+test_binding_and_attempt_separation (test_extension.ExtensionTests.test_binding_and_attempt_separation) ... ok
+test_error_cannot_be_promoted (test_extension.ExtensionTests.test_error_cannot_be_promoted) ... ok
+test_extension_does_not_mutate_rules_or_inputs (test_extension.ExtensionTests.test_extension_does_not_mutate_rules_or_inputs) ... ok
+test_extension_presenter_escapes_missing_reason (test_extension.ExtensionTests.test_extension_presenter_escapes_missing_reason) ... ok
+test_fixture_depths_and_provisional_error (test_extension.ExtensionTests.test_fixture_depths_and_provisional_error) ... ok
+test_pending_does_not_invoke_extractor (test_extension.ExtensionTests.test_pending_does_not_invoke_extractor) ... ok
+test_presenter_dispatch_compatibility (test_extension.ExtensionTests.test_presenter_dispatch_compatibility) ... ok
+test_zero_missing_and_invalid_extension_values (test_extension.ExtensionTests.test_zero_missing_and_invalid_extension_values) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.078s
+
+OK

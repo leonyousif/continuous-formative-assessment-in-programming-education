@@ -1,0 +1,17 @@
+test_data_escaping (test_baseline.BaselineTests.test_data_escaping) ... ok
+test_duplicate_registrations_rejected (test_baseline.BaselineTests.test_duplicate_registrations_rejected) ... ok
+test_error_is_provisional (test_baseline.BaselineTests.test_error_is_provisional) ... ok
+test_extension_failure_is_explicit (test_baseline.BaselineTests.test_extension_failure_is_explicit) ... ok
+test_incompatible_presenter (test_baseline.BaselineTests.test_incompatible_presenter) ... ok
+test_inputs_immutable (test_baseline.BaselineTests.test_inputs_immutable) ... ok
+test_invalid_numeric_values (test_baseline.BaselineTests.test_invalid_numeric_values) ... ok
+test_known_values_and_association (test_baseline.BaselineTests.test_known_values_and_association) ... ok
+test_pending_hides_value (test_baseline.BaselineTests.test_pending_hides_value) ... ok
+test_source_mutation_rejected (test_baseline.BaselineTests.test_source_mutation_rejected) ... ok
+test_versions_rejected (test_baseline.BaselineTests.test_versions_rejected) ... ok
+test_zero_and_missing_are_distinct (test_baseline.BaselineTests.test_zero_and_missing_are_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.038s
+
+OK

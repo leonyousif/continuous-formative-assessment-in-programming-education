@@ -1,0 +1,839 @@
+-------------------------------------------------------------------------------
+== Setting up database ==
+-->System
+++ install.xml: Success (1.21 seconds) ++
+++ xmldb_main_install: Success (2.44 seconds) ++
+++ \core\task\manager::reset_scheduled_tasks_for_component: Success (5.16 seconds) ++
+++ \core_analytics\manager::update_default_models_for_component: Success (1.53 seconds) ++
+++ admin_apply_default_settings: Success (1.93 seconds) ++
+++ Success (13.01 seconds) ++
+-->aiplacement_courseassist
+++ Success (0.11 seconds) ++
+-->aiplacement_editor
+++ Success (0.10 seconds) ++
+-->aiprovider_awsbedrock
+++ Success (0.06 seconds) ++
+-->aiprovider_azureai
+++ Success (0.04 seconds) ++
+-->aiprovider_deepseek
+++ Success (0.04 seconds) ++
+-->aiprovider_gemini
+++ Success (0.05 seconds) ++
+-->aiprovider_ollama
+++ Success (0.04 seconds) ++
+-->aiprovider_openai
+++ Success (0.04 seconds) ++
+-->antivirus_clamav
+++ Success (0.05 seconds) ++
+-->availability_completion
+++ Success (0.04 seconds) ++
+-->availability_date
+++ Success (0.06 seconds) ++
+-->availability_grade
+++ Success (0.04 seconds) ++
+-->availability_group
+++ Success (0.04 seconds) ++
+-->availability_grouping
+++ Success (0.05 seconds) ++
+-->availability_profile
+++ Success (0.04 seconds) ++
+-->qtype_calculated
+++ Success (0.10 seconds) ++
+-->qtype_calculatedmulti
+++ Success (0.04 seconds) ++
+-->qtype_calculatedsimple
+++ Success (0.04 seconds) ++
+-->qtype_ddimageortext
+++ Success (0.08 seconds) ++
+-->qtype_ddmarker
+++ Success (0.08 seconds) ++
+-->qtype_ddwtos
+++ Success (0.07 seconds) ++
+-->qtype_description
+++ Success (0.04 seconds) ++
+-->qtype_essay
+++ Success (0.07 seconds) ++
+-->qtype_gapselect
+++ Success (0.07 seconds) ++
+-->qtype_match
+++ Success (0.07 seconds) ++
+-->qtype_missingtype
+++ Success (0.05 seconds) ++
+-->qtype_multianswer
+++ Success (0.06 seconds) ++
+-->qtype_multichoice
+++ Success (0.06 seconds) ++
+-->qtype_numerical
+++ Success (0.08 seconds) ++
+-->qtype_ordering
+++ Success (0.06 seconds) ++
+-->qtype_randomsamatch
+++ Success (0.07 seconds) ++
+-->qtype_shortanswer
+++ Success (0.06 seconds) ++
+-->qtype_truefalse
+++ Success (0.07 seconds) ++
+-->mod_assign
+++ Success (0.41 seconds) ++
+-->mod_bigbluebuttonbn
+++ Success (0.35 seconds) ++
+-->mod_book
+++ Success (0.18 seconds) ++
+-->mod_choice
+++ Success (0.20 seconds) ++
+-->mod_data
+++ Success (0.36 seconds) ++
+-->mod_feedback
+++ Success (0.30 seconds) ++
+-->mod_folder
+++ Success (0.14 seconds) ++
+-->mod_forum
+++ Success (0.78 seconds) ++
+-->mod_glossary
+++ Success (0.37 seconds) ++
+-->mod_h5pactivity
+++ Success (0.15 seconds) ++
+-->mod_imscp
+++ Success (0.15 seconds) ++
+-->mod_label
+++ Success (0.12 seconds) ++
+-->mod_lesson
+++ Success (0.25 seconds) ++
+-->mod_lti
+
+Warning: openssl_pkey_export(): Cannot get key from parameter 1 in D:\compTHESISagy\integration_feasibility\task2\runtime\moodle\public\mod\lti\upgradelib.php on line 52
+!! LTI 1.3 requires a valid openssl.cnf to be configured and available to your web server. Please contact the site administrator to configure and enable openssl for this site. !!
+++ Success (0.30 seconds) ++
+-->mod_page
+++ Success (0.15 seconds) ++
+-->mod_qbank
+++ Success (0.24 seconds) ++
+-->mod_quiz
+++ Success (0.43 seconds) ++
+-->mod_resource
+++ Success (0.14 seconds) ++
+-->mod_scorm
+++ Success (0.28 seconds) ++
+-->mod_subsection
+++ Success (0.09 seconds) ++
+-->mod_url
+++ Success (0.14 seconds) ++
+-->mod_wiki
+++ Success (0.30 seconds) ++
+-->mod_workshop
+++ Success (0.41 seconds) ++
+-->auth_db
+++ Success (0.08 seconds) ++
+-->auth_email
+++ Success (0.06 seconds) ++
+-->auth_ldap
+++ Success (0.10 seconds) ++
+-->auth_lti
+++ Success (0.06 seconds) ++
+-->auth_manual
+++ Success (0.04 seconds) ++
+-->auth_nologin
+++ Success (0.05 seconds) ++
+-->auth_none
+++ Success (0.04 seconds) ++
+-->auth_oauth2
+++ Success (0.13 seconds) ++
+-->auth_shibboleth
+++ Success (0.05 seconds) ++
+-->auth_webservice
+++ Success (0.04 seconds) ++
+-->calendartype_gregorian
+++ Success (0.04 seconds) ++
+-->communication_customlink
+++ Success (0.07 seconds) ++
+-->communication_matrix
+++ Success (0.09 seconds) ++
+-->customfield_checkbox
+++ Success (0.04 seconds) ++
+-->customfield_date
+++ Success (0.04 seconds) ++
+-->customfield_number
+++ Success (0.09 seconds) ++
+-->customfield_select
+++ Success (0.04 seconds) ++
+-->customfield_text
+++ Success (0.04 seconds) ++
+-->customfield_textarea
+++ Success (0.04 seconds) ++
+-->enrol_category
+++ Success (0.11 seconds) ++
+-->enrol_cohort
+++ Success (0.10 seconds) ++
+-->enrol_database
+++ Success (0.13 seconds) ++
+-->enrol_fee
+++ Success (0.10 seconds) ++
+-->enrol_flatfile
+++ Success (0.17 seconds) ++
+-->enrol_guest
+++ Success (0.08 seconds) ++
+-->enrol_imsenterprise
+++ Success (0.12 seconds) ++
+-->enrol_ldap
+++ Success (0.10 seconds) ++
+-->enrol_lti
+
+Warning: openssl_pkey_export(): Cannot get key from parameter 1 in D:\compTHESISagy\integration_feasibility\task2\runtime\moodle\public\enrol\lti\upgradelib.php on line 52
+!! LTI 1.3 requires a valid openssl.cnf to be configured and available to your web server. Please contact the site administrator to configure and enable openssl for this site. !!
+++ Success (0.28 seconds) ++
+-->enrol_manual
+++ Success (0.17 seconds) ++
+-->enrol_meta
+++ Success (0.13 seconds) ++
+-->enrol_paypal
+++ Success (0.15 seconds) ++
+-->enrol_self
+++ Success (0.17 seconds) ++
+-->message_airnotifier
+++ Success (0.36 seconds) ++
+-->message_email
+++ Success (0.37 seconds) ++
+-->message_popup
+++ Success (0.38 seconds) ++
+-->message_sms
+++ Success (0.28 seconds) ++
+-->block_accessreview
+++ Success (0.09 seconds) ++
+-->block_activity_results
+++ Success (0.06 seconds) ++
+-->block_admin_bookmarks
+++ Success (0.06 seconds) ++
+-->block_badges
+++ Success (0.06 seconds) ++
+-->block_blog_menu
+++ Success (0.06 seconds) ++
+-->block_blog_recent
+++ Success (0.06 seconds) ++
+-->block_blog_tags
+++ Success (0.06 seconds) ++
+-->block_calendar_month
+++ Success (0.06 seconds) ++
+-->block_calendar_upcoming
+++ Success (0.06 seconds) ++
+-->block_comments
+++ Success (0.06 seconds) ++
+-->block_completionstatus
+++ Success (0.07 seconds) ++
+-->block_course_list
+++ Success (0.07 seconds) ++
+-->block_course_summary
+++ Success (0.08 seconds) ++
+-->block_feedback
+++ Success (0.08 seconds) ++
+-->block_globalsearch
+++ Success (0.06 seconds) ++
+-->block_glossary_random
+++ Success (0.07 seconds) ++
+-->block_html
+++ Success (0.07 seconds) ++
+-->block_login
+++ Success (0.06 seconds) ++
+-->block_lp
+++ Success (0.06 seconds) ++
+-->block_mentees
+++ Success (0.06 seconds) ++
+-->block_myoverview
+++ Success (0.07 seconds) ++
+-->block_myprofile
+++ Success (0.06 seconds) ++
+-->block_navigation
+++ Success (0.06 seconds) ++
+-->block_news_items
+++ Success (0.06 seconds) ++
+-->block_online_users
+++ Success (0.08 seconds) ++
+-->block_private_files
+++ Success (0.06 seconds) ++
+-->block_recent_activity
+++ Success (0.13 seconds) ++
+-->block_recentlyaccessedcourses
+++ Success (0.08 seconds) ++
+-->block_recentlyaccesseditems
+++ Success (0.11 seconds) ++
+-->block_rss_client
+++ Success (0.17 seconds) ++
+-->block_search_forums
+++ Success (0.06 seconds) ++
+-->block_selfcompletion
+++ Success (0.07 seconds) ++
+-->block_settings
+++ Success (0.06 seconds) ++
+-->block_site_main_menu
+++ Success (0.06 seconds) ++
+-->block_social_activities
+++ Success (0.07 seconds) ++
+-->block_starredcourses
+++ Success (0.08 seconds) ++
+-->block_tag_flickr
+++ Success (0.07 seconds) ++
+-->block_tag_youtube
+++ Success (0.08 seconds) ++
+-->block_tags
+++ Success (0.06 seconds) ++
+-->block_timeline
+++ Success (0.08 seconds) ++
+-->media_html5audio
+++ Success (0.04 seconds) ++
+-->media_html5video
+++ Success (0.05 seconds) ++
+-->media_videojs
+++ Success (0.06 seconds) ++
+-->media_vimeo
+++ Success (0.04 seconds) ++
+-->media_youtube
+++ Success (0.05 seconds) ++
+-->filter_activitynames
+++ Success (0.07 seconds) ++
+-->filter_algebra
+++ Success (0.04 seconds) ++
+-->filter_codehighlighter
+++ Success (0.04 seconds) ++
+-->filter_data
+++ Success (0.06 seconds) ++
+-->filter_displayh5p
+++ Success (0.08 seconds) ++
+-->filter_emailprotect
+++ Success (0.05 seconds) ++
+-->filter_emoticon
+++ Success (0.07 seconds) ++
+-->filter_glossary
+++ Success (0.07 seconds) ++
+-->filter_mathjaxloader
+++ Success (0.07 seconds) ++
+-->filter_mediaplugin
+++ Success (0.07 seconds) ++
+-->filter_multilang
+++ Success (0.04 seconds) ++
+-->filter_tex
+++ Success (0.08 seconds) ++
+-->filter_urltolink
+++ Success (0.08 seconds) ++
+-->editor_textarea
+++ Success (0.04 seconds) ++
+-->editor_tiny
+++ Success (0.07 seconds) ++
+-->format_singleactivity
+++ Success (0.05 seconds) ++
+-->format_social
+++ Success (0.08 seconds) ++
+-->format_topics
+++ Success (0.04 seconds) ++
+-->format_weeks
+++ Success (0.05 seconds) ++
+-->dataformat_csv
+++ Success (0.04 seconds) ++
+-->dataformat_excel
+++ Success (0.04 seconds) ++
+-->dataformat_html
+++ Success (0.04 seconds) ++
+-->dataformat_json
+++ Success (0.04 seconds) ++
+-->dataformat_ods
+++ Success (0.04 seconds) ++
+-->dataformat_pdf
+++ Success (0.04 seconds) ++
+-->profilefield_checkbox
+++ Success (0.04 seconds) ++
+-->profilefield_datetime
+++ Success (0.04 seconds) ++
+-->profilefield_menu
+++ Success (0.04 seconds) ++
+-->profilefield_social
+++ Success (0.04 seconds) ++
+-->profilefield_text
+++ Success (0.04 seconds) ++
+-->profilefield_textarea
+++ Success (0.04 seconds) ++
+-->report_backups
+++ Success (0.04 seconds) ++
+-->report_competency
+++ Success (0.06 seconds) ++
+-->report_completion
+++ Success (0.08 seconds) ++
+-->report_configlog
+++ Success (0.04 seconds) ++
+-->report_courseoverview
+++ Success (0.07 seconds) ++
+-->report_eventlist
+++ Success (0.05 seconds) ++
+-->report_infectedfiles
+++ Success (0.05 seconds) ++
+-->report_insights
+++ Success (0.06 seconds) ++
+-->report_log
+++ Success (0.11 seconds) ++
+-->report_loglive
+++ Success (0.08 seconds) ++
+-->report_outline
+++ Success (0.10 seconds) ++
+-->report_participation
+++ Success (0.09 seconds) ++
+-->report_performance
+++ Success (0.06 seconds) ++
+-->report_progress
+++ Success (0.08 seconds) ++
+-->report_questioninstances
+++ Success (0.06 seconds) ++
+-->report_security
+++ Success (0.06 seconds) ++
+-->report_stats
+++ Success (0.09 seconds) ++
+-->report_status
+++ Success (0.07 seconds) ++
+-->report_themeusage
+++ Success (0.05 seconds) ++
+-->report_usersessions
+++ Success (0.06 seconds) ++
+-->gradeexport_ods
+++ Success (0.07 seconds) ++
+-->gradeexport_txt
+++ Success (0.08 seconds) ++
+-->gradeexport_xls
+++ Success (0.09 seconds) ++
+-->gradeexport_xml
+++ Success (0.09 seconds) ++
+-->gradeimport_csv
+++ Success (0.07 seconds) ++
+-->gradeimport_direct
+++ Success (0.07 seconds) ++
+-->gradeimport_xml
+++ Success (0.07 seconds) ++
+-->gradepenalty_duedate
+++ Success (0.16 seconds) ++
+-->gradereport_grader
+++ Success (0.10 seconds) ++
+-->gradereport_history
+++ Success (0.07 seconds) ++
+-->gradereport_outcomes
+++ Success (0.08 seconds) ++
+-->gradereport_overview
+++ Success (0.09 seconds) ++
+-->gradereport_singleview
+++ Success (0.09 seconds) ++
+-->gradereport_summary
+++ Success (0.07 seconds) ++
+-->gradereport_user
+++ Success (0.09 seconds) ++
+-->gradingform_guide
+++ Success (0.10 seconds) ++
+-->gradingform_rubric
+++ Success (0.10 seconds) ++
+-->mlbackend_python
+++ Success (0.06 seconds) ++
+-->webservice_rest
+++ Success (0.06 seconds) ++
+-->webservice_soap
+++ Success (0.06 seconds) ++
+-->repository_areafiles
+++ Success (0.15 seconds) ++
+-->repository_contentbank
+++ Success (0.16 seconds) ++
+-->repository_coursefiles
+++ Success (0.07 seconds) ++
+-->repository_dropbox
+++ Success (0.09 seconds) ++
+-->repository_equella
+++ Success (0.06 seconds) ++
+-->repository_filesystem
+++ Success (0.10 seconds) ++
+-->repository_flickr
+++ Success (0.06 seconds) ++
+-->repository_flickr_public
+++ Success (0.06 seconds) ++
+-->repository_googledocs
+++ Success (0.07 seconds) ++
+-->repository_local
+++ Success (0.15 seconds) ++
+-->repository_merlot
+++ Success (0.07 seconds) ++
+-->repository_nextcloud
+++ Success (0.08 seconds) ++
+-->repository_onedrive
+++ Success (0.13 seconds) ++
+-->repository_recent
+++ Success (0.14 seconds) ++
+-->repository_s3
+++ Success (0.06 seconds) ++
+-->repository_upload
+++ Success (0.13 seconds) ++
+-->repository_url
+++ Success (0.15 seconds) ++
+-->repository_user
+++ Success (0.14 seconds) ++
+-->repository_webdav
+++ Success (0.07 seconds) ++
+-->repository_wikimedia
+++ Success (0.15 seconds) ++
+-->repository_youtube
+++ Success (0.07 seconds) ++
+-->portfolio_download
+++ Success (0.04 seconds) ++
+-->portfolio_flickr
+++ Success (0.04 seconds) ++
+-->portfolio_googledocs
+++ Success (0.04 seconds) ++
+-->search_simpledb
+++ Success (0.10 seconds) ++
+-->search_solr
+++ Success (0.04 seconds) ++
+-->qbank_bulkmove
+++ Success (0.04 seconds) ++
+-->qbank_columnsortorder
+++ Success (0.07 seconds) ++
+-->qbank_comment
+++ Success (0.07 seconds) ++
+-->qbank_customfields
+++ Success (0.08 seconds) ++
+-->qbank_deletequestion
+++ Success (0.05 seconds) ++
+-->qbank_editquestion
+++ Success (0.07 seconds) ++
+-->qbank_exportquestions
+++ Success (0.05 seconds) ++
+-->qbank_exporttoxml
+++ Success (0.05 seconds) ++
+-->qbank_history
+++ Success (0.05 seconds) ++
+-->qbank_importquestions
+++ Success (0.05 seconds) ++
+-->qbank_managecategories
+++ Success (0.06 seconds) ++
+-->qbank_previewquestion
+++ Success (0.05 seconds) ++
+-->qbank_statistics
+++ Success (0.04 seconds) ++
+-->qbank_tagquestion
+++ Success (0.06 seconds) ++
+-->qbank_usage
+++ Success (0.05 seconds) ++
+-->qbank_viewcreator
+++ Success (0.04 seconds) ++
+-->qbank_viewquestionname
+++ Success (0.04 seconds) ++
+-->qbank_viewquestiontext
+++ Success (0.06 seconds) ++
+-->qbank_viewquestiontype
+++ Success (0.05 seconds) ++
+-->qbehaviour_adaptive
+++ Success (0.05 seconds) ++
+-->qbehaviour_adaptivenopenalty
+++ Success (0.04 seconds) ++
+-->qbehaviour_deferredcbm
+++ Success (0.05 seconds) ++
+-->qbehaviour_deferredfeedback
+++ Success (0.04 seconds) ++
+-->qbehaviour_immediatecbm
+++ Success (0.05 seconds) ++
+-->qbehaviour_immediatefeedback
+++ Success (0.04 seconds) ++
+-->qbehaviour_informationitem
+++ Success (0.04 seconds) ++
+-->qbehaviour_interactive
+++ Success (0.04 seconds) ++
+-->qbehaviour_interactivecountback
+++ Success (0.04 seconds) ++
+-->qbehaviour_manualgraded
+++ Success (0.07 seconds) ++
+-->qbehaviour_missing
+++ Success (0.04 seconds) ++
+-->qformat_aiken
+++ Success (0.04 seconds) ++
+-->qformat_blackboard_six
+++ Success (0.05 seconds) ++
+-->qformat_gift
+++ Success (0.04 seconds) ++
+-->qformat_missingword
+++ Success (0.04 seconds) ++
+-->qformat_multianswer
+++ Success (0.04 seconds) ++
+-->qformat_xhtml
+++ Success (0.05 seconds) ++
+-->qformat_xml
+++ Success (0.04 seconds) ++
+-->tool_admin_presets
+++ Success (0.07 seconds) ++
+-->tool_analytics
+++ Success (0.12 seconds) ++
+-->tool_availabilityconditions
+++ Success (0.04 seconds) ++
+-->tool_behat
+++ Success (0.07 seconds) ++
+-->tool_brickfield
+++ Success (0.33 seconds) ++
+-->tool_capability
+++ Success (0.05 seconds) ++
+-->tool_cohortroles
+++ Success (0.10 seconds) ++
+-->tool_componentlibrary
+++ Success (0.04 seconds) ++
+-->tool_customlang
+++ Success (0.14 seconds) ++
+-->tool_dataprivacy
+++ Success (0.33 seconds) ++
+-->tool_dbtransfer
+++ Success (0.05 seconds) ++
+-->tool_filetypes
+++ Success (0.04 seconds) ++
+-->tool_generator
+++ Success (0.05 seconds) ++
+-->tool_httpsreplace
+++ Success (0.04 seconds) ++
+-->tool_installaddon
+++ Success (0.13 seconds) ++
+-->tool_langimport
+++ Success (0.08 seconds) ++
+-->tool_licensemanager
+++ Success (0.04 seconds) ++
+-->tool_log
+++ Success (0.06 seconds) ++
+-->tool_lp
+++ Success (0.09 seconds) ++
+-->tool_lpimportcsv
+++ Success (0.06 seconds) ++
+-->tool_lpmigrate
+++ Success (0.09 seconds) ++
+-->tool_messageinbound
+++ Success (0.18 seconds) ++
+-->tool_mfa
+++ Success (0.12 seconds) ++
+-->tool_mobile
+++ Success (0.10 seconds) ++
+-->tool_monitor
+++ Success (0.20 seconds) ++
+-->tool_multilangupgrade
+++ Success (0.05 seconds) ++
+-->tool_oauth2
+++ Success (0.05 seconds) ++
+-->tool_phpunit
+++ Success (0.05 seconds) ++
+-->tool_policy
+++ Success (0.14 seconds) ++
+-->tool_profiling
+++ Success (0.04 seconds) ++
+-->tool_recyclebin
+++ Success (0.16 seconds) ++
+-->tool_replace
+++ Success (0.04 seconds) ++
+-->tool_spamcleaner
+++ Success (0.04 seconds) ++
+-->tool_task
+++ Success (0.04 seconds) ++
+-->tool_templatelibrary
+++ Success (0.06 seconds) ++
+-->tool_unsuproles
+++ Success (0.06 seconds) ++
+-->tool_uploadcourse
+++ Success (0.06 seconds) ++
+-->tool_uploaduser
+++ Success (0.06 seconds) ++
+-->tool_usertours
+++ Success (0.59 seconds) ++
+-->tool_xmldb
+++ Success (0.07 seconds) ++
+-->cachestore_apcu
+++ Success (0.04 seconds) ++
+-->cachestore_file
+++ Success (0.04 seconds) ++
+-->cachestore_redis
+++ Success (0.07 seconds) ++
+-->cachestore_session
+++ Success (0.04 seconds) ++
+-->cachestore_static
+++ Success (0.04 seconds) ++
+-->cachelock_file
+++ Success (0.04 seconds) ++
+-->fileconverter_googledrive
+++ Success (0.04 seconds) ++
+-->fileconverter_unoconv
+++ Success (0.07 seconds) ++
+-->contenttype_h5p
+++ Success (0.10 seconds) ++
+-->theme_boost
+++ Success (0.04 seconds) ++
+-->theme_classic
+++ Success (0.04 seconds) ++
+-->h5plib_v128
+++ Success (0.05 seconds) ++
+-->paygw_paypal
+++ Success (0.10 seconds) ++
+-->smsgateway_aws
+++ Success (0.05 seconds) ++
+-->smsgateway_modica
+++ Success (0.04 seconds) ++
+-->assignsubmission_comments
+++ Success (0.11 seconds) ++
+-->assignsubmission_file
+++ Success (0.08 seconds) ++
+-->assignsubmission_onlinetext
+++ Success (0.12 seconds) ++
+-->assignfeedback_comments
+++ Success (0.10 seconds) ++
+-->assignfeedback_editpdf
+++ Success (0.26 seconds) ++
+-->assignfeedback_file
+++ Success (0.12 seconds) ++
+-->assignfeedback_offline
+++ Success (0.06 seconds) ++
+-->booktool_exportimscp
+++ Success (0.08 seconds) ++
+-->booktool_importhtml
+++ Success (0.07 seconds) ++
+-->booktool_print
+++ Success (0.10 seconds) ++
+-->datafield_checkbox
+++ Success (0.05 seconds) ++
+-->datafield_date
+++ Success (0.04 seconds) ++
+-->datafield_file
+++ Success (0.05 seconds) ++
+-->datafield_latlong
+++ Success (0.04 seconds) ++
+-->datafield_menu
+++ Success (0.05 seconds) ++
+-->datafield_multimenu
+++ Success (0.05 seconds) ++
+-->datafield_number
+++ Success (0.04 seconds) ++
+-->datafield_picture
+++ Success (0.05 seconds) ++
+-->datafield_radiobutton
+++ Success (0.05 seconds) ++
+-->datafield_text
+++ Success (0.04 seconds) ++
+-->datafield_textarea
+++ Success (0.04 seconds) ++
+-->datafield_url
+++ Success (0.04 seconds) ++
+-->datapreset_imagegallery
+++ Success (0.05 seconds) ++
+-->datapreset_journal
+++ Success (0.04 seconds) ++
+-->datapreset_proposals
+++ Success (0.04 seconds) ++
+-->datapreset_resources
+++ Success (0.05 seconds) ++
+-->forumreport_summary
+++ Success (0.08 seconds) ++
+-->ltiservice_basicoutcomes
+++ Success (0.04 seconds) ++
+-->ltiservice_gradebookservices
+++ Success (0.13 seconds) ++
+-->ltiservice_memberships
+++ Success (0.04 seconds) ++
+-->ltiservice_profile
+++ Success (0.05 seconds) ++
+-->ltiservice_toolproxy
+++ Success (0.05 seconds) ++
+-->ltiservice_toolsettings
+++ Success (0.05 seconds) ++
+-->quiz_grading
+++ Success (0.09 seconds) ++
+-->quiz_overview
+++ Success (0.10 seconds) ++
+-->quiz_responses
+++ Success (0.06 seconds) ++
+-->quiz_statistics
+++ Success (0.11 seconds) ++
+-->quizaccess_delaybetweenattempts
+++ Success (0.04 seconds) ++
+-->quizaccess_ipaddress
+++ Success (0.04 seconds) ++
+-->quizaccess_numattempts
+++ Success (0.04 seconds) ++
+-->quizaccess_offlineattempts
+++ Success (0.05 seconds) ++
+-->quizaccess_openclosedate
+++ Success (0.05 seconds) ++
+-->quizaccess_password
+++ Success (0.04 seconds) ++
+-->quizaccess_seb
+++ Success (0.39 seconds) ++
+-->quizaccess_securewindow
+++ Success (0.04 seconds) ++
+-->quizaccess_timelimit
+++ Success (0.04 seconds) ++
+-->scormreport_basic
+++ Success (0.05 seconds) ++
+-->scormreport_graphs
+++ Success (0.04 seconds) ++
+-->scormreport_interactions
+++ Success (0.04 seconds) ++
+-->scormreport_objectives
+++ Success (0.04 seconds) ++
+-->workshopform_accumulative
+++ Success (0.09 seconds) ++
+-->workshopform_comments
+++ Success (0.09 seconds) ++
+-->workshopform_numerrors
+++ Success (0.09 seconds) ++
+-->workshopform_rubric
+++ Success (0.10 seconds) ++
+-->workshopallocation_manual
+++ Success (0.05 seconds) ++
+-->workshopallocation_random
+++ Success (0.05 seconds) ++
+-->workshopallocation_scheduled
+++ Success (0.11 seconds) ++
+-->workshopeval_best
+++ Success (0.07 seconds) ++
+-->tiny_accessibilitychecker
+++ Success (0.07 seconds) ++
+-->tiny_aiplacement
+++ Success (0.05 seconds) ++
+-->tiny_autosave
+++ Success (0.12 seconds) ++
+-->tiny_equation
+++ Success (0.08 seconds) ++
+-->tiny_h5p
+++ Success (0.07 seconds) ++
+-->tiny_html
+++ Success (0.06 seconds) ++
+-->tiny_link
+++ Success (0.06 seconds) ++
+-->tiny_media
+++ Success (0.07 seconds) ++
+-->tiny_noautolink
+++ Success (0.10 seconds) ++
+-->tiny_premium
+++ Success (0.16 seconds) ++
+-->tiny_recordrtc
+++ Success (0.08 seconds) ++
+-->logstore_database
+++ Success (0.04 seconds) ++
+-->logstore_standard
+++ Success (0.25 seconds) ++
+-->factor_admin
+++ Success (0.05 seconds) ++
+-->factor_auth
+++ Success (0.06 seconds) ++
+-->factor_capability
+++ Success (0.06 seconds) ++
+-->factor_cohort
+++ Success (0.04 seconds) ++
+-->factor_email
+++ Success (0.07 seconds) ++
+-->factor_grace
+++ Success (0.10 seconds) ++
+-->factor_iprange
+++ Success (0.07 seconds) ++
+-->factor_nosetup
+++ Success (0.08 seconds) ++
+-->factor_role
+++ Success (0.05 seconds) ++
+-->factor_sms
+++ Success (0.06 seconds) ++
+-->factor_token
+++ Success (0.06 seconds) ++
+-->factor_totp
+++ Success (0.06 seconds) ++
+-->factor_webauthn
+++ Success (0.06 seconds) ++
+-->upgrade_noncore()
+++ core_component::get_all_component_hash: Success (2.72 seconds) ++
+++ Success (3.86 seconds) ++
+Installation completed successfully.

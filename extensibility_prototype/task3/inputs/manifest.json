@@ -1,0 +1,49 @@
+{
+  "captured_at_utc": "2026-10-27T05:39:21.857077+00:00",
+  "derived_files": {
+    "bindings.json": "31723ead5c87cb9ff49cea8446818f80be1f268d781858c833d23cd9b28c2cfe",
+    "envelopes.json": "c6391e5db693074254f28e887bcd62495ec664ddad2314488c0c367d98bff474"
+  },
+  "files": {
+    "evidence/analysis/a1.majordomo.json": {
+      "sha256": "f795fca8e5ec533d5c83dea603ccd4585dca911267e9a1ce2850a99dae2f08e3",
+      "source": "D:\\compTHESISagy\\integration_feasibility\\task2\\evidence\\analysis\\a1.majordomo.json"
+    },
+    "evidence/analysis/a2.majordomo.json": {
+      "sha256": "43a20b9dd518617ec0cef69a7c9e0c512897b19149d91e3fe35dbd88e9af880d",
+      "source": "D:\\compTHESISagy\\integration_feasibility\\task2\\evidence\\analysis\\a2.majordomo.json"
+    },
+    "evidence/analysis/b1.majordomo.json": {
+      "sha256": "c0836f53e36bf92a4f6962d4a617e9d143f2defe4f570fa96fd154ed08dab811",
+      "source": "D:\\compTHESISagy\\integration_feasibility\\task2\\evidence\\analysis\\b1.majordomo.json"
+    },
+    "evidence/analysis/invalid.majordomo.json": {
+      "sha256": "762426e73ff9a295bb9b66292d1f4823fdb967211f9cc041ba264aee7502f22f",
+      "source": "D:\\compTHESISagy\\integration_feasibility\\task2\\evidence\\analysis\\invalid.majordomo.json"
+    },
+    "evidence/analysis/provenance.json": {
+      "sha256": "743ce4356deb66a7a8b0cd336ae55c092ee099f90a9ad6f22b61ae79c5e0be97",
+      "source": "D:\\compTHESISagy\\integration_feasibility\\task2\\evidence\\analysis\\provenance.json"
+    },
+    "evidence/final-reconciliation.json": {
+      "sha256": "6b8d9d89516934625a3dc3f3df13658bbd05ac81c7f6ed14b509d33b00c51a2e",
+      "source": "D:\\compTHESISagy\\integration_feasibility\\task2\\evidence\\final-reconciliation.json"
+    },
+    "fixtures/a1/Task2Sketch.pde": {
+      "sha256": "695f2539de49e13ad4254268984d5fc459a51d0039d318cff34a36260e7dc308",
+      "source": "D:\\compTHESISagy\\integration_feasibility\\task2\\fixtures\\a1\\Task2Sketch.pde"
+    },
+    "fixtures/a2/Task2Sketch.pde": {
+      "sha256": "63579cc591c0a3de58baafe270e1448e344f0811bc55217599436b979f8fb71e",
+      "source": "D:\\compTHESISagy\\integration_feasibility\\task2\\fixtures\\a2\\Task2Sketch.pde"
+    },
+    "fixtures/b1/Task2Sketch.pde": {
+      "sha256": "650dd4f84a192c2a006fd9ac6fd0f67b4c777f37ff87fbfc22823a0f58ffe52d",
+      "source": "D:\\compTHESISagy\\integration_feasibility\\task2\\fixtures\\b1\\Task2Sketch.pde"
+    },
+    "fixtures/invalid/Task2Sketch.pde": {
+      "sha256": "9b55a929a31497dd5633e8b4c1d609a5c87a2934898ac9cf648c5a3808882bd2",
+      "source": "D:\\compTHESISagy\\integration_feasibility\\task2\\fixtures\\invalid\\Task2Sketch.pde"
+    }
+  }
+}

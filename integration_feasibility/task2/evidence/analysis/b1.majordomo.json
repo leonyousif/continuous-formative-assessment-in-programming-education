@@ -1,0 +1,663 @@
+{
+  "analysis_state": "available",
+  "build_errors": [],
+  "configuration_sha256": "7aa86656ffcdde504d31e3f6c0d09e21e368917a5161cb116b5e3b55d22d0f53",
+  "content_hash": "650dd4f84a192c2a006fd9ac6fd0f67b4c777f37ff87fbfc22823a0f58ffe52d",
+  "fixture": "b1",
+  "generated_at_utc": "2026-10-27T04:34:24.922488+00:00",
+  "majordomo_version": "4.5.17",
+  "matches": {
+    "Has2DShapesRule": [
+      7
+    ],
+    "HasDrawRule": [
+      5
+    ],
+    "HasRectCallRule": [
+      7
+    ],
+    "HasSetupRule": [
+      2
+    ]
+  },
+  "metrics": {
+    "blank_lines": 1,
+    "class_count": 0,
+    "code_lines": 7,
+    "comment_lines": 1,
+    "function_count": 2,
+    "max_nesting_depth": 1,
+    "total_lines": 9,
+    "unique_identifiers": 2,
+    "unique_keywords": 4,
+    "variable_declaration_count": 0
+  },
+  "rules": {
+    "AdvancedProcessingFunctionRule": "pass",
+    "AllFunctionsUsedRule": "pass",
+    "Array2DRule": "fail",
+    "ArrayAsParameterRule": "fail",
+    "ArrayIndexForLoopRule": "fail",
+    "ArrayInitRule": "fail",
+    "ArrayLengthFieldRule": "fail",
+    "ArrayLoopAggregateRule": "fail",
+    "ArrayLoopSelfUpdateRule": "fail",
+    "ArrayLoopUpdateRule": "fail",
+    "ArrayModifyRule": "fail",
+    "ArrayOfUserClassRule": "fail",
+    "ArrayParameterLoopRule": "fail",
+    "ArrayPrimitiveDeclRule": "fail",
+    "ArrayPrimitiveInitRule": "fail",
+    "ArrayPrimitiveModifyRule": "fail",
+    "ArrayPrimitiveUseRule": "fail",
+    "ArrayUseRule": "fail",
+    "ArrayUserInitRule": "fail",
+    "ArrayUserModifyRule": "fail",
+    "ArrayUserUseRule": "fail",
+    "AssignmentInOperand": "pass",
+    "AvoidDeeplyNestedIfStmts": "pass",
+    "AvoidFieldNameMatchingMethodName": "pass",
+    "AvoidFieldNameMatchingTypeName": "pass",
+    "AvoidLiteralsInIfCondition": "pass",
+    "AvoidReassigningLoopVariables": "pass",
+    "AvoidReassigningParameters": "pass",
+    "ClassAttrDeclRule": "fail",
+    "ClassAttrInitRule": "fail",
+    "ClassAttrModifyRule": "fail",
+    "ClassAttrUseRule": "fail",
+    "ClassCallsDrawMethodRule": "fail",
+    "ClassNamingConventions": "pass",
+    "CognitiveComplexity": "pass",
+    "CollapsibleIfStatements": "pass",
+    "CompositionFieldRule": "fail",
+    "ControlStatementBraces": "pass",
+    "CouplingBetweenObjects": "pass",
+    "CyclomaticComplexity": "pass",
+    "DecentralizedDrawStateRule": "pass",
+    "DecentralizedDrawingRule": "pass",
+    "DecentralizedEventHandlingRule": "pass",
+    "DoesItBuildRule": "pass",
+    "EventHandlerNoControlFlowRule": "pass",
+    "EventVarAsParameterRule": "fail",
+    "ExcessiveParameterList": "pass",
+    "FieldDeclarationsShouldBeAtStartOfClass": "pass",
+    "FieldMutatedByMethodRule": "fail",
+    "FieldNamingConventions": "pass",
+    "ForLoopVariableCount": "pass",
+    "FormalParameterNamingConventions": "pass",
+    "GlobalVarArithmeticRule": "fail",
+    "GlobalVarDeclRule": "fail",
+    "GlobalVarInitRule": "fail",
+    "GlobalVarUsageRule": "fail",
+    "GodClass": "pass",
+    "GodClassRule": "pass",
+    "HardcodedArrayRule": "pass",
+    "Has2DShapesRule": "fail",
+    "HasAbstractClassOrInterfaceRule": "pass",
+    "HasAccessModifierRule": "pass",
+    "HasArrayDeclRule": "fail",
+    "HasArrayIndexForLoop": "fail",
+    "HasArrayListRule": "pass",
+    "HasBacktickRule": "pass",
+    "HasBeginEndShapeRule": "pass",
+    "HasBezierRule": "pass",
+    "HasBitwiseOperatorRule": "pass",
+    "HasBooleanVariableRule": "fail",
+    "HasBreakContinueRule": "pass",
+    "HasCastRule": "pass",
+    "HasCitationCommentsRule": "pass",
+    "HasClassUsageRule": "pass",
+    "HasClassWithConstructorRule": "fail",
+    "HasConditionsRule": "fail",
+    "HasConstructorCallRule": "fail",
+    "HasControlInsideEHRule": "fail",
+    "HasDecorativeSectionCommentsRule": "pass",
+    "HasDrawRule": "pass",
+    "HasDrawsMethodCallRule": "fail",
+    "HasEllipseCallRule": "fail",
+    "HasEventHandlerRule": "fail",
+    "HasFinalVariableRule": "pass",
+    "HasForEachLoopRule": "pass",
+    "HasGenericsRule": "pass",
+    "HasHeaderCommentRule": "fail",
+    "HasHeaderUrlRule": "fail",
+    "HasIfWithBooleanOperatorRule": "fail",
+    "HasImportStatementRule": "pass",
+    "HasInheritanceRule": "pass",
+    "HasIntegerConstantsRule": "pass",
+    "HasLocalVarDeclRule": "fail",
+    "HasLocalVarUseRule": "fail",
+    "HasLoopCounterUseRule": "fail",
+    "HasLoopRule": "fail",
+    "HasModuloOperatorRule": "fail",
+    "HasNoBooleanOperatorRule": "fail",
+    "HasNoElseStatementRule": "fail",
+    "HasNoiseRule": "pass",
+    "HasNonVoidFunctionCallRule": "fail",
+    "HasNonVoidFunctionDeclRule": "fail",
+    "HasObjectMethodCallRule": "fail",
+    "HasObjectMethodCallWithArgRule": "fail",
+    "HasOverloadedBuiltinMethodRule": "pass",
+    "HasOverloadedMethodRule": "fail",
+    "HasPVectorRule": "pass",
+    "HasParamFunctionCallRule": "fail",
+    "HasParamFunctionDeclRule": "fail",
+    "HasParamNonVoidCallableRule": "fail",
+    "HasParamNonVoidFunctionRule": "fail",
+    "HasParamNonVoidMethodRule": "fail",
+    "HasPlaceholderAuthorRule": "pass",
+    "HasPushPopMatrixRule": "pass",
+    "HasRandomDirectionPatternRule": "pass",
+    "HasRectCallRule": "pass",
+    "HasRecursionRule": "pass",
+    "HasRotateRule": "pass",
+    "HasSettingsMethodRule": "pass",
+    "HasSetupRule": "pass",
+    "HasShapeMethodRule": "pass",
+    "HasStandardProcessingStructure": "pass",
+    "HasSwitchRule": "pass",
+    "HasTernaryOperatorRule": "pass",
+    "HasTripleNestedClassRule": "pass",
+    "HasUserCallInsideEHRule": "fail",
+    "HasUserDefinedClass": "fail",
+    "HasUserDefinedConstructor": "fail",
+    "HasUserDefinedFunctionRule": "fail",
+    "HasUserDefinedMethod": "fail",
+    "HasWhileLoopRule": "fail",
+    "HighAtfdClassRule": "pass",
+    "HighWmcClassRule": "pass",
+    "IdempotentOperations": "pass",
+    "LawOfDemeter": "pass",
+    "LocalVarArithmeticRule": "fail",
+    "LocalVarInitRule": "fail",
+    "LocalVariableNamingConventions": "pass",
+    "LongMethodRule": "pass",
+    "LongParameterListRule": "pass",
+    "LongVariable": "pass",
+    "LowCohesionClassRule": "fail",
+    "ManualLifecycleCallRule": "pass",
+    "MethodNamingConventions": "pass",
+    "MethodWithSameNameAsEnclosingClass": "pass",
+    "MultipleInstantiationRule": "fail",
+    "ObjectAsParameterRule": "fail",
+    "OneDeclarationPerLine": "pass",
+    "OutOfScopeStateChangeRule": "pass",
+    "OverloadedConstructorRule": "fail",
+    "PixelHardcodeIgnoranceRule": "fail",
+    "ProcessingJavaBuildRule": "pass",
+    "ReservedMethodInClassRule": "pass",
+    "ReturnsArrayRule": "fail",
+    "ReturnsObjectRule": "fail",
+    "ShortArrayRule": "pass",
+    "ShortClassName": "pass",
+    "ShortMethodName": "pass",
+    "ShortVariable": "pass",
+    "SimplifyBooleanExpressions": "pass",
+    "SimplifyBooleanReturns": "pass",
+    "SimplifyConditional": "pass",
+    "SingularField": "pass",
+    "StatelessClassRule": "pass",
+    "ThisKeywordUsageRule": "pass",
+    "TooManyFields": "pass",
+    "TooManyMethods": "pass",
+    "UnconditionalIfStatement": "pass",
+    "UnnecessaryConstructor": "pass",
+    "UnusedAssignment": "pass",
+    "UnusedFormalParameter": "pass",
+    "UnusedLocalVariable": "pass",
+    "UnusedVariableRule": "pass",
+    "UsefulEventHandlerRule": "fail",
+    "Uses3DCallRule": "pass",
+    "UsesAbsCallRule": "pass",
+    "UsesAcosCallRule": "pass",
+    "UsesAlignmentConstantRule": "pass",
+    "UsesAlphaCallRule": "pass",
+    "UsesAngleConstantRule": "pass",
+    "UsesAppendCallRule": "pass",
+    "UsesArrayCopyCallRule": "pass",
+    "UsesAtan2CallRule": "pass",
+    "UsesAtanCallRule": "pass",
+    "UsesBlendModeCallRule": "pass",
+    "UsesBlueCallRule": "pass",
+    "UsesBrightnessCallRule": "pass",
+    "UsesCharTypeRule": "pass",
+    "UsesColorCallRule": "pass",
+    "UsesColorModeCallRule": "pass",
+    "UsesColorTypeRule": "pass",
+    "UsesConstrainCallRule": "pass",
+    "UsesContourCallRule": "pass",
+    "UsesConversionCallRule": "pass",
+    "UsesCosCallRule": "pass",
+    "UsesCreateFontCallRule": "pass",
+    "UsesCreateGraphicsCallRule": "pass",
+    "UsesCurveCallRule": "pass",
+    "UsesCurveVertexCallRule": "pass",
+    "UsesDirectionConstantRule": "pass",
+    "UsesDisplayVariableRule": "pass",
+    "UsesDistCallRule": "pass",
+    "UsesExitCallRule": "pass",
+    "UsesFloorCallRule": "pass",
+    "UsesFrameCountVariableRule": "pass",
+    "UsesFrameRateCallRule": "pass",
+    "UsesFullScreenCallRule": "pass",
+    "UsesGreenCallRule": "pass",
+    "UsesImageCallRule": "pass",
+    "UsesImageModeCallRule": "pass",
+    "UsesKeyConstantRule": "pass",
+    "UsesKeyStateVariableRule": "pass",
+    "UsesLerpCallRule": "pass",
+    "UsesLerpColorCallRule": "pass",
+    "UsesLoadFontCallRule": "pass",
+    "UsesLoadImageCallRule": "pass",
+    "UsesLoopCallRule": "pass",
+    "UsesMapCallRule": "pass",
+    "UsesMaxCallRule": "pass",
+    "UsesMillisCallRule": "pass",
+    "UsesMinCallRule": "pass",
+    "UsesMouseStateVariableRule": "pass",
+    "UsesNfCallRule": "pass",
+    "UsesNoLoopCallRule": "pass",
+    "UsesNullRule": "pass",
+    "UsesPixelDensityCallRule": "pass",
+    "UsesPowCallRule": "pass",
+    "UsesPrintCallRule": "pass",
+    "UsesProcessingObjectTypeRule": "pass",
+    "UsesPushPopCallRule": "pass",
+    "UsesPushPopStyleCallRule": "pass",
+    "UsesRadiansCallRule": "pass",
+    "UsesRandomSeedCallRule": "pass",
+    "UsesRedCallRule": "pass",
+    "UsesRedrawCallRule": "pass",
+    "UsesRenderingConstantRule": "pass",
+    "UsesRoundCallRule": "pass",
+    "UsesScaleCallRule": "pass",
+    "UsesShapeConstantRule": "pass",
+    "UsesShapeModeCallRule": "pass",
+    "UsesSinCallRule": "pass",
+    "UsesSmoothCallRule": "pass",
+    "UsesSortCallRule": "pass",
+    "UsesSplitCallRule": "pass",
+    "UsesSqCallRule": "pass",
+    "UsesSqrtCallRule": "pass",
+    "UsesStaticModifierRule": "pass",
+    "UsesStrCallRule": "pass",
+    "UsesStringMethodCallRule": "pass",
+    "UsesStringTypeRule": "pass",
+    "UsesStrokeCapCallRule": "pass",
+    "UsesTanCallRule": "pass",
+    "UsesTextFontCallRule": "pass",
+    "UsesTextWidthCallRule": "pass",
+    "UsesTintCallRule": "pass",
+    "UsesTranslateCallRule": "pass",
+    "UsesWideNumberTypeRule": "pass",
+    "UsingUserDefinedClass": "fail"
+  },
+  "student_display": {
+    "out_of_scope_results": [],
+    "pdps_results": [],
+    "summary": {
+      "active_topics": [
+        "Getting Started",
+        "Variables",
+        "Conditionals",
+        "Iteration",
+        "Functions",
+        "Classes",
+        "Arrays",
+        "Event Handling"
+      ],
+      "fail_count": 30,
+      "pass_count": 4,
+      "total_visible": 34
+    },
+    "topic_meta": {
+      "Arrays": {
+        "hidden_count": 8,
+        "pass_count": 0,
+        "total_visible": 5
+      },
+      "Classes": {
+        "hidden_count": 12,
+        "pass_count": 0,
+        "total_visible": 5
+      },
+      "Conditionals": {
+        "hidden_count": 9,
+        "pass_count": 0,
+        "total_visible": 4
+      },
+      "Event Handling": {
+        "hidden_count": 3,
+        "pass_count": 0,
+        "total_visible": 1
+      },
+      "Functions": {
+        "hidden_count": 7,
+        "pass_count": 0,
+        "total_visible": 3
+      },
+      "Getting Started": {
+        "hidden_count": 0,
+        "pass_count": 4,
+        "total_visible": 5
+      },
+      "Iteration": {
+        "hidden_count": 3,
+        "pass_count": 0,
+        "total_visible": 2
+      },
+      "Standalone": {
+        "hidden_count": 0,
+        "pass_count": 0,
+        "total_visible": 1
+      },
+      "Variables": {
+        "hidden_count": 9,
+        "pass_count": 0,
+        "total_visible": 8
+      }
+    },
+    "topic_results": {
+      "Arrays": [
+        {
+          "description": "At least one array is declared (Q6.2)",
+          "feedback": "Try using an array to store multiple values, like int[] values = new int[5]",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasArrayDeclRule"
+        },
+        {
+          "description": "Iterates an array with an index-based for loop (alias of HasArrayIndexForLoop, copied post-Zita)",
+          "feedback": "Try using a for loop with an index to go through each array element",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "ArrayIndexForLoopRule"
+        },
+        {
+          "description": "Creates an array when declaring it, e.g. new int[5], {1, 2, 3} or new Ball[3] (composed post-Zita from ArrayPrimitiveInitRule / ArrayUserInitRule)",
+          "feedback": "Try creating your array when you declare it, like int[] scores = new int[5] or Ball[] balls = new Ball[3]",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "ArrayInitRule"
+        },
+        {
+          "description": "Writes to an array element, e.g. scores[i] = 10 or balls[i] = new Ball() (composed post-Zita from ArrayPrimitiveModifyRule / ArrayUserModifyRule)",
+          "feedback": "Try assigning a value to an array element, like scores[i] = 10 or balls[i] = new Ball()",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "ArrayModifyRule"
+        },
+        {
+          "description": "Reads an array element, e.g. ellipse(xs[i], 50, 5, 5) or balls[i].show() (composed post-Zita from ArrayPrimitiveUseRule / ArrayUserUseRule)",
+          "feedback": "Try reading an array element, like ellipse(xs[i], y, 5, 5) or balls[i].show()",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "ArrayUseRule"
+        }
+      ],
+      "Classes": [
+        {
+          "description": "An inner class method calls a drawing function",
+          "feedback": "Try adding a display() or draw() method to your class so it draws itself",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "ClassCallsDrawMethodRule"
+        },
+        {
+          "description": "At least one user-defined class has an explicit constructor",
+          "feedback": "Try adding a constructor to your class so each object can set itself up",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasClassWithConstructorRule"
+        },
+        {
+          "description": "Defines a custom class",
+          "feedback": "Try creating a class to group related variables and functions together",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasUserDefinedClass"
+        },
+        {
+          "description": "Class defines an explicit constructor",
+          "feedback": "Add a constructor to your class to set up its initial values",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasUserDefinedConstructor"
+        },
+        {
+          "description": "Instantiates a user-defined class",
+          "feedback": "Try instantiating your class with new, like Ball b = new Ball()",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "UsingUserDefinedClass"
+        }
+      ],
+      "Conditionals": [
+        {
+          "description": "Uses at least two if statements (else-if counts)",
+          "feedback": "Try adding if statements to make your sketch respond to different situations",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasConditionsRule"
+        },
+        {
+          "description": "Uses && or || somewhere in the sketch (not necessarily in an if condition; ! does not count)",
+          "feedback": "Try combining conditions with && (and) or || (or)",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasNoBooleanOperatorRule"
+        },
+        {
+          "description": "Uses else or else-if branching",
+          "feedback": "Try adding an else or else-if branch to handle alternative cases",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasNoElseStatementRule"
+        },
+        {
+          "description": "An if (or else-if) condition uses && or || (! alone does not count)",
+          "feedback": "Try combining two conditions in one if statement, like if (x > 0 && x < width)",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasIfWithBooleanOperatorRule"
+        }
+      ],
+      "Event Handling": [
+        {
+          "description": "Defines an event handler",
+          "feedback": "Try adding a mousePressed() or keyPressed() function for user interaction",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasEventHandlerRule"
+        }
+      ],
+      "Functions": [
+        {
+          "description": "Has a top-level function that returns a value",
+          "feedback": "Try writing a function that returns a value, like int add(int a, int b)",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasNonVoidFunctionDeclRule"
+        },
+        {
+          "description": "Has a top-level function with parameters",
+          "feedback": "Try adding parameters to your functions so they can work with different values",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasParamFunctionDeclRule"
+        },
+        {
+          "description": "Defines a custom function beyond setup()/draw()",
+          "feedback": "Try creating a custom function to organise repeated code",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasUserDefinedMethod"
+        }
+      ],
+      "Getting Started": [
+        {
+          "description": "Uses 2+ shape functions, e.g. rect(), ellipse(), line()",
+          "feedback": "Try using at least two shape functions like rect(), ellipse(), or line()",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "Has2DShapesRule"
+        },
+        {
+          "description": "Defines a void draw() function",
+          "feedback": "You've included a draw() function",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "pass",
+          "rule_name": "HasDrawRule"
+        },
+        {
+          "description": "Defines a void setup() function",
+          "feedback": "You've included a setup() function",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "pass",
+          "rule_name": "HasSetupRule"
+        },
+        {
+          "description": "Defines both void setup() and void draw() with correct signatures",
+          "feedback": "Your sketch has the standard Processing structure with setup() and draw()",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "pass",
+          "rule_name": "HasStandardProcessingStructure"
+        },
+        {
+          "description": "Sketch parses into a valid syntax tree (aliased from ProcessingJavaBuildRule; no compilation \u2014 processing-java is not run)",
+          "feedback": "Your code compiles successfully",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "pass",
+          "rule_name": "DoesItBuildRule"
+        }
+      ],
+      "Iteration": [
+        {
+          "description": "Uses a loop",
+          "feedback": "Try using a for or while loop to repeat something multiple times",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasLoopRule"
+        },
+        {
+          "description": "Uses the modulo operator",
+          "feedback": "Try using the % operator, for example to do something every Nth frame",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasModuloOperatorRule"
+        }
+      ],
+      "Standalone": [
+        {
+          "description": "Has a header comment matching a configurable pattern (default: any URL)",
+          "feedback": "Include a header comment with a link to your original source",
+          "level": null,
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasHeaderCommentRule"
+        }
+      ],
+      "Variables": [
+        {
+          "description": "Performs arithmetic on a global variable (write/modify)",
+          "feedback": "Try doing arithmetic with your variables, like x = x + speed",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "GlobalVarArithmeticRule"
+        },
+        {
+          "description": "Declares at least one global (main-tab) variable",
+          "feedback": "Try declaring a variable to store a value you use more than once",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "GlobalVarDeclRule"
+        },
+        {
+          "description": "Declares at least one global variable with an initializer (e.g. int score = 0, not just int score)",
+          "feedback": "Try giving your global variable a starting value, like int score = 0",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "GlobalVarInitRule"
+        },
+        {
+          "description": "Reads (uses) at least one global variable somewhere in the sketch",
+          "feedback": "Try using your global variable somewhere, like ellipse(score, 50, 5, 5)",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "GlobalVarUsageRule"
+        },
+        {
+          "description": "At least one local variable is declared (Q3.5) \u2014 distinct from fields",
+          "feedback": "Try declaring a variable inside a function, like float speed = 3 inside draw()",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasLocalVarDeclRule"
+        },
+        {
+          "description": "At least one local variable is read or written after declaration (Q3.6)",
+          "feedback": "Try using your local variable after you declare it, like x = x + speed",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "HasLocalVarUseRule"
+        },
+        {
+          "description": "Performs arithmetic on a local variable",
+          "feedback": "Try doing arithmetic with a local variable inside a function",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "LocalVarArithmeticRule"
+        },
+        {
+          "description": "Declares at least one local variable with an initializer",
+          "feedback": "Try giving a local variable a starting value, like int speed = 3",
+          "level": "basic",
+          "llm_guidance": "",
+          "result": "fail",
+          "rule_name": "LocalVarInitRule"
+        }
+      ]
+    }
+  },
+  "violations": {
+    "PixelHardcodeIgnoranceRule": [
+      {
+        "line": 7,
+        "message": "Do not use literals for pixels for {0} inside method {1}."
+      }
+    ]
+  },
+  "zita_commit": "0f479da2b43830195d4d4ae4a805f75e48e636c9",
+  "zita_version": "v4.2.5"
+}

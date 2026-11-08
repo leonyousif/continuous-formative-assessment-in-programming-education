@@ -1,0 +1,130 @@
+{
+  "baseline": {
+    "baseline_output_unchanged": true,
+    "changed_frozen_files": [
+      "prototype/configuration.py"
+    ],
+    "core_changed": false,
+    "new_prototype_files": [
+      "extensions/__init__.py",
+      "extensions/nesting_depth.py"
+    ]
+  },
+  "calculator_cases": [
+    {
+      "case": "empty_source",
+      "expected_calculator_output": 0,
+      "observed": 0,
+      "registered_extension_equal": true,
+      "source": ""
+    },
+    {
+      "case": "nested_blocks",
+      "expected_calculator_output": 3,
+      "observed": 3,
+      "registered_extension_equal": true,
+      "source": "void f(){ if(true){ for(;;){ } } }"
+    },
+    {
+      "case": "line_comments",
+      "expected_calculator_output": 1,
+      "observed": 1,
+      "registered_extension_equal": true,
+      "source": "void f(){ // {{{\n }"
+    },
+    {
+      "case": "block_comments",
+      "expected_calculator_output": 1,
+      "observed": 1,
+      "registered_extension_equal": true,
+      "source": "void f(){ /* {{{ */ }"
+    },
+    {
+      "case": "quoted_braces",
+      "expected_calculator_output": 1,
+      "observed": 1,
+      "registered_extension_equal": true,
+      "source": "void f(){ String s=\"{{{\"; }"
+    },
+    {
+      "case": "character_brace",
+      "expected_calculator_output": 1,
+      "observed": 1,
+      "registered_extension_equal": true,
+      "source": "void f(){ char x='{'; }"
+    },
+    {
+      "case": "escaped_quote",
+      "expected_calculator_output": 1,
+      "observed": 1,
+      "registered_extension_equal": true,
+      "source": "void f(){ String s=\"\\\"{{\"; }"
+    },
+    {
+      "case": "initializer_counts",
+      "expected_calculator_output": 2,
+      "observed": 2,
+      "registered_extension_equal": true,
+      "source": "void f(){ int[] a={1,2}; }"
+    },
+    {
+      "case": "unclosed_braces",
+      "expected_calculator_output": 2,
+      "observed": 2,
+      "registered_extension_equal": true,
+      "source": "{{"
+    },
+    {
+      "case": "unmatched_closing_clamps_zero",
+      "expected_calculator_output": 2,
+      "observed": 2,
+      "registered_extension_equal": true,
+      "source": "}{{"
+    },
+    {
+      "case": "even_backslash_quote_limitation",
+      "expected_calculator_output": 1,
+      "observed": 1,
+      "registered_extension_equal": true,
+      "source": "void f(){ String s=\"\\\\\"; if(true){ } }"
+    }
+  ],
+  "calculator_source": {
+    "path": "C:\\Users\\leony\\Desktop\\majordomo\\engine\\pipeline\\metrics\\calculator.py",
+    "sha256": "7e4d37344ca039586223024c1238d9b30679e8a11a0314cc6ea3096e7b091bcb"
+  },
+  "captured_files_verified": 12,
+  "fixture_reconciliation": [
+    {
+      "all_metric_values_equal": true,
+      "content_hash_equal": true,
+      "depth": 1,
+      "fixture": "a1",
+      "metric_count": 10
+    },
+    {
+      "all_metric_values_equal": true,
+      "content_hash_equal": true,
+      "depth": 3,
+      "fixture": "a2",
+      "metric_count": 10
+    },
+    {
+      "all_metric_values_equal": true,
+      "content_hash_equal": true,
+      "depth": 1,
+      "fixture": "b1",
+      "metric_count": 10
+    },
+    {
+      "all_metric_values_equal": true,
+      "content_hash_equal": true,
+      "depth": 1,
+      "fixture": "invalid",
+      "metric_count": 10
+    }
+  ],
+  "passed": true,
+  "protected_external_files_unchanged": 102,
+  "verified_at_utc": "2026-10-27T05:45:54.208604+00:00"
+}

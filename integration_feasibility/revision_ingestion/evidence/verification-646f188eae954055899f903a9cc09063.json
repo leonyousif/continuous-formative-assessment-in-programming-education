@@ -1,0 +1,197 @@
+{
+  "run_id": "646f188eae954055899f903a9cc09063",
+  "started_at_utc": "2026-11-06T17:10:46.357860+00:00",
+  "checks": {
+    "concurrent_identical": {
+      "passed": true,
+      "responses": [
+        {
+          "http_status": 200,
+          "body": {
+            "resultkey": "5a1019b0ad66f42da21322f3cc0640c22dcb30d5789046f3f6028ad300a5278f",
+            "status": "stored"
+          }
+        },
+        {
+          "http_status": 200,
+          "body": {
+            "resultkey": "5a1019b0ad66f42da21322f3cc0640c22dcb30d5789046f3f6028ad300a5278f",
+            "status": "existing"
+          }
+        }
+      ],
+      "validated": [
+        {
+          "phase": "validated",
+          "php_pid": 17828,
+          "database_pid": 24144,
+          "time": 1793985050.590434,
+          "result_id": "5a1019b0ad66f42da21322f3cc0640c22dcb30d5789046f3f6028ad300a5278f"
+        },
+        {
+          "phase": "validated",
+          "php_pid": 6568,
+          "database_pid": 8288,
+          "time": 1793985050.466493,
+          "result_id": "5a1019b0ad66f42da21322f3cc0640c22dcb30d5789046f3f6028ad300a5278f"
+        }
+      ],
+      "attempting": [
+        {
+          "phase": "attempting",
+          "php_pid": 17828,
+          "database_pid": 24144,
+          "time": 1793985050.832948,
+          "result_id": "5a1019b0ad66f42da21322f3cc0640c22dcb30d5789046f3f6028ad300a5278f"
+        },
+        {
+          "phase": "attempting",
+          "php_pid": 6568,
+          "database_pid": 8288,
+          "time": 1793985050.832491,
+          "result_id": "5a1019b0ad66f42da21322f3cc0640c22dcb30d5789046f3f6028ad300a5278f"
+        }
+      ],
+      "first_lock": {
+        "phase": "locked",
+        "php_pid": 6568,
+        "database_pid": 8288,
+        "time": 1793985050.839847,
+        "result_id": "5a1019b0ad66f42da21322f3cc0640c22dcb30d5789046f3f6028ad300a5278f"
+      },
+      "blocked_backend_activity": [
+        {
+          "pid": "24144",
+          "state": "idle",
+          "query": "SELECT pg_try_advisory_lock($1, $2) AS locked"
+        }
+      ],
+      "row": {
+        "count": 1,
+        "payloadhash": "19c3471acc9ca8efa1fe8ff4adf5bd90d91968203e11ada01900680685396ba8",
+        "exact_envelope": true,
+        "resultkey": "5a1019b0ad66f42da21322f3cc0640c22dcb30d5789046f3f6028ad300a5278f",
+        "cmid": "2"
+      },
+      "readback": {
+        "http_status": 200,
+        "status": "current",
+        "exact_envelope": true,
+        "envelope_sha256": "19c3471acc9ca8efa1fe8ff4adf5bd90d91968203e11ada01900680685396ba8"
+      }
+    },
+    "concurrent_conflicting": {
+      "passed": true,
+      "responses": [
+        {
+          "http_status": 200,
+          "body": {
+            "resultkey": "0daee23f9a3b4ed9c908f321ac3e977bf587482b412fb5bdd596cf2e68b6cbdb",
+            "status": "stored"
+          }
+        },
+        {
+          "http_status": 200,
+          "body": {
+            "exception": "core\\exception\\invalid_parameter_exception",
+            "errorcode": "invalidparameter",
+            "message": "Invalid parameter value detected"
+          }
+        }
+      ],
+      "validated": [
+        {
+          "phase": "validated",
+          "php_pid": 17828,
+          "database_pid": 11704,
+          "time": 1793985052.531062,
+          "result_id": "0daee23f9a3b4ed9c908f321ac3e977bf587482b412fb5bdd596cf2e68b6cbdb"
+        },
+        {
+          "phase": "validated",
+          "php_pid": 6568,
+          "database_pid": 2984,
+          "time": 1793985052.501837,
+          "result_id": "0daee23f9a3b4ed9c908f321ac3e977bf587482b412fb5bdd596cf2e68b6cbdb"
+        }
+      ],
+      "attempting": [
+        {
+          "phase": "attempting",
+          "php_pid": 17828,
+          "database_pid": 11704,
+          "time": 1793985052.794471,
+          "result_id": "0daee23f9a3b4ed9c908f321ac3e977bf587482b412fb5bdd596cf2e68b6cbdb"
+        },
+        {
+          "phase": "attempting",
+          "php_pid": 6568,
+          "database_pid": 2984,
+          "time": 1793985052.794211,
+          "result_id": "0daee23f9a3b4ed9c908f321ac3e977bf587482b412fb5bdd596cf2e68b6cbdb"
+        }
+      ],
+      "first_lock": {
+        "phase": "locked",
+        "php_pid": 6568,
+        "database_pid": 2984,
+        "time": 1793985052.796886,
+        "result_id": "0daee23f9a3b4ed9c908f321ac3e977bf587482b412fb5bdd596cf2e68b6cbdb"
+      },
+      "blocked_backend_activity": [
+        {
+          "pid": "11704",
+          "state": "idle",
+          "query": "SELECT pg_try_advisory_lock($1, $2) AS locked"
+        }
+      ],
+      "row": {
+        "count": 1,
+        "payloadhash": "b465715fe88a696916b21c174e5d9d4f09568ea950e162d84807a0b997d4cf36",
+        "exact_envelope": true,
+        "resultkey": "0daee23f9a3b4ed9c908f321ac3e977bf587482b412fb5bdd596cf2e68b6cbdb",
+        "cmid": "2"
+      },
+      "readback": {
+        "http_status": 200,
+        "status": "current",
+        "exact_envelope": true,
+        "envelope_sha256": "b465715fe88a696916b21c174e5d9d4f09568ea950e162d84807a0b997d4cf36"
+      }
+    }
+  },
+  "failures": [
+    "Traceback (most recent call last):\n  File \"D:\\compTHESISagy\\integration_feasibility\\revision_ingestion\\scripts\\test_verification.py\", line 414, in run\n    self.race()\n    ~~~~~~~~~^^\n  File \"D:\\compTHESISagy\\integration_feasibility\\revision_ingestion\\scripts\\test_verification.py\", line 285, in race\n    assert changed['submission']['timemodified'] == self.backup['submission']['timemodified'] + 1\n                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~\nTypeError: can only concatenate str (not \"int\") to str\n"
+  ],
+  "environment": {
+    "php": "8.3.36",
+    "moodle": "5.2.4 (Build: 20261005)",
+    "dbport": 55433,
+    "lock_factory": "\\core\\lock\\postgres_lock_factory",
+    "database": "PostgreSQL 18.3 on x86_64-windows, compiled by msvc-19.44.35225, 64-bit"
+  },
+  "instrumentation": {
+    "canonical_sha256": "01b11303843c53484c7a9972f5b09f25a1e8cb1e3767d5d3b21aed9bf1b76a4d",
+    "instrumented_sha256": "df05ddcc3a9c1665ab1e26a9a721a4530355ecf377ff8c5264af9e05dd4dec78",
+    "only_runtime_plugin_changed": true,
+    "phases": [
+      "validated before lock",
+      "attempting lock",
+      "locked before row lookup/store"
+    ]
+  },
+  "workers": [
+    {
+      "pid": 6568,
+      "port": 8082
+    },
+    {
+      "pid": 17828,
+      "port": 8083
+    }
+  ],
+  "fixture_restored_exactly": true,
+  "runtime_instrumentation_removed": true,
+  "workers_stopped": true,
+  "finished_at_utc": "2026-11-06T17:10:56.396631+00:00"
+}

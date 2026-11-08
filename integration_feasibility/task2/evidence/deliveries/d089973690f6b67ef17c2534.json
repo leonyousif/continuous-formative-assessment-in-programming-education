@@ -1,0 +1,17 @@
+{
+  "reference": "d089973690f6b67ef17c2534",
+  "state": "available",
+  "idempotent": true,
+  "binding": "a1_main",
+  "identity": {
+    "course_id": 2,
+    "course_module_id": 2,
+    "assignment_id": 1,
+    "user_id": 3,
+    "submission_id": 1,
+    "attempt_number": 0,
+    "modified_at": 1793076944
+  },
+  "source_content_hash": "695f2539de49e13ad4254268984d5fc459a51d0039d318cff34a36260e7dc308",
+  "verified_at_utc": "2026-10-27T05:08:17.509555+00:00"
+}

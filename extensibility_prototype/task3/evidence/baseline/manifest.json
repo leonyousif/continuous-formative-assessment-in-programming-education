@@ -1,0 +1,14 @@
+{
+  "extension_exists": false,
+  "frozen_at_utc": "2026-10-27T05:39:32.075312+00:00",
+  "sha256": {
+    "output/baseline.html": "5b1e137913e178ee658e9ab9a9c0ebe0707459f76f373a7ad8aacaee29ebe71f",
+    "output/baseline.json": "e9aa71b93b2a25c3cf86861fd2db06fea4633be08a2ecf8c002c495a1012b797",
+    "prototype/__init__.py": "daeba1b8d486b3851ad337341f8ce00e9fd3e0af16f582af614f924371d7a998",
+    "prototype/baseline.py": "57c48bd26d969139f937d38721608b5c6123bb2f51476cc3a4659f53470bf839",
+    "prototype/configuration.py": "f5686c280ba44fab413fbd915485ee0321341b6d24c9f3231bfd5634879baaa4",
+    "prototype/core.py": "e578be7ce1166bc662d15de30f4523b1bed09221d713b186ddf128c99b60b514",
+    "prototype/demo.py": "fe7e854315e8695110489e0aafca07069d924abcdeb04032c0e9f0f02ab7fe3d",
+    "tests/test_baseline.py": "2ce6c041f5c0d4f94078dba84de21dfc0e7505c899c002ede9339fdc8c2d7ad7"
+  }
+}

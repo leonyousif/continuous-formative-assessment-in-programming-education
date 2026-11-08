@@ -1,0 +1,25 @@
+﻿{
+    "run_id":  "f80a383ebd30406a8219965b22311cee",
+    "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_followup.ps1 -RestoreProbe",
+    "started_at_utc":  "2026-11-07T16:56:02.0567777Z",
+    "environment":  {
+                        "url":  "http://localhost:8081",
+                        "database_port":  55433,
+                        "php":  "8.3.36",
+                        "postgresql":  "pg_ctl (PostgreSQL) 18.3",
+                        "python":  "Python 3.14.3"
+                    },
+    "checks":  {
+                   "restore_probe":  {
+                                         "command":  "python -B scripts/test_student_states.py --restore-probe",
+                                         "started_at_utc":  "2026-11-07T16:56:03.0047297Z",
+                                         "exit_code":  0
+                                     }
+               },
+    "failures":  [
+
+                 ],
+    "php_stopped":  true,
+    "postgresql_stopped":  true,
+    "finished_at_utc":  "2026-11-07T16:56:14.0127495Z"
+}

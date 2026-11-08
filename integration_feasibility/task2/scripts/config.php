@@ -1,0 +1,21 @@
+<?php
+unset($CFG);
+global $CFG;
+$CFG = new stdClass();
+$CFG->dbtype = 'pgsql';
+$CFG->dblibrary = 'native';
+$CFG->dbhost = getenv('TASK2_DB_HOST') ?: 'db';
+$CFG->dbname = 'moodle_task2';
+$CFG->dbuser = 'moodle_task2';
+$CFG->dbpass = getenv('TASK2_DB_PASSWORD');
+$CFG->prefix = 'mdl_';
+$CFG->dboptions = ['dbpersist' => false, 'dbport' => (int)(getenv('TASK2_DB_PORT') ?: 5432), 'dbsocket' => false];
+$CFG->wwwroot = 'http://localhost:8080';
+$CFG->dataroot = getenv('TASK2_DATAROOT') ?: '/var/moodledata';
+$CFG->directorypermissions = 02770;
+$CFG->admin = 'admin';
+$CFG->noemailever = true;
+$CFG->upgradekey = 'local-task2';
+$CFG->disableupdateautodeploy = true;
+$CFG->disableupdatenotifications = true;
+require_once(__DIR__ . '/lib/setup.php');

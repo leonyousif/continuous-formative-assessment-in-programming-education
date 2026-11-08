@@ -1,0 +1,11 @@
+FROM php:8.3-apache
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      libpq-dev libicu-dev libzip-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev libonig-dev libxml2-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install -j2 pgsql intl zip gd mbstring soap opcache exif \
+    && rm -rf /var/lib/apt/lists/*
+RUN sed -ri 's!/var/www/html!/var/www/moodle/public!g' /etc/apache2/sites-available/000-default.conf \
+    && printf 'ServerName localhost\n<Directory /var/www/moodle/public>\nRequire all granted\nAllowOverride None\n</Directory>\n' > /etc/apache2/conf-available/task2.conf \
+    && a2enconf task2
+COPY php.ini /usr/local/etc/php/conf.d/task2.ini
+WORKDIR /var/www/moodle

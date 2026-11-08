@@ -1,0 +1,122 @@
+- status
+- link "Skip to main content":
+  - /url: "#maincontent"
+- navigation "Site navigation":
+  - link "TASK2":
+    - /url: http://localhost:8080/my/
+  - navigation:
+    - menubar:
+      - menuitem "Dashboard"
+      - text: 
+  - button "Show notification window with 3 new notifications":
+    - generic: 
+    - generic: "3"
+  - button "Toggle messaging drawer":
+    - generic: 
+  - button "User menu":
+    - img "Synthetic Student A": SS
+    - text: 
+- button "Open course index":
+  - generic: Open course index
+- banner:
+  - navigation "Breadcrumb":
+    - list:
+      - link "TASK2_COURSE":
+        - /url: http://localhost:8080/course/view.php?id=2
+      - text: /
+      - link "General":
+        - /url: http://localhost:8080/course/section.php?id=1
+      - listitem: / Main controlled assignment
+  - heading "Main controlled assignment" [level=1]
+- generic: Synthetic Processing submission for the connector experiment.
+- main:
+  - button "Edit submission"
+  - button "Remove submission"
+  - heading "Submission status" [level=3]
+  - table "Submission status":
+    - caption: Submission status
+    - rowgroup:
+      - row "Attempt number This is attempt 2 ( 3 attempts allowed ).":
+        - rowheader "Attempt number"
+        - cell "This is attempt 2 ( 3 attempts allowed )."
+      - row "Submission status Submitted for grading":
+        - rowheader "Submission status"
+        - cell "Submitted for grading"
+      - row "Grading status Not graded":
+        - rowheader "Grading status"
+        - cell "Not graded"
+      - row "Last modified Tuesday, 27 October 2026, 4:00 PM":
+        - rowheader "Last modified"
+        - cell "Tuesday, 27 October 2026, 4:00 PM"
+      - row "File submissions Task2Sketch.pde Task2Sketch.pde 27 October 2026, 4:00 PM":
+        - rowheader "File submissions"
+        - cell "Task2Sketch.pde Task2Sketch.pde 27 October 2026, 4:00 PM":
+          - table:
+            - rowgroup:
+              - row "Task2Sketch.pde Task2Sketch.pde 27 October 2026, 4:00 PM":
+                - cell
+                - cell "Task2Sketch.pde Task2Sketch.pde 27 October 2026, 4:00 PM":
+                  - img "Task2Sketch.pde"
+                  - link "Task2Sketch.pde":
+                    - /url: http://localhost:8080/pluginfile.php/18/assignsubmission_file/submission_files/5/Task2Sketch.pde?forcedownload=1
+                  - generic: 27 October 2026, 4:00 PM
+      - row "Submission comments CommentsComments (0)":
+        - rowheader "Submission comments"
+        - cell "CommentsComments (0)":
+          - button "CommentsComments (0)":
+            - img "Comments"
+            - generic: Comments (0)
+  - heading "Feedback" [level=3]
+  - table "Feedback":
+    - caption: Feedback
+    - rowgroup:
+      - row "Feedback comments View full Available feedback Attempt 2. Automated formative feedback; no numeric grade. Check Outcome Source lines Rule guidance HasArrayDeclRule pass 2...":
+        - rowheader "Feedback comments"
+        - cell "View full Available feedback Attempt 2. Automated formative feedback; no numeric grade. Check Outcome Source lines Rule guidance HasArrayDeclRule pass 2...":
+          - button "View full":
+            - img "View full": +
+          - heading "Available feedback" [level=3]
+          - paragraph: Attempt 2. Automated formative feedback; no numeric grade.
+          - table:
+            - rowgroup:
+              - row "Check Outcome Source lines Rule guidance":
+                - columnheader "Check"
+                - columnheader "Outcome"
+                - columnheader "Source lines"
+                - columnheader "Rule guidance"
+            - rowgroup:
+              - row "HasArrayDeclRule pass 2...":
+                - cell "HasArrayDeclRule"
+                - cell "pass"
+                - cell "2..."
+          - text: 
+  - heading "Previous attempts" [level=3]
+  - 'heading "Attempt 1: Tuesday, 27 October 2026, 3:55 PM" [level=4]'
+  - 'table "Attempt 1: Tuesday, 27 October 2026, 3:55 PM"':
+    - caption: "Attempt 1: Tuesday, 27 October 2026, 3:55 PM"
+    - rowgroup:
+      - row "Submission status Submitted for grading":
+        - rowheader "Submission status"
+        - cell "Submitted for grading"
+      - row "File submissions Task2Sketch.pde Task2Sketch.pde 27 October 2026, 3:55 PM":
+        - rowheader "File submissions"
+        - cell "Task2Sketch.pde Task2Sketch.pde 27 October 2026, 3:55 PM":
+          - table:
+            - rowgroup:
+              - row "Task2Sketch.pde Task2Sketch.pde 27 October 2026, 3:55 PM":
+                - cell
+                - cell "Task2Sketch.pde Task2Sketch.pde 27 October 2026, 3:55 PM":
+                  - img "Task2Sketch.pde"
+                  - link "Task2Sketch.pde":
+                    - /url: http://localhost:8080/pluginfile.php/18/assignsubmission_file/submission_files/1/Task2Sketch.pde?forcedownload=1
+                  - generic: 27 October 2026, 3:55 PM
+      - row "Submission comments CommentsComments (0)":
+        - rowheader "Submission comments"
+        - cell "CommentsComments (0)":
+          - button "CommentsComments (0)":
+            - img "Comments"
+            - generic: Comments (0)
+- contentinfo:
+  - button "Show footer":
+    - generic: "?"
+  - text: 

@@ -1,0 +1,433 @@
+{
+  "run_id": "047904ffcd084bbfba881fd55304a041",
+  "started_at_utc": "2026-11-06T17:11:29.424280+00:00",
+  "checks": {
+    "concurrent_identical": {
+      "passed": true,
+      "responses": [
+        {
+          "http_status": 200,
+          "body": {
+            "resultkey": "12f6724d1d14b3b428103cce1f5622a5cbaa6ed64527b24c08b09b90fe0d7af7",
+            "status": "existing"
+          }
+        },
+        {
+          "http_status": 200,
+          "body": {
+            "resultkey": "12f6724d1d14b3b428103cce1f5622a5cbaa6ed64527b24c08b09b90fe0d7af7",
+            "status": "stored"
+          }
+        }
+      ],
+      "validated": [
+        {
+          "phase": "validated",
+          "php_pid": 21720,
+          "database_pid": 9152,
+          "time": 1793985093.245333,
+          "result_id": "12f6724d1d14b3b428103cce1f5622a5cbaa6ed64527b24c08b09b90fe0d7af7"
+        },
+        {
+          "phase": "validated",
+          "php_pid": 21824,
+          "database_pid": 18996,
+          "time": 1793985093.245333,
+          "result_id": "12f6724d1d14b3b428103cce1f5622a5cbaa6ed64527b24c08b09b90fe0d7af7"
+        }
+      ],
+      "attempting": [
+        {
+          "phase": "attempting",
+          "php_pid": 21720,
+          "database_pid": 9152,
+          "time": 1793985093.515928,
+          "result_id": "12f6724d1d14b3b428103cce1f5622a5cbaa6ed64527b24c08b09b90fe0d7af7"
+        },
+        {
+          "phase": "attempting",
+          "php_pid": 21824,
+          "database_pid": 18996,
+          "time": 1793985093.51625,
+          "result_id": "12f6724d1d14b3b428103cce1f5622a5cbaa6ed64527b24c08b09b90fe0d7af7"
+        }
+      ],
+      "first_lock": {
+        "phase": "locked",
+        "php_pid": 21720,
+        "database_pid": 9152,
+        "time": 1793985093.518961,
+        "result_id": "12f6724d1d14b3b428103cce1f5622a5cbaa6ed64527b24c08b09b90fe0d7af7"
+      },
+      "blocked_backend_activity": [
+        {
+          "pid": "18996",
+          "state": "idle",
+          "query": "SELECT pg_try_advisory_lock($1, $2) AS locked"
+        }
+      ],
+      "row": {
+        "count": 1,
+        "payloadhash": "eda49d72465024f15a41209295ecfe653399f67301a3bfa8e4df65405ac17707",
+        "exact_envelope": true,
+        "resultkey": "12f6724d1d14b3b428103cce1f5622a5cbaa6ed64527b24c08b09b90fe0d7af7",
+        "cmid": "2"
+      },
+      "readback": {
+        "http_status": 200,
+        "status": "current",
+        "exact_envelope": true,
+        "envelope_sha256": "eda49d72465024f15a41209295ecfe653399f67301a3bfa8e4df65405ac17707"
+      }
+    },
+    "concurrent_conflicting": {
+      "passed": true,
+      "responses": [
+        {
+          "http_status": 200,
+          "body": {
+            "exception": "core\\exception\\invalid_parameter_exception",
+            "errorcode": "invalidparameter",
+            "message": "Invalid parameter value detected"
+          }
+        },
+        {
+          "http_status": 200,
+          "body": {
+            "resultkey": "fe54d9a893106142d3ce0780c89171774a2382e4479fc74c6483606b97b29a08",
+            "status": "stored"
+          }
+        }
+      ],
+      "validated": [
+        {
+          "phase": "validated",
+          "php_pid": 21720,
+          "database_pid": 25088,
+          "time": 1793985095.193684,
+          "result_id": "fe54d9a893106142d3ce0780c89171774a2382e4479fc74c6483606b97b29a08"
+        },
+        {
+          "phase": "validated",
+          "php_pid": 21824,
+          "database_pid": 26060,
+          "time": 1793985095.175167,
+          "result_id": "fe54d9a893106142d3ce0780c89171774a2382e4479fc74c6483606b97b29a08"
+        }
+      ],
+      "attempting": [
+        {
+          "phase": "attempting",
+          "php_pid": 21720,
+          "database_pid": 25088,
+          "time": 1793985095.461667,
+          "result_id": "fe54d9a893106142d3ce0780c89171774a2382e4479fc74c6483606b97b29a08"
+        },
+        {
+          "phase": "attempting",
+          "php_pid": 21824,
+          "database_pid": 26060,
+          "time": 1793985095.461667,
+          "result_id": "fe54d9a893106142d3ce0780c89171774a2382e4479fc74c6483606b97b29a08"
+        }
+      ],
+      "first_lock": {
+        "phase": "locked",
+        "php_pid": 21720,
+        "database_pid": 25088,
+        "time": 1793985095.464407,
+        "result_id": "fe54d9a893106142d3ce0780c89171774a2382e4479fc74c6483606b97b29a08"
+      },
+      "blocked_backend_activity": [
+        {
+          "pid": "26060",
+          "state": "idle",
+          "query": "SELECT pg_try_advisory_lock($1, $2) AS locked"
+        }
+      ],
+      "row": {
+        "count": 1,
+        "payloadhash": "eca83e95ec72708afc23639c45121c01a49872589d5646ab650d82a898a9dafa",
+        "exact_envelope": true,
+        "resultkey": "fe54d9a893106142d3ce0780c89171774a2382e4479fc74c6483606b97b29a08",
+        "cmid": "2"
+      },
+      "readback": {
+        "http_status": 200,
+        "status": "current",
+        "exact_envelope": true,
+        "envelope_sha256": "eca83e95ec72708afc23639c45121c01a49872589d5646ab650d82a898a9dafa"
+      }
+    },
+    "revision_race": {
+      "passed": true,
+      "validated": [
+        {
+          "phase": "validated",
+          "php_pid": 21824,
+          "database_pid": 18832,
+          "time": 1793985097.299087,
+          "result_id": "34c95b0c31b02783ebbd79792cbac8195c5bd467ea8ac90c2ffc81e8b7dcb51d"
+        }
+      ],
+      "lock": [
+        {
+          "phase": "locked",
+          "php_pid": 21824,
+          "database_pid": 18832,
+          "time": 1793985097.566195,
+          "result_id": "34c95b0c31b02783ebbd79792cbac8195c5bd467ea8ac90c2ffc81e8b7dcb51d"
+        }
+      ],
+      "put": {
+        "http_status": 200,
+        "body": {
+          "resultkey": "34c95b0c31b02783ebbd79792cbac8195c5bd467ea8ac90c2ffc81e8b7dcb51d",
+          "status": "stored"
+        }
+      },
+      "row": {
+        "count": 1,
+        "payloadhash": "f1b8338b150af65ec78daf463854d746538078b348ca43e07511bf93f00f5b07",
+        "exact_envelope": true,
+        "resultkey": "34c95b0c31b02783ebbd79792cbac8195c5bd467ea8ac90c2ffc81e8b7dcb51d",
+        "cmid": "2"
+      },
+      "before_timestamp": "1793076944",
+      "changed_timestamp": "1793076945",
+      "before_file_sha256": "695f2539de49e13ad4254268984d5fc459a51d0039d318cff34a36260e7dc308",
+      "changed_file_sha256": "b24832b3090193506867f0d2c4d5ce558085ec379de34e0e1551e39af32ee7c6",
+      "readback_while_changed": {
+        "http_status": 200,
+        "status": "stale",
+        "exact_envelope": true,
+        "envelope_sha256": "f1b8338b150af65ec78daf463854d746538078b348ca43e07511bf93f00f5b07"
+      },
+      "restored_exact_snapshot": true,
+      "readback_after_restore": {
+        "http_status": 200,
+        "status": "current",
+        "exact_envelope": true,
+        "envelope_sha256": "f1b8338b150af65ec78daf463854d746538078b348ca43e07511bf93f00f5b07"
+      },
+      "conclusion": "Old validated envelope is stored after an independent submission change; readback detects stale. No atomic submission protection."
+    },
+    "administrator_access": {
+      "passed": true,
+      "put": {
+        "http_status": 200,
+        "body": {
+          "resultkey": "7696af05eddf755462ea66efc9d253cd0fbbaa247904e612558f9eb236b672ab",
+          "status": "stored"
+        }
+      },
+      "readback": {
+        "http_status": 200,
+        "status": "current",
+        "exact_envelope": true,
+        "envelope_sha256": "d73863d914d0155f9142c46c725ce8012f12f24fbfb4e5215930b408f54848b5"
+      }
+    },
+    "student_denied_both_functions": {
+      "passed": true,
+      "put": {
+        "http_status": 200,
+        "body": {
+          "exception": "core\\exception\\required_capability_exception",
+          "errorcode": "nopermissions",
+          "message": "Sorry, but you do not currently have permissions to do that (Exchange revision-bound analysis results)."
+        }
+      },
+      "readback": {
+        "http_status": 200,
+        "body": {
+          "exception": "core\\exception\\required_capability_exception",
+          "errorcode": "nopermissions",
+          "message": "Sorry, but you do not currently have permissions to do that (Exchange revision-bound analysis results)."
+        }
+      },
+      "rows_created": 0
+    },
+    "outsider_denied_both_functions": {
+      "passed": true,
+      "put": {
+        "http_status": 200,
+        "body": {
+          "exception": "core\\exception\\require_login_exception",
+          "errorcode": "requireloginerror",
+          "message": "Course or activity not accessible."
+        }
+      },
+      "readback": {
+        "http_status": 200,
+        "body": {
+          "exception": "core\\exception\\require_login_exception",
+          "errorcode": "requireloginerror",
+          "message": "Course or activity not accessible."
+        }
+      },
+      "rows_created": 0
+    },
+    "live_file_content": {
+      "passed": true,
+      "submission_timestamp_unchanged": true,
+      "original_file_sha256": "695f2539de49e13ad4254268984d5fc459a51d0039d318cff34a36260e7dc308",
+      "changed_file_sha256": "b24832b3090193506867f0d2c4d5ce558085ec379de34e0e1551e39af32ee7c6",
+      "ingestion_while_changed": {
+        "http_status": 200,
+        "body": {
+          "exception": "core\\exception\\invalid_parameter_exception",
+          "errorcode": "invalidparameter",
+          "message": "Invalid parameter value detected"
+        }
+      },
+      "rows_for_rejected_delivery": 0,
+      "readback_while_changed": {
+        "http_status": 200,
+        "status": "stale",
+        "exact_envelope": true,
+        "envelope_sha256": "8f5254bf73d8af5ef9c83ab0550df1642dc3369c96d971d87a421c839c191805"
+      },
+      "restored_exact_snapshot": true,
+      "readback_after_restore": {
+        "http_status": 200,
+        "status": "current",
+        "exact_envelope": true,
+        "envelope_sha256": "8f5254bf73d8af5ef9c83ab0550df1642dc3369c96d971d87a421c839c191805"
+      },
+      "ingestion_after_restore": {
+        "http_status": 200,
+        "body": {
+          "resultkey": "53b3d6f6ceb49e7a739cd257f83bde415b4a9a12b7e0efbee6459a9edabd92df",
+          "status": "stored"
+        }
+      }
+    },
+    "first_delivery_corruption_detected": {
+      "passed": true,
+      "original_digest": "0a8efd0bebcb7b9413e2dafe8a837222982771c5da6937f06b74ac68901eb1f1",
+      "corrupted_digest": "ed5e568ed445cb333e7e71f71ec2cc6b4075e2cb290a7c573898e27015f3f6ae",
+      "corrupt_delivery": {
+        "http_status": 200,
+        "body": {
+          "exception": "core\\exception\\invalid_parameter_exception",
+          "errorcode": "invalidparameter",
+          "message": "Invalid parameter value detected"
+        }
+      },
+      "rows_after_rejection": 0,
+      "correct_delivery": {
+        "http_status": 200,
+        "body": {
+          "resultkey": "61499f2b6bb85c942736a4fac23346244cc60ed61d2257ce7f3e8643e76e6192",
+          "status": "stored"
+        }
+      },
+      "row": {
+        "count": 1,
+        "payloadhash": "0a8efd0bebcb7b9413e2dafe8a837222982771c5da6937f06b74ac68901eb1f1",
+        "exact_envelope": true,
+        "resultkey": "61499f2b6bb85c942736a4fac23346244cc60ed61d2257ce7f3e8643e76e6192",
+        "cmid": "2"
+      },
+      "readback": {
+        "http_status": 200,
+        "status": "current",
+        "exact_envelope": true,
+        "envelope_sha256": "0a8efd0bebcb7b9413e2dafe8a837222982771c5da6937f06b74ac68901eb1f1"
+      }
+    },
+    "missing_digest": {
+      "passed": true,
+      "response": {
+        "http_status": 200,
+        "body": {
+          "exception": "core\\exception\\invalid_parameter_exception",
+          "errorcode": "invalidparameter",
+          "message": "Invalid parameter value detected"
+        }
+      },
+      "rows_created": 0
+    },
+    "malformed_digest": {
+      "passed": true,
+      "response": {
+        "http_status": 200,
+        "body": {
+          "exception": "core\\exception\\invalid_parameter_exception",
+          "errorcode": "invalidparameter",
+          "message": "Invalid parameter value detected"
+        }
+      },
+      "rows_created": 0
+    },
+    "incorrect_digest": {
+      "passed": true,
+      "response": {
+        "http_status": 200,
+        "body": {
+          "exception": "core\\exception\\invalid_parameter_exception",
+          "errorcode": "invalidparameter",
+          "message": "Invalid parameter value detected"
+        }
+      },
+      "rows_created": 0
+    },
+    "recomputed_digest_cannot_prove_truth": {
+      "passed": true,
+      "put": {
+        "http_status": 200,
+        "body": {
+          "resultkey": "7b19cc5029973fecf0eec8d6959c4e7db1f377befb6e3d102422e9a60c6ec751",
+          "status": "stored"
+        }
+      },
+      "row": {
+        "count": 1,
+        "payloadhash": "4e2e022b29de5ea01c67b9e2e68e12db5608803954bb4cb49f13b5ad927d3e35",
+        "exact_envelope": true,
+        "resultkey": "7b19cc5029973fecf0eec8d6959c4e7db1f377befb6e3d102422e9a60c6ec751",
+        "cmid": "2"
+      },
+      "readback": {
+        "http_status": 200,
+        "status": "current",
+        "exact_envelope": true,
+        "envelope_sha256": "4e2e022b29de5ea01c67b9e2e68e12db5608803954bb4cb49f13b5ad927d3e35"
+      },
+      "fabricated_code_lines": 999999
+    }
+  },
+  "failures": [],
+  "environment": {
+    "php": "8.3.36",
+    "moodle": "5.2.4 (Build: 20261005)",
+    "dbport": 55433,
+    "lock_factory": "\\core\\lock\\postgres_lock_factory",
+    "database": "PostgreSQL 18.3 on x86_64-windows, compiled by msvc-19.44.35225, 64-bit"
+  },
+  "instrumentation": {
+    "canonical_sha256": "01b11303843c53484c7a9972f5b09f25a1e8cb1e3767d5d3b21aed9bf1b76a4d",
+    "instrumented_sha256": "df05ddcc3a9c1665ab1e26a9a721a4530355ecf377ff8c5264af9e05dd4dec78",
+    "only_runtime_plugin_changed": true,
+    "phases": [
+      "validated before lock",
+      "attempting lock",
+      "locked before row lookup/store"
+    ]
+  },
+  "workers": [
+    {
+      "pid": 21824,
+      "port": 8082
+    },
+    {
+      "pid": 21720,
+      "port": 8083
+    }
+  ],
+  "fixture_restored_exactly": true,
+  "runtime_instrumentation_removed": true,
+  "workers_stopped": true,
+  "finished_at_utc": "2026-11-06T17:11:50.991918+00:00"
+}

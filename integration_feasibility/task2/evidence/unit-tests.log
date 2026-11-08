@@ -1,0 +1,15 @@
+test_genuine_result_is_accepted (test_connector.BoundaryTests.test_genuine_result_is_accepted) ... ok
+test_graded_assignment_is_rejected_before_a_write (test_connector.BoundaryTests.test_graded_assignment_is_rejected_before_a_write) ... ok
+test_nested_moodle_arguments_preserve_false_and_explicit_zero_attempt (test_connector.BoundaryTests.test_nested_moodle_arguments_preserve_false_and_explicit_zero_attempt) ... ok
+test_real_parse_error_cannot_be_claimed_available (test_connector.BoundaryTests.test_real_parse_error_cannot_be_claimed_available) ... ok
+test_record_reference_separates_attempts_and_processing_states (test_connector.BoundaryTests.test_record_reference_separates_attempts_and_processing_states) ... ok
+test_rule_guidance_is_escaped (test_connector.BoundaryTests.test_rule_guidance_is_escaped) ... ok
+test_tampered_outcome_or_metric_is_rejected (test_connector.BoundaryTests.test_tampered_outcome_or_metric_is_rejected) ... ok
+test_unsupported_contract_or_processing_state_is_rejected (test_connector.BoundaryTests.test_unsupported_contract_or_processing_state_is_rejected) ... ok
+test_waiting_processing_and_error_do_not_claim_pass_or_fail (test_connector.BoundaryTests.test_waiting_processing_and_error_do_not_claim_pass_or_fail) ... ok
+test_wrong_user_assignment_attempt_and_revision_are_rejected (test_connector.BoundaryTests.test_wrong_user_assignment_attempt_and_revision_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.012s
+
+OK

@@ -1,0 +1,48 @@
+﻿{
+    "run_id":  "3547d03c0b454e95b2c5661612db1405",
+    "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_followup.ps1",
+    "started_at_utc":  "2026-11-07T16:50:01.7296803Z",
+    "environment":  {
+                        "url":  "http://localhost:8081",
+                        "database_port":  55433,
+                        "php":  "8.3.36",
+                        "postgresql":  "pg_ctl (PostgreSQL) 18.3",
+                        "python":  "Python 3.14.3"
+                    },
+    "checks":  {
+                   "test_student":  {
+                                        "command":  "python -B scripts/test_student.py",
+                                        "started_at_utc":  "2026-11-07T16:50:04.4612714Z",
+                                        "exit_code":  1
+                                    },
+                   "test_student_states":  {
+                                               "command":  "python -B scripts/test_student_states.py",
+                                               "started_at_utc":  "2026-11-07T16:50:06.8410062Z",
+                                               "exit_code":  1
+                                           },
+                   "test_verification":  {
+                                             "command":  "python -B scripts/test_verification.py",
+                                             "started_at_utc":  "2026-11-07T16:50:09.1082301Z",
+                                             "exit_code":  0
+                                         },
+                   "test_stale":  {
+                                      "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test_stale.ps1",
+                                      "started_at_utc":  "2026-11-07T16:51:12.6198434Z",
+                                      "exit_code":  1
+                                  },
+                   "test_live":  {
+                                     "command":  "python -B scripts/test_live.py",
+                                     "started_at_utc":  "2026-11-07T16:51:15.8967979Z",
+                                     "exit_code":  1
+                                 }
+               },
+    "failures":  [
+                     "test_student exited with code 1",
+                     "test_student_states exited with code 1",
+                     "test_stale exited with code 1",
+                     "test_live exited with code 1"
+                 ],
+    "php_stopped":  true,
+    "postgresql_stopped":  true,
+    "finished_at_utc":  "2026-11-07T16:51:18.2423595Z"
+}

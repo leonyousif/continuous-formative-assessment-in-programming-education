@@ -1,0 +1,23 @@
+{
+  "run_id": "e7067f4e82404830997e2aece477beaf",
+  "command": "python -B scripts/test_student.py",
+  "started_at_utc": "2026-11-07T16:50:04.614193+00:00",
+  "environment": {
+    "platform": "Windows",
+    "python": "3.14.3",
+    "url": "http://localhost:8081",
+    "course_id": "3",
+    "student_manifest_sha256": "44e4fd67b4694cb3f17b4ec7dcbf9659e0b76ca27f2d3afc2b39a28edb10a97a",
+    "installed_student_page_sha256": "892bccea52fe2e590421a957770c5a906a2ed50e42dc439699f37a2cc010077c"
+  },
+  "checks": [],
+  "captures": {},
+  "failures": [
+    {
+      "type": "HTTPError",
+      "message": "HTTP Error 500: Internal Server Error"
+    }
+  ],
+  "count": 0,
+  "finished_at_utc": "2026-11-07T16:50:06.795535+00:00"
+}

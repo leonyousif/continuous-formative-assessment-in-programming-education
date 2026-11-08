@@ -1,0 +1,28 @@
+{
+  "tested_at_utc": "2026-11-06T17:05:28.330349+00:00",
+  "contract": "original, no sender digest",
+  "result_id": "f2deb339876cf4094a7eb879ba3cb11113bce2b595c05a62a5797d1569e9994d",
+  "mutation": "metrics.code_lines = 999999 before first delivery",
+  "put": {
+    "http_status": 200,
+    "body": {
+      "resultkey": "f2deb339876cf4094a7eb879ba3cb11113bce2b595c05a62a5797d1569e9994d",
+      "status": "stored"
+    }
+  },
+  "readback": {
+    "http_status": 200,
+    "status": "current",
+    "exact_corrupted_bytes": true
+  },
+  "correct_retry": {
+    "http_status": 200,
+    "body": {
+      "exception": "core\\exception\\invalid_parameter_exception",
+      "errorcode": "invalidparameter",
+      "message": "Invalid parameter value detected"
+    }
+  },
+  "intended_sha256": "59c0ae7e6534538f0c7d2e3a7e6b0ee784f4990ab8788f5430f8ad397072ac31",
+  "corrupted_sha256": "0695389e3c5d5ac0b798d12acfcdf7522eee1bcbb78ac1456e6f59f7e14c2130"
+}

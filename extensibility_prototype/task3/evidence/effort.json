@@ -1,0 +1,27 @@
+{
+  "basis": "Observed agent session wall-clock intervals; includes commands and review. Not human hours.",
+  "capture_started_at_utc": "2026-10-27T05:39:21.857077+00:00",
+  "phases": [
+    {
+      "elapsed_seconds": 126.075312,
+      "ended_at_utc": "2026-10-27T05:39:32.075312+00:00",
+      "phase": "core_and_baseline",
+      "started_at_utc": "2026-10-27T05:37:26+00:00"
+    },
+    {
+      "elapsed_seconds": 79.907803,
+      "ended_at_utc": "2026-10-27T05:40:51.983115+00:00",
+      "phase": "extension_module_and_registration",
+      "started_at_utc": "2026-10-27T05:39:32.075312+00:00"
+    },
+    {
+      "elapsed_seconds": 338.073087,
+      "ended_at_utc": "2026-10-27T05:46:30.056202+00:00",
+      "first_report_generated_at_utc": "2026-10-27T05:45:54.946192+00:00",
+      "phase": "evaluation_documentation_and_delivery",
+      "started_at_utc": "2026-10-27T05:40:51.983115+00:00"
+    }
+  ],
+  "start_basis": "clock tool observation before initial source inspection and core implementation",
+  "started_at_utc": "2026-10-27T05:37:26+00:00"
+}

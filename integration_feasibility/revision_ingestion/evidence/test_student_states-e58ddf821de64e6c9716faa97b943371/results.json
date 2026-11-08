@@ -1,0 +1,132 @@
+{
+  "run_id": "e58ddf821de64e6c9716faa97b943371",
+  "command": "python -B scripts/test_student_states.py",
+  "started_at_utc": "2026-11-07T16:52:38.063547+00:00",
+  "environment": {
+    "platform": "Windows",
+    "python": "3.14.3",
+    "url": "http://localhost:8081",
+    "course_id": "3",
+    "student_manifest_sha256": "44e4fd67b4694cb3f17b4ec7dcbf9659e0b76ca27f2d3afc2b39a28edb10a97a",
+    "installed_student_page_sha256": "892bccea52fe2e590421a957770c5a906a2ed50e42dc439699f37a2cc010077c"
+  },
+  "checks": [
+    {
+      "name": "changed submission timestamp hides details",
+      "passed": true,
+      "message": "out of date",
+      "rule_rows": 0,
+      "metrics_visible": false
+    },
+    {
+      "name": "changed file bytes hide details with original timestamp",
+      "passed": true,
+      "message": "out of date",
+      "rule_rows": 0,
+      "metrics_visible": false
+    },
+    {
+      "name": "corrupted stored envelope hidden",
+      "passed": true,
+      "message": "cannot currently be verified",
+      "rule_rows": 0,
+      "metrics_visible": false
+    },
+    {
+      "name": "missing matching record has an empty state",
+      "passed": true,
+      "message": "No feedback is available",
+      "rule_rows": 0,
+      "metrics_visible": false
+    },
+    {
+      "name": "equivalent duplicate preserves exact row multiplicity",
+      "passed": true,
+      "visible_rules": [
+        "ArrayIndexForLoopRule",
+        "ArrayInitRule",
+        "ArrayModifyRule",
+        "ArrayUseRule",
+        "ClassCallsDrawMethodRule",
+        "DecentralizedEventHandlingRule",
+        "DoesItBuildRule",
+        "GlobalVarArithmeticRule",
+        "GlobalVarDeclRule",
+        "GlobalVarInitRule",
+        "GlobalVarUsageRule",
+        "Has2DShapesRule",
+        "HasArrayDeclRule",
+        "HasClassWithConstructorRule",
+        "HasConditionsRule",
+        "HasDrawRule",
+        "HasEventHandlerRule",
+        "HasHeaderCommentRule",
+        "HasIfWithBooleanOperatorRule",
+        "HasLocalVarDeclRule",
+        "HasLocalVarUseRule",
+        "HasLoopRule",
+        "HasModuloOperatorRule",
+        "HasNoBooleanOperatorRule",
+        "HasNoElseStatementRule",
+        "HasNonVoidFunctionDeclRule",
+        "HasParamFunctionDeclRule",
+        "HasSetupRule",
+        "HasStandardProcessingStructure",
+        "HasUserDefinedClass",
+        "HasUserDefinedConstructor",
+        "HasUserDefinedMethod",
+        "LocalVarArithmeticRule",
+        "LocalVarInitRule",
+        "UsingUserDefinedClass"
+      ],
+      "expected_count": 35,
+      "observed_count": 35
+    },
+    {
+      "name": "conflicting matching results hidden",
+      "passed": true,
+      "message": "cannot currently be verified",
+      "rule_rows": 0,
+      "metrics_visible": false
+    },
+    {
+      "name": "N/A stays unresolved and injected markup is escaped",
+      "passed": true,
+      "rule": "HasArrayDeclRule"
+    },
+    {
+      "name": "unreleased marking workflow hides feedback",
+      "passed": true,
+      "message": "Feedback is not available yet",
+      "rule_rows": 0,
+      "metrics_visible": false
+    },
+    {
+      "name": "synthetic file, row and workflow restored exactly",
+      "passed": true,
+      "visible_rows": 35
+    }
+  ],
+  "captures": {
+    "stale_timestamp": {
+      "file": "stale_timestamp.html",
+      "sha256": "6ade3ab39ce176e7ff33e0e8a894ce7a13cd71e5a6f42dfb4ca46d119f7d4124"
+    },
+    "stale_content": {
+      "file": "stale_content.html",
+      "sha256": "450ba9b0ccd4d1d4b360869b06b00fa79e54df2bf4df3cd66758b9a22ed70a5a"
+    }
+  },
+  "failures": [],
+  "restoration": {
+    "exact": true,
+    "before_sha256": "e9785f561b6da395f7ac68fb2975c6af6e274379b5fe92804494bfbf088c358b",
+    "after_sha256": "e9785f561b6da395f7ac68fb2975c6af6e274379b5fe92804494bfbf088c358b"
+  },
+  "temporary_rows_after_cleanup": {
+    "state_duplicate": 0,
+    "state_conflict": 0
+  },
+  "count": 9,
+  "finished_at_utc": "2026-11-07T16:53:14.332387+00:00"
+}

@@ -1,0 +1,29 @@
+{
+  "run_id": "386827c21fbc49f7b70c1e493f00b2a4",
+  "command": "python -B scripts/test_student_states.py --restore-probe",
+  "started_at_utc": "2026-11-07T16:56:03.153755+00:00",
+  "environment": {
+    "platform": "Windows",
+    "python": "3.14.3",
+    "url": "http://localhost:8081",
+    "course_id": "3",
+    "student_manifest_sha256": "44e4fd67b4694cb3f17b4ec7dcbf9659e0b76ca27f2d3afc2b39a28edb10a97a",
+    "installed_student_page_sha256": "892bccea52fe2e590421a957770c5a906a2ed50e42dc439699f37a2cc010077c"
+  },
+  "checks": [
+    {
+      "name": "injected failure restored the fixture exactly",
+      "passed": true,
+      "injected_failure": "Deliberate failure after changing the synthetic timestamp"
+    }
+  ],
+  "captures": {},
+  "failures": [],
+  "restoration": {
+    "exact": true,
+    "before_sha256": "e9785f561b6da395f7ac68fb2975c6af6e274379b5fe92804494bfbf088c358b",
+    "after_sha256": "e9785f561b6da395f7ac68fb2975c6af6e274379b5fe92804494bfbf088c358b"
+  },
+  "count": 1,
+  "finished_at_utc": "2026-11-07T16:56:13.858169+00:00"
+}

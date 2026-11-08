@@ -1,0 +1,11 @@
+{
+  "records_reconciled": 5,
+  "rules_reconciled": 141,
+  "metrics_reconciled": 40,
+  "snapshot": {
+    "phase": "final",
+    "grade_records": 5,
+    "numeric_grade_records": 0,
+    "feedback_records": 5
+  }
+}

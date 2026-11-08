@@ -1,0 +1,29 @@
+{
+  "collected_at_utc": "2026-10-27T04:34:16.219043+00:00",
+  "majordomo_version": "4.5.17",
+  "zita_pin": "v4.2.5",
+  "zita_commit": "0f479da2b43830195d4d4ae4a805f75e48e636c9",
+  "jar_sha256": "3b9bc63e502ebb3a15fc47d8a06cec1f29c887090c6b3e042279c6868d567b0b",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "java": "java version \"17.0.12\" 2024-07-16 LTS\nJava(TM) SE Runtime Environment (build 17.0.12+8-LTS-286)\nJava HotSpot(TM) 64-Bit Server VM (build 17.0.12+8-LTS-286, mixed mode, sharing)",
+  "configuration_sha256": "7aa86656ffcdde504d31e3f6c0d09e21e368917a5161cb116b5e3b55d22d0f53",
+  "configuration": {
+    "active_topics": "Majordomo defaults (all topics)",
+    "level_threshold": 1.0,
+    "disabled_rules": [],
+    "property_overrides": {}
+  },
+  "source_sha256": {
+    "C:\\Users\\leony\\Desktop\\majordomo\\engine\\VERSION": "07434ce74e8b39e37beffef00e59548450c75a9f73784e7a52bc6db5c8778c2f",
+    "C:\\Users\\leony\\Desktop\\majordomo\\.zita-version": "f1bfc6791602b03757f378cd1a36bc2aa48b6868fae6224e14ea9b3e190c94d2",
+    "C:\\Users\\leony\\Desktop\\majordomo\\engine\\pipeline\\rules\\registry.py": "01abef4c201c7acc77ab458174e3ec1a0d5c4a8a3c224b9831efbf758a0cbc47",
+    "C:\\Users\\leony\\Desktop\\majordomo\\engine\\pipeline\\zita\\runner.py": "e44f77e16d6fe95739499ab1357872e79b3e52b8f1d7e61a4dfd2d3a64bf2053",
+    "C:\\Users\\leony\\Desktop\\majordomo\\engine\\pipeline\\zita\\derived.py": "c6a0d604db01d9ec385d01e8bb3adc19d6b3d732b3eb0ab101519f9d191071bc",
+    "C:\\Users\\leony\\Desktop\\majordomo\\engine\\pipeline\\zita\\ruleset_generator.py": "c2bc68d493bea65be3d5be266f513bf01cf5196e1897eaf5367d4c070395078d",
+    "C:\\Users\\leony\\Desktop\\majordomo\\engine\\pipeline\\display\\filter.py": "f30b391fd8f93e1b086c427866c7e9c777845a4b4ed62b56ce93e43ae7fbd2bb",
+    "C:\\Users\\leony\\Desktop\\majordomo\\engine\\pipeline\\metrics\\calculator.py": "7e4d37344ca039586223024c1238d9b30679e8a11a0314cc6ea3096e7b091bcb",
+    "D:\\moodle\\public\\version.php": "226315cefa172815ff910d6019af457afc5c9d5ff2959f9638da1446e3666ad3",
+    "D:\\compTHESISagy\\literature_review\\thesis_a_conversion\\ThesisA.docx": "a4c1f3f16afe1382532f53a36c626eed94b8bce4c8d03f81b233545650fb0458",
+    "D:\\compTHESISagy\\literature_review\\thesis_a_conversion\\Literature_Review_Thesis_A_Moodle.md": "f95834cc26fc0f0b6d608c2d03b1e039cf4d59ad4abba05aa6398081e43c5123"
+  }
+}

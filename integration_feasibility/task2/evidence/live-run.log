@@ -1,0 +1,21 @@
+PASS publish_A_waiting
+PASS publish_A_processing
+PASS publish_A_available
+PASS publish_b1_main_available
+PASS publish_a1_other_available
+PASS publish_invalid_other_error
+PASS same_delivery_is_idempotent
+PASS student_A_own_feedback
+PASS student_B_own_feedback
+PASS teacher_A_feedback
+PASS teacher_B_feedback
+PASS student_A_denied_B
+PASS student_B_denied_A
+PASS unenrolled_user_denied
+PASS anonymous_denied
+PASS reject_changed_user_id
+PASS reject_changed_assignment_id
+PASS reject_changed_attempt_number
+PASS reject_changed_modified_at
+PASS reject_live_revision_mismatch
+Live cases: 20 passed, 0 failed

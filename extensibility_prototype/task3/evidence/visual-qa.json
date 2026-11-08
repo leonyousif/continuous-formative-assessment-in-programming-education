@@ -1,0 +1,10 @@
+{
+  "fallback": "Static balanced-tag, metric-count, state/association text and escaping checks.",
+  "limitations": [
+    "Browser layout",
+    "interactive details disclosure",
+    "responsive layout"
+  ],
+  "reason": "Browser URL policy disallowed file: protocol; no workaround attempted.",
+  "status": "browser_visual_inspection_blocked"
+}

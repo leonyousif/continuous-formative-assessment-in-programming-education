@@ -1,0 +1,281 @@
+- status
+- link "Skip to main content":
+  - /url: "#maincontent"
+- navigation "Site navigation":
+  - link "TASK2":
+    - /url: http://localhost:8080/my/
+  - navigation:
+    - menubar:
+      - menuitem "Dashboard"
+      - text: 
+  - button "Show notification window with 2 new notifications":
+    - generic: 
+    - generic: "2"
+  - button "Toggle messaging drawer":
+    - generic: 
+  - button "User menu":
+    - img "Synthetic Student A": SS
+    - text: 
+- button "Open course index":
+  - generic: Open course index
+- banner:
+  - navigation "Breadcrumb":
+    - list:
+      - link "TASK2_COURSE":
+        - /url: http://localhost:8080/course/view.php?id=2
+      - text: /
+      - link "General":
+        - /url: http://localhost:8080/course/section.php?id=1
+      - listitem: / Main controlled assignment
+  - heading "Main controlled assignment" [level=1]
+- generic: Synthetic Processing submission for the connector experiment.
+- main:
+  - button "Edit submission"
+  - button "Remove submission"
+  - heading "Submission status" [level=3]
+  - table "Submission status":
+    - caption: Submission status
+    - rowgroup:
+      - row "Attempt number This is attempt 1 ( 3 attempts allowed ).":
+        - rowheader "Attempt number"
+        - cell "This is attempt 1 ( 3 attempts allowed )."
+      - row "Submission status Submitted for grading":
+        - rowheader "Submission status"
+        - cell "Submitted for grading"
+      - row "Grading status Not graded":
+        - rowheader "Grading status"
+        - cell "Not graded"
+      - row "Last modified Tuesday, 27 October 2026, 3:55 PM":
+        - rowheader "Last modified"
+        - cell "Tuesday, 27 October 2026, 3:55 PM"
+      - row "File submissions Task2Sketch.pde Task2Sketch.pde 27 October 2026, 3:55 PM":
+        - rowheader "File submissions"
+        - cell "Task2Sketch.pde Task2Sketch.pde 27 October 2026, 3:55 PM":
+          - table:
+            - rowgroup:
+              - row "Task2Sketch.pde Task2Sketch.pde 27 October 2026, 3:55 PM":
+                - cell
+                - cell "Task2Sketch.pde Task2Sketch.pde 27 October 2026, 3:55 PM":
+                  - img "Task2Sketch.pde"
+                  - link "Task2Sketch.pde":
+                    - /url: http://localhost:8080/pluginfile.php/18/assignsubmission_file/submission_files/1/Task2Sketch.pde?forcedownload=1
+                  - generic: 27 October 2026, 3:55 PM
+      - row "Submission comments CommentsComments (0)":
+        - rowheader "Submission comments"
+        - cell "CommentsComments (0)":
+          - button "CommentsComments (0)":
+            - img "Comments"
+            - generic: Comments (0)
+  - heading "Feedback" [level=3]
+  - table "Feedback":
+    - caption: Feedback
+    - rowgroup:
+      - row:
+        - rowheader "Feedback comments"
+        - cell:
+          - text: +
+          - button "View summary" [expanded] [active]:
+            - img "View summary": 
+          - heading "Available feedback" [level=3]
+          - paragraph: Attempt 1. Automated formative feedback; no numeric grade.
+          - table:
+            - rowgroup:
+              - row "Check Outcome Source lines Rule guidance":
+                - columnheader "Check"
+                - columnheader "Outcome"
+                - columnheader "Source lines"
+                - columnheader "Rule guidance"
+            - rowgroup:
+              - row "HasArrayDeclRule fail Try using an array to store multiple values, like int[] values = new int[5]":
+                - cell "HasArrayDeclRule"
+                - cell "fail"
+                - cell
+                - cell "Try using an array to store multiple values, like int[] values = new int[5]"
+              - row "ArrayIndexForLoopRule fail Try using a for loop with an index to go through each array element":
+                - cell "ArrayIndexForLoopRule"
+                - cell "fail"
+                - cell
+                - cell "Try using a for loop with an index to go through each array element"
+              - row "ArrayInitRule fail Try creating your array when you declare it, like int[] scores = new int[5] or Ball[] balls = new Ball[3]":
+                - cell "ArrayInitRule"
+                - cell "fail"
+                - cell
+                - cell "Try creating your array when you declare it, like int[] scores = new int[5] or Ball[] balls = new Ball[3]"
+              - row "ArrayModifyRule fail Try assigning a value to an array element, like scores[i] = 10 or balls[i] = new Ball()":
+                - cell "ArrayModifyRule"
+                - cell "fail"
+                - cell
+                - cell "Try assigning a value to an array element, like scores[i] = 10 or balls[i] = new Ball()"
+              - row "ArrayUseRule fail Try reading an array element, like ellipse(xs[i], y, 5, 5) or balls[i].show()":
+                - cell "ArrayUseRule"
+                - cell "fail"
+                - cell
+                - cell "Try reading an array element, like ellipse(xs[i], y, 5, 5) or balls[i].show()"
+              - row "ClassCallsDrawMethodRule fail Try adding a display() or draw() method to your class so it draws itself":
+                - cell "ClassCallsDrawMethodRule"
+                - cell "fail"
+                - cell
+                - cell "Try adding a display() or draw() method to your class so it draws itself"
+              - row "HasClassWithConstructorRule fail Try adding a constructor to your class so each object can set itself up":
+                - cell "HasClassWithConstructorRule"
+                - cell "fail"
+                - cell
+                - cell "Try adding a constructor to your class so each object can set itself up"
+              - row "HasUserDefinedClass fail Try creating a class to group related variables and functions together":
+                - cell "HasUserDefinedClass"
+                - cell "fail"
+                - cell
+                - cell "Try creating a class to group related variables and functions together"
+              - row "HasUserDefinedConstructor fail Add a constructor to your class to set up its initial values":
+                - cell "HasUserDefinedConstructor"
+                - cell "fail"
+                - cell
+                - cell "Add a constructor to your class to set up its initial values"
+              - row "UsingUserDefinedClass fail Try instantiating your class with new, like Ball b = new Ball()":
+                - cell "UsingUserDefinedClass"
+                - cell "fail"
+                - cell
+                - cell "Try instantiating your class with new, like Ball b = new Ball()"
+              - row "HasConditionsRule fail Try adding if statements to make your sketch respond to different situations":
+                - cell "HasConditionsRule"
+                - cell "fail"
+                - cell
+                - cell "Try adding if statements to make your sketch respond to different situations"
+              - row "HasNoBooleanOperatorRule fail Try combining conditions with && (and) or || (or)":
+                - cell "HasNoBooleanOperatorRule"
+                - cell "fail"
+                - cell
+                - cell "Try combining conditions with && (and) or || (or)"
+              - row "HasNoElseStatementRule fail Try adding an else or else-if branch to handle alternative cases":
+                - cell "HasNoElseStatementRule"
+                - cell "fail"
+                - cell
+                - cell "Try adding an else or else-if branch to handle alternative cases"
+              - row "HasIfWithBooleanOperatorRule fail Try combining two conditions in one if statement, like if (x > 0 && x < width)":
+                - cell "HasIfWithBooleanOperatorRule"
+                - cell "fail"
+                - cell
+                - cell "Try combining two conditions in one if statement, like if (x > 0 && x < width)"
+              - row "HasEventHandlerRule fail Try adding a mousePressed() or keyPressed() function for user interaction":
+                - cell "HasEventHandlerRule"
+                - cell "fail"
+                - cell
+                - cell "Try adding a mousePressed() or keyPressed() function for user interaction"
+              - row "HasNonVoidFunctionDeclRule fail Try writing a function that returns a value, like int add(int a, int b)":
+                - cell "HasNonVoidFunctionDeclRule"
+                - cell "fail"
+                - cell
+                - cell "Try writing a function that returns a value, like int add(int a, int b)"
+              - row "HasParamFunctionDeclRule fail Try adding parameters to your functions so they can work with different values":
+                - cell "HasParamFunctionDeclRule"
+                - cell "fail"
+                - cell
+                - cell "Try adding parameters to your functions so they can work with different values"
+              - row "HasUserDefinedMethod fail Try creating a custom function to organise repeated code":
+                - cell "HasUserDefinedMethod"
+                - cell "fail"
+                - cell
+                - cell "Try creating a custom function to organise repeated code"
+              - row "Has2DShapesRule fail 7 Try using at least two shape functions like rect(), ellipse(), or line()":
+                - cell "Has2DShapesRule"
+                - cell "fail"
+                - cell "7"
+                - cell "Try using at least two shape functions like rect(), ellipse(), or line()"
+              - row "HasDrawRule pass 5 You've included a draw() function":
+                - cell "HasDrawRule"
+                - cell "pass"
+                - cell "5"
+                - cell "You've included a draw() function"
+              - row "HasSetupRule pass 2 You've included a setup() function":
+                - cell "HasSetupRule"
+                - cell "pass"
+                - cell "2"
+                - cell "You've included a setup() function"
+              - row "HasStandardProcessingStructure pass Your sketch has the standard Processing structure with setup() and draw()":
+                - cell "HasStandardProcessingStructure"
+                - cell "pass"
+                - cell
+                - cell "Your sketch has the standard Processing structure with setup() and draw()"
+              - row "DoesItBuildRule pass Your code compiles successfully":
+                - cell "DoesItBuildRule"
+                - cell "pass"
+                - cell
+                - cell "Your code compiles successfully"
+              - row "HasLoopRule fail Try using a for or while loop to repeat something multiple times":
+                - cell "HasLoopRule"
+                - cell "fail"
+                - cell
+                - cell "Try using a for or while loop to repeat something multiple times"
+              - row "HasModuloOperatorRule fail Try using the % operator, for example to do something every Nth frame":
+                - cell "HasModuloOperatorRule"
+                - cell "fail"
+                - cell
+                - cell "Try using the % operator, for example to do something every Nth frame"
+              - row "HasHeaderCommentRule fail Include a header comment with a link to your original source":
+                - cell "HasHeaderCommentRule"
+                - cell "fail"
+                - cell
+                - cell "Include a header comment with a link to your original source"
+              - row "GlobalVarArithmeticRule fail Try doing arithmetic with your variables, like x = x + speed":
+                - cell "GlobalVarArithmeticRule"
+                - cell "fail"
+                - cell
+                - cell "Try doing arithmetic with your variables, like x = x + speed"
+              - row "GlobalVarDeclRule fail Try declaring a variable to store a value you use more than once":
+                - cell "GlobalVarDeclRule"
+                - cell "fail"
+                - cell
+                - cell "Try declaring a variable to store a value you use more than once"
+              - row "GlobalVarInitRule fail Try giving your global variable a starting value, like int score = 0":
+                - cell "GlobalVarInitRule"
+                - cell "fail"
+                - cell
+                - cell "Try giving your global variable a starting value, like int score = 0"
+              - row "GlobalVarUsageRule fail Try using your global variable somewhere, like ellipse(score, 50, 5, 5)":
+                - cell "GlobalVarUsageRule"
+                - cell "fail"
+                - cell
+                - cell "Try using your global variable somewhere, like ellipse(score, 50, 5, 5)"
+              - row "HasLocalVarDeclRule fail Try declaring a variable inside a function, like float speed = 3 inside draw()":
+                - cell "HasLocalVarDeclRule"
+                - cell "fail"
+                - cell
+                - cell "Try declaring a variable inside a function, like float speed = 3 inside draw()"
+              - row "HasLocalVarUseRule fail Try using your local variable after you declare it, like x = x + speed":
+                - cell "HasLocalVarUseRule"
+                - cell "fail"
+                - cell
+                - cell "Try using your local variable after you declare it, like x = x + speed"
+              - row "LocalVarArithmeticRule fail Try doing arithmetic with a local variable inside a function":
+                - cell "LocalVarArithmeticRule"
+                - cell "fail"
+                - cell
+                - cell "Try doing arithmetic with a local variable inside a function"
+              - row "LocalVarInitRule fail Try giving a local variable a starting value, like int speed = 3":
+                - cell "LocalVarInitRule"
+                - cell "fail"
+                - cell
+                - cell "Try giving a local variable a starting value, like int speed = 3"
+              - row "DecentralizedEventHandlingRule fail 7, 7 Use mouseX/key inside event handlers, and pass values to other functions":
+                - cell "DecentralizedEventHandlingRule"
+                - cell "fail"
+                - cell "7, 7"
+                - cell "Use mouseX/key inside event handlers, and pass values to other functions"
+          - heading "Source code metrics" [level=4]
+          - list:
+            - listitem: "blank_lines: 1"
+            - listitem: "class_count: 0"
+            - listitem: "code_lines: 7"
+            - listitem: "comment_lines: 1"
+            - listitem: "function_count: 2"
+            - listitem: "max_nesting_depth: 1"
+            - listitem: "total_lines: 9"
+            - listitem: "unique_identifiers: 2"
+            - listitem: "unique_keywords: 6"
+            - listitem: "variable_declaration_count: 0"
+          - paragraph: "Source: Majordomo 4.5.17, Zita v4.2.5. Rule guidance is separate from generated explanations; no LLM explanation was requested."
+          - paragraph: "Local test record: d089973690f6b67ef17c2534"
+- contentinfo:
+  - button "Show footer":
+    - generic: "?"
+  - text: 

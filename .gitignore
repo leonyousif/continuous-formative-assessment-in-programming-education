@@ -1,0 +1,11 @@
+# Local runtime and dependencies
+**/runtime/
+**/vendor/
+**/__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3

@@ -1,0 +1,23 @@
+<?php
+$string['pluginname'] = 'Revision-bound result ingestion';
+$string['revisioningest:exchange'] = 'Exchange revision-bound analysis results';
+$string['studentfeedback'] = 'Programming feedback';
+$string['unsupported'] = 'Feedback is unavailable for this assignment configuration.';
+$string['unreleased'] = 'Feedback is not available yet.';
+$string['noattempts'] = 'You have no submission attempts for this assignment.';
+$string['attemptunavailable'] = 'This attempt is unavailable.';
+$string['attempts'] = 'Your attempts';
+$string['attemptnumber'] = 'Attempt {$a}';
+$string['status_missing'] = 'No feedback is available for this attempt.';
+$string['status_stale'] = 'Feedback is out of date for this submission and is not shown.';
+$string['status_unresolved'] = 'Feedback cannot currently be verified and is not shown.';
+$string['provisional'] = 'Analysis could not be completed. The checks below are provisional.';
+$string['available'] = 'Feedback available';
+$string['checked'] = 'Feedback was checked against this submission when this page was loaded.';
+$string['outcome_pass'] = 'Pass';
+$string['outcome_fail'] = 'Fail';
+$string['outcome_na'] = 'Not assessed';
+$string['unknownreason'] = 'The reason was not supplied.';
+$string['sourcelines'] = 'Source lines: {$a}';
+$string['metrics'] = 'Source code measurements';
+$string['metricshelp'] = 'These measurements describe the submission; they are not marks.';

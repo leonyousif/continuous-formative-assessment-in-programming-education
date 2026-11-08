@@ -1,0 +1,2 @@
+# Preserve the recorded byte-level hashes of source and evidence across checkouts.
+* -text

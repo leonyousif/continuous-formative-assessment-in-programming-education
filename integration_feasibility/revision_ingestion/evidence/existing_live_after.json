@@ -1,0 +1,24 @@
+{
+  "passed": [
+    "reconcile and retry: a1_main",
+    "reconcile and retry: a2_main",
+    "reconcile and retry: b1_main",
+    "reconcile and retry: a1_other",
+    "reconcile and retry: invalid_other",
+    "wrong user",
+    "wrong assignment",
+    "wrong submission",
+    "changed timestamp",
+    "unknown schema",
+    "unknown configuration",
+    "changed source",
+    "invalid outcome",
+    "conflicting retry",
+    "parser error reported available",
+    "student denied local_revisioningest_put",
+    "student denied local_revisioningest_verify",
+    "outsider denied local_revisioningest_put",
+    "outsider denied local_revisioningest_verify"
+  ],
+  "count": 19
+}

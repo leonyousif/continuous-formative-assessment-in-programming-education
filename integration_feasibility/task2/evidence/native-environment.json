@@ -1,0 +1,21 @@
+{
+  "captured_utc": "2026-10-27T05:08:46.9704320Z",
+  "platform": "Microsoft Windows NT 10.0.26200.0",
+  "computer_resources": {
+    "TotalPhysicalMemory": 34243227648,
+    "NumberOfLogicalProcessors": 16
+  },
+  "cpu": {
+    "Name": "AMD Ryzen 7 5700X 8-Core Processor             ",
+    "NumberOfCores": 8,
+    "NumberOfLogicalProcessors": 16
+  },
+  "php_memory_limit": "512M",
+  "postgres_shared_buffers": "128MB",
+  "postgres_max_connections": 100,
+  "moodle_http": "127.0.0.1:8080",
+  "postgres_endpoint": "127.0.0.1:55432",
+  "web_server": "PHP built-in development server, single worker",
+  "source_moodle": "D:\\moodle",
+  "source_majordomo": "C:\\Users\\leony\\Desktop\\majordomo"
+}

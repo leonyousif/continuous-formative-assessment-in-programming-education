@@ -1,0 +1,70 @@
+﻿{
+    "run_id":  "386aa5709c8147d69ccee021e8b801c6",
+    "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_followup.ps1",
+    "started_at_utc":  "2026-11-07T16:51:32.2851313Z",
+    "environment":  {
+                        "url":  "http://localhost:8081",
+                        "database_port":  55433,
+                        "php":  "8.3.36",
+                        "postgresql":  "pg_ctl (PostgreSQL) 18.3",
+                        "python":  "Python 3.14.3"
+                    },
+    "checks":  {
+                   "test_student":  {
+                                        "command":  "python -B scripts/test_student.py",
+                                        "started_at_utc":  "2026-11-07T16:51:33.2241002Z",
+                                        "exit_code":  0
+                                    },
+                   "test_student_states":  {
+                                               "command":  "python -B scripts/test_student_states.py",
+                                               "started_at_utc":  "2026-11-07T16:52:37.9314048Z",
+                                               "exit_code":  0
+                                           },
+                   "test_verification":  {
+                                             "command":  "python -B scripts/test_verification.py",
+                                             "started_at_utc":  "2026-11-07T16:53:14.3442125Z",
+                                             "exit_code":  0
+                                         },
+                   "test_stale":  {
+                                      "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test_stale.ps1",
+                                      "started_at_utc":  "2026-11-07T16:53:52.2640986Z",
+                                      "exit_code":  0,
+                                      "result":  "Changed timestamp was reported stale."
+                                  },
+                   "test_live":  {
+                                     "command":  "python -B scripts/test_live.py",
+                                     "started_at_utc":  "2026-11-07T16:53:55.2152655Z",
+                                     "exit_code":  0,
+                                     "result":  {
+                                                    "passed":  [
+                                                                   "reconcile and retry: a1_main",
+                                                                   "reconcile and retry: a2_main",
+                                                                   "reconcile and retry: b1_main",
+                                                                   "reconcile and retry: a1_other",
+                                                                   "reconcile and retry: invalid_other",
+                                                                   "wrong user",
+                                                                   "wrong assignment",
+                                                                   "wrong submission",
+                                                                   "changed timestamp",
+                                                                   "unknown schema",
+                                                                   "unknown configuration",
+                                                                   "changed source",
+                                                                   "invalid outcome",
+                                                                   "conflicting retry",
+                                                                   "parser error reported available",
+                                                                   "student denied local_revisioningest_put",
+                                                                   "student denied local_revisioningest_verify",
+                                                                   "outsider denied local_revisioningest_put",
+                                                                   "outsider denied local_revisioningest_verify"
+                                                               ],
+                                                    "count":  19
+                                                }
+                                 }
+               },
+    "failures":  [
+
+                 ],
+    "php_stopped":  true,
+    "postgresql_stopped":  true,
+    "finished_at_utc":  "2026-11-07T16:54:57.9755607Z"
+}

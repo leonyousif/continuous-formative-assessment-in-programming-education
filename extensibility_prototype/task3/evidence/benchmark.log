@@ -1,0 +1,4 @@
+registration: registry 8.127 us; direct 3.584 us; paired median delta 4.538 us
+extraction_7_records_2_metrics: registry 17.801 us; direct 16.924 us; paired median delta 0.909 us
+rendering_14_cards: registry 49.670 us; direct 48.086 us; paired median delta 1.474 us
+combined_register_extract_render: registry 76.579 us; direct 69.609 us; paired median delta 6.438 us

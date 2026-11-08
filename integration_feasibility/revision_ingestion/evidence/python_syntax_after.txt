@@ -1,0 +1,5 @@
+scripts\connector.py: syntax OK
+scripts\test_first_delivery_baseline.py: syntax OK
+scripts\test_live.py: syntax OK
+scripts\test_verification.py: syntax OK
+scripts\verify_stale.py: syntax OK

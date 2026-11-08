@@ -1,0 +1,69 @@
+{
+  "bindings": {
+    "a1_main": {
+      "content_hash": "695f2539de49e13ad4254268984d5fc459a51d0039d318cff34a36260e7dc308",
+      "fixture": "a1",
+      "identity": {
+        "assignment_id": 1,
+        "attempt_number": 0,
+        "course_id": 2,
+        "course_module_id": 2,
+        "modified_at": 1793076944,
+        "submission_id": 1,
+        "user_id": 3
+      }
+    },
+    "a1_other": {
+      "content_hash": "695f2539de49e13ad4254268984d5fc459a51d0039d318cff34a36260e7dc308",
+      "fixture": "a1",
+      "identity": {
+        "assignment_id": 2,
+        "attempt_number": 0,
+        "course_id": 2,
+        "course_module_id": 3,
+        "modified_at": 1793076944,
+        "submission_id": 3,
+        "user_id": 3
+      }
+    },
+    "a2_main": {
+      "content_hash": "63579cc591c0a3de58baafe270e1448e344f0811bc55217599436b979f8fb71e",
+      "fixture": "a2",
+      "identity": {
+        "assignment_id": 1,
+        "attempt_number": 1,
+        "course_id": 2,
+        "course_module_id": 2,
+        "modified_at": 1793077257,
+        "submission_id": 5,
+        "user_id": 3
+      }
+    },
+    "b1_main": {
+      "content_hash": "650dd4f84a192c2a006fd9ac6fd0f67b4c777f37ff87fbfc22823a0f58ffe52d",
+      "fixture": "b1",
+      "identity": {
+        "assignment_id": 1,
+        "attempt_number": 0,
+        "course_id": 2,
+        "course_module_id": 2,
+        "modified_at": 1793077391,
+        "submission_id": 2,
+        "user_id": 4
+      }
+    },
+    "invalid_other": {
+      "content_hash": "9b55a929a31497dd5633e8b4c1d609a5c87a2934898ac9cf648c5a3808882bd2",
+      "fixture": "invalid",
+      "identity": {
+        "assignment_id": 2,
+        "attempt_number": 0,
+        "course_id": 2,
+        "course_module_id": 3,
+        "modified_at": 1793076944,
+        "submission_id": 4,
+        "user_id": 4
+      }
+    }
+  }
+}

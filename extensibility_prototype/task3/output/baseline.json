@@ -1,0 +1,163 @@
+{
+  "a1_main": [
+    {
+      "metric_id": "majordomo.code_lines",
+      "metric_version": 1,
+      "value": 7,
+      "missing_reason": null,
+      "state": "available",
+      "analysis_state": "available",
+      "identity": {
+        "assignment_id": 1,
+        "attempt_number": 0,
+        "course_id": 2,
+        "course_module_id": 2,
+        "modified_at": 1793076944,
+        "submission_id": 1,
+        "user_id": 3
+      },
+      "content_hash": "695f2539de49e13ad4254268984d5fc459a51d0039d318cff34a36260e7dc308",
+      "source_result_ref": "964c1ac114d331c98e23017d4a583701c83583e74fed55f531ecbbc6d84d9000",
+      "envelope_ref": "d089973690f6b67ef17c2534c9486aa216483b46ff485c3cdf8b14fd067445ba",
+      "provisional": false
+    }
+  ],
+  "b1_main": [
+    {
+      "metric_id": "majordomo.code_lines",
+      "metric_version": 1,
+      "value": 7,
+      "missing_reason": null,
+      "state": "available",
+      "analysis_state": "available",
+      "identity": {
+        "assignment_id": 1,
+        "attempt_number": 0,
+        "course_id": 2,
+        "course_module_id": 2,
+        "modified_at": 1793077391,
+        "submission_id": 2,
+        "user_id": 4
+      },
+      "content_hash": "650dd4f84a192c2a006fd9ac6fd0f67b4c777f37ff87fbfc22823a0f58ffe52d",
+      "source_result_ref": "6f070c48ec2167db6ac86f49ba4678b1d5a261a2f0f449a82f7f96b9b8304e1a",
+      "envelope_ref": "3c9b75131a6cf5cd5c49d47c8b7c95cda4de13b6541a3a49dbef4ba3729f3bd2",
+      "provisional": false
+    }
+  ],
+  "a1_other": [
+    {
+      "metric_id": "majordomo.code_lines",
+      "metric_version": 1,
+      "value": 7,
+      "missing_reason": null,
+      "state": "available",
+      "analysis_state": "available",
+      "identity": {
+        "assignment_id": 2,
+        "attempt_number": 0,
+        "course_id": 2,
+        "course_module_id": 3,
+        "modified_at": 1793076944,
+        "submission_id": 3,
+        "user_id": 3
+      },
+      "content_hash": "695f2539de49e13ad4254268984d5fc459a51d0039d318cff34a36260e7dc308",
+      "source_result_ref": "964c1ac114d331c98e23017d4a583701c83583e74fed55f531ecbbc6d84d9000",
+      "envelope_ref": "e30b24ee87b9b1d5cabaab5777efd494fcc3034ceaac71e83b9f1915fbc5228e",
+      "provisional": false
+    }
+  ],
+  "invalid_other": [
+    {
+      "metric_id": "majordomo.code_lines",
+      "metric_version": 1,
+      "value": 3,
+      "missing_reason": null,
+      "state": "error",
+      "analysis_state": "error",
+      "identity": {
+        "assignment_id": 2,
+        "attempt_number": 0,
+        "course_id": 2,
+        "course_module_id": 3,
+        "modified_at": 1793076944,
+        "submission_id": 4,
+        "user_id": 4
+      },
+      "content_hash": "9b55a929a31497dd5633e8b4c1d609a5c87a2934898ac9cf648c5a3808882bd2",
+      "source_result_ref": "658f13cb70abd0852a289ba4517dfe539e5fe55d0f9ebcfeafd1be13500860d1",
+      "envelope_ref": "f3a0c1ab54d79e3b50ee138d2fd0d5bc1a37949bdecc63a4af163ddbfbdd4aa0",
+      "provisional": true
+    }
+  ],
+  "a2_main": [
+    {
+      "metric_id": "majordomo.code_lines",
+      "metric_version": 1,
+      "value": 12,
+      "missing_reason": null,
+      "state": "available",
+      "analysis_state": "available",
+      "identity": {
+        "assignment_id": 1,
+        "attempt_number": 1,
+        "course_id": 2,
+        "course_module_id": 2,
+        "modified_at": 1793077257,
+        "submission_id": 5,
+        "user_id": 3
+      },
+      "content_hash": "63579cc591c0a3de58baafe270e1448e344f0811bc55217599436b979f8fb71e",
+      "source_result_ref": "70d8877900abffbf34c707dfc22d3abe08019cce1eaf4ce1e79165751630fe0a",
+      "envelope_ref": "7429256f9bedf041cfd08057759d01f88ea0668d45f1731fc13bfaff9eef34e8",
+      "provisional": false
+    }
+  ],
+  "a1_main_waiting_simulated": [
+    {
+      "metric_id": "majordomo.code_lines",
+      "metric_version": 1,
+      "value": null,
+      "missing_reason": "Waiting for scheduled run.",
+      "state": "waiting",
+      "analysis_state": "available",
+      "identity": {
+        "assignment_id": 1,
+        "attempt_number": 0,
+        "course_id": 2,
+        "course_module_id": 2,
+        "modified_at": 1793076944,
+        "submission_id": 1,
+        "user_id": 3
+      },
+      "content_hash": "695f2539de49e13ad4254268984d5fc459a51d0039d318cff34a36260e7dc308",
+      "source_result_ref": "964c1ac114d331c98e23017d4a583701c83583e74fed55f531ecbbc6d84d9000",
+      "envelope_ref": "7ac6dc7e10992fd19ab3533339e81377fecea63a2e8622f9a16c68190b891351",
+      "provisional": false
+    }
+  ],
+  "a1_main_processing_simulated": [
+    {
+      "metric_id": "majordomo.code_lines",
+      "metric_version": 1,
+      "value": null,
+      "missing_reason": "Analysis in progress.",
+      "state": "processing",
+      "analysis_state": "available",
+      "identity": {
+        "assignment_id": 1,
+        "attempt_number": 0,
+        "course_id": 2,
+        "course_module_id": 2,
+        "modified_at": 1793076944,
+        "submission_id": 1,
+        "user_id": 3
+      },
+      "content_hash": "695f2539de49e13ad4254268984d5fc459a51d0039d318cff34a36260e7dc308",
+      "source_result_ref": "964c1ac114d331c98e23017d4a583701c83583e74fed55f531ecbbc6d84d9000",
+      "envelope_ref": "01e0cce95d7ec78b120c71dda0bb80ba9f31164615a40fe990298e3aec7bd427",
+      "provisional": false
+    }
+  ]
+}

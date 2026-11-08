@@ -1,0 +1,22 @@
+[
+  {
+    "check": "unit-tests",
+    "exit_code": 0
+  },
+  {
+    "check": "baseline-demo",
+    "exit_code": 0
+  },
+  {
+    "check": "extended-demo",
+    "exit_code": 0
+  },
+  {
+    "check": "verification",
+    "exit_code": 0
+  },
+  {
+    "check": "benchmark",
+    "exit_code": 0
+  }
+]

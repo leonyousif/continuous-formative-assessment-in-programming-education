@@ -1,0 +1,101 @@
+- status
+- link "Skip to main content":
+  - /url: "#maincontent"
+- navigation "Site navigation":
+  - link "TASK2":
+    - /url: http://localhost:8080/my/
+  - navigation:
+    - menubar:
+      - menuitem "Dashboard"
+      - text: 
+  - button "Show notification window with 3 new notifications":
+    - generic: 
+    - generic: "3"
+  - button "Toggle messaging drawer":
+    - generic: 
+  - button "User menu":
+    - img "Synthetic Student B": SS
+    - text: 
+- button "Open course index":
+  - generic: Open course index
+- banner:
+  - navigation "Breadcrumb":
+    - list:
+      - link "TASK2_COURSE":
+        - /url: http://localhost:8080/course/view.php?id=2
+      - text: /
+      - link "General":
+        - /url: http://localhost:8080/course/section.php?id=1
+      - listitem: / Association control assignment
+  - heading "Association control assignment" [level=1]
+- generic: Synthetic Processing submission for the connector experiment.
+- main:
+  - button "Edit submission"
+  - button "Remove submission"
+  - heading "Submission status" [level=3]
+  - table "Submission status":
+    - caption: Submission status
+    - rowgroup:
+      - row "Attempt number This is attempt 1 ( 3 attempts allowed ).":
+        - rowheader "Attempt number"
+        - cell "This is attempt 1 ( 3 attempts allowed )."
+      - row "Submission status Submitted for grading":
+        - rowheader "Submission status"
+        - cell "Submitted for grading"
+      - row "Grading status Not graded":
+        - rowheader "Grading status"
+        - cell "Not graded"
+      - row "Last modified Tuesday, 27 October 2026, 3:55 PM":
+        - rowheader "Last modified"
+        - cell "Tuesday, 27 October 2026, 3:55 PM"
+      - row "File submissions Task2Sketch.pde Task2Sketch.pde 27 October 2026, 3:55 PM":
+        - rowheader "File submissions"
+        - cell "Task2Sketch.pde Task2Sketch.pde 27 October 2026, 3:55 PM":
+          - table:
+            - rowgroup:
+              - row "Task2Sketch.pde Task2Sketch.pde 27 October 2026, 3:55 PM":
+                - cell
+                - cell "Task2Sketch.pde Task2Sketch.pde 27 October 2026, 3:55 PM":
+                  - img "Task2Sketch.pde"
+                  - link "Task2Sketch.pde":
+                    - /url: http://localhost:8080/pluginfile.php/19/assignsubmission_file/submission_files/4/Task2Sketch.pde?forcedownload=1
+                  - generic: 27 October 2026, 3:55 PM
+      - row "Submission comments CommentsComments (0)":
+        - rowheader "Submission comments"
+        - cell "CommentsComments (0)":
+          - button "CommentsComments (0)":
+            - img "Comments"
+            - generic: Comments (0)
+  - heading "Feedback" [level=3]
+  - table "Feedback":
+    - caption: Feedback
+    - rowgroup:
+      - 'row "Feedback comments View summary Processing error — results are provisional Attempt 1. Automated formative feedback; no numeric grade. Analysis could not complete. Any diagnostics below are provisional; N/A means not assessed. Check Outcome Source lines Rule guidance DoesItBuildRule fail Your code has compilation errors — fix them so your sketch can run Checks not assessed in source result: 255. Source: Majordomo 4.5.17, Zita v4.2.5. Rule guidance is separate from generated explanations; no LLM explanation was requested. Local test record: f3a0c1ab54d79e3b50ee138d"':
+        - rowheader "Feedback comments"
+        - 'cell "View summary Processing error — results are provisional Attempt 1. Automated formative feedback; no numeric grade. Analysis could not complete. Any diagnostics below are provisional; N/A means not assessed. Check Outcome Source lines Rule guidance DoesItBuildRule fail Your code has compilation errors — fix them so your sketch can run Checks not assessed in source result: 255. Source: Majordomo 4.5.17, Zita v4.2.5. Rule guidance is separate from generated explanations; no LLM explanation was requested. Local test record: f3a0c1ab54d79e3b50ee138d"':
+          - text: +
+          - button "View summary" [expanded] [active]:
+            - img "View summary": 
+          - heading "Processing error — results are provisional" [level=3]
+          - paragraph: Attempt 1. Automated formative feedback; no numeric grade.
+          - paragraph: Analysis could not complete. Any diagnostics below are provisional; N/A means not assessed.
+          - table:
+            - rowgroup:
+              - row "Check Outcome Source lines Rule guidance":
+                - columnheader "Check"
+                - columnheader "Outcome"
+                - columnheader "Source lines"
+                - columnheader "Rule guidance"
+            - rowgroup:
+              - row "DoesItBuildRule fail Your code has compilation errors — fix them so your sketch can run":
+                - cell "DoesItBuildRule"
+                - cell "fail"
+                - cell
+                - cell "Your code has compilation errors — fix them so your sketch can run"
+          - paragraph: "Checks not assessed in source result: 255."
+          - paragraph: "Source: Majordomo 4.5.17, Zita v4.2.5. Rule guidance is separate from generated explanations; no LLM explanation was requested."
+          - paragraph: "Local test record: f3a0c1ab54d79e3b50ee138d"
+- contentinfo:
+  - button "Show footer":
+    - generic: "?"
+  - text: 

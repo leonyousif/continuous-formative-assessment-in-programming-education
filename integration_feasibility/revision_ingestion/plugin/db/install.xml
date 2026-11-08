@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/revisioningest/db" VERSION="2026110700" COMMENT="Revision-bound results">
+  <TABLES>
+    <TABLE NAME="local_revisioningest_result" COMMENT="Original envelope and binding">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="resultkey" TYPE="char" LENGTH="64" NOTNULL="true"/>
+        <FIELD NAME="cmid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="envelope" TYPE="text" NOTNULL="true"/>
+        <FIELD NAME="payloadhash" TYPE="char" LENGTH="64" NOTNULL="true"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true"/>
+      </FIELDS>
+      <KEYS><KEY NAME="primary" TYPE="primary" FIELDS="id"/></KEYS>
+      <INDEXES><INDEX NAME="resultkey_uix" UNIQUE="true" FIELDS="resultkey"/></INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

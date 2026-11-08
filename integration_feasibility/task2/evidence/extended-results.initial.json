@@ -1,0 +1,202 @@
+{
+  "executed_at_utc": "2026-10-27T05:02:04.378171+00:00",
+  "cases": [
+    {
+      "case": "source_fidelity_a1_main",
+      "outcome": "pass",
+      "detail": {
+        "binding": "a1_main",
+        "rules_reconciled": 35,
+        "metrics_reconciled": 10
+      }
+    },
+    {
+      "case": "source_fidelity_b1_main",
+      "outcome": "pass",
+      "detail": {
+        "binding": "b1_main",
+        "rules_reconciled": 34,
+        "metrics_reconciled": 10
+      }
+    },
+    {
+      "case": "source_fidelity_a1_other",
+      "outcome": "pass",
+      "detail": {
+        "binding": "a1_other",
+        "rules_reconciled": 35,
+        "metrics_reconciled": 10
+      }
+    },
+    {
+      "case": "source_fidelity_invalid_other",
+      "outcome": "pass",
+      "detail": {
+        "binding": "invalid_other",
+        "rules_reconciled": 1,
+        "metrics_reconciled": 0
+      }
+    },
+    {
+      "case": "student_cannot_write_feedback",
+      "outcome": "pass",
+      "detail": "nopermissions"
+    },
+    {
+      "case": "reopen_A_and_submit_revision_2",
+      "outcome": "pass",
+      "detail": {
+        "new_attempt": {
+          "course_id": 2,
+          "course_module_id": 2,
+          "assignment_id": 1,
+          "user_id": 3,
+          "submission_id": 5,
+          "attempt_number": 1,
+          "modified_at": 1793077257
+        }
+      }
+    },
+    {
+      "case": "new_attempt_waiting",
+      "outcome": "pass",
+      "detail": {
+        "reference": "71ac9a389352ac536d4f0621",
+        "state": "waiting",
+        "idempotent": false,
+        "binding": "a2_main",
+        "identity": {
+          "course_id": 2,
+          "course_module_id": 2,
+          "assignment_id": 1,
+          "user_id": 3,
+          "submission_id": 5,
+          "attempt_number": 1,
+          "modified_at": 1793077257
+        },
+        "source_content_hash": "63579cc591c0a3de58baafe270e1448e344f0811bc55217599436b979f8fb71e",
+        "verified_at_utc": "2026-10-27T05:01:08.403477+00:00"
+      }
+    },
+    {
+      "case": "new_attempt_processing",
+      "outcome": "pass",
+      "detail": {
+        "reference": "3a3c603eea1162392595f917",
+        "state": "processing",
+        "idempotent": false,
+        "binding": "a2_main",
+        "identity": {
+          "course_id": 2,
+          "course_module_id": 2,
+          "assignment_id": 1,
+          "user_id": 3,
+          "submission_id": 5,
+          "attempt_number": 1,
+          "modified_at": 1793077257
+        },
+        "source_content_hash": "63579cc591c0a3de58baafe270e1448e344f0811bc55217599436b979f8fb71e",
+        "verified_at_utc": "2026-10-27T05:01:19.384857+00:00"
+      }
+    },
+    {
+      "case": "lost_observation_then_idempotent_retry",
+      "outcome": "pass",
+      "detail": {
+        "fault_injection": "client observation lost after acknowledged save",
+        "retry": {
+          "reference": "7429256f9bedf041cfd08057",
+          "state": "available",
+          "idempotent": true,
+          "binding": "a2_main",
+          "identity": {
+            "course_id": 2,
+            "course_module_id": 2,
+            "assignment_id": 1,
+            "user_id": 3,
+            "submission_id": 5,
+            "attempt_number": 1,
+            "modified_at": 1793077257
+          },
+          "source_content_hash": "63579cc591c0a3de58baafe270e1448e344f0811bc55217599436b979f8fb71e",
+          "verified_at_utc": "2026-10-27T05:01:36.824384+00:00"
+        }
+      }
+    },
+    {
+      "case": "new_attempt_source_fidelity",
+      "outcome": "pass",
+      "detail": {
+        "binding": "a2_main",
+        "rules_reconciled": 36,
+        "metrics_reconciled": 10
+      }
+    },
+    {
+      "case": "old_attempt_history_source_fidelity",
+      "outcome": "pass",
+      "detail": {
+        "binding": "a1_main",
+        "rules_reconciled": 35,
+        "metrics_reconciled": 10
+      }
+    },
+    {
+      "case": "other_assignment_unchanged",
+      "outcome": "pass",
+      "detail": {
+        "binding": "a1_other",
+        "rules_reconciled": 35,
+        "metrics_reconciled": 10
+      }
+    },
+    {
+      "case": "same_attempt_content_change_rejected",
+      "outcome": "fail",
+      "error_type": "KeyError",
+      "detail": "'attempt_number'"
+    },
+    {
+      "case": "restored_content_accepts_original_result",
+      "outcome": "pass",
+      "detail": {
+        "reference": "f481b08173ee2dab9db38e79",
+        "state": "available",
+        "idempotent": false,
+        "binding": "b1_main",
+        "identity": {
+          "course_id": 2,
+          "course_module_id": 2,
+          "assignment_id": 1,
+          "user_id": 4,
+          "submission_id": 2,
+          "attempt_number": 0,
+          "modified_at": 1793077310
+        },
+        "source_content_hash": "650dd4f84a192c2a006fd9ac6fd0f67b4c777f37ff87fbfc22823a0f58ffe52d",
+        "verified_at_utc": "2026-10-27T05:02:01.959860+00:00"
+      }
+    },
+    {
+      "case": "restored_content_source_fidelity",
+      "outcome": "pass",
+      "detail": {
+        "binding": "b1_main",
+        "rules_reconciled": 34,
+        "metrics_reconciled": 10
+      }
+    },
+    {
+      "case": "final_database_snapshot",
+      "outcome": "pass",
+      "detail": {
+        "phase": "final",
+        "grade_records": 5,
+        "numeric_grade_records": 0,
+        "feedback_records": 5
+      }
+    }
+  ],
+  "passed": 15,
+  "failed": 1
+}
