@@ -1,59 +1,69 @@
 # Continuous Formative Assessment in Programming Education
 
-Research prototypes for exploring formative programming feedback in Moodle, using analysis results from Majordomo and Zita. This repository accompanies the thesis and contains source code, synthetic fixtures, tests and selected experimental evidence. It is a research artifact, not a production deployment.
+When a student resubmits code, how can Moodle show which feedback belongs to each attempt? This thesis project tests a Moodle plugin that matches analysis results to a specific submission and hides feedback when the source changes.
 
-## Where to start
+**Research snapshot** · [Thesis A v0.1.0](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/releases/tag/v0.1.0) · Individual, ungraded assignments · Synthetic data only
 
-| Area | Contents | Access |
-| --- | --- | --- |
-| [Moodle student feedback and ingestion](integration_feasibility/revision_ingestion/) | Moodle local plugin, revision-bound result storage, student attempt-history and feedback page, connector, tests and findings | Read the [setup](integration_feasibility/revision_ingestion/README.md) and [student-view findings](integration_feasibility/revision_ingestion/STUDENT_VIEW_FINDINGS.md). A running isolated Moodle environment is needed for the interactive page. |
-| [Integration feasibility](integration_feasibility/task2/) | Earlier connector experiment, synthetic Processing submissions, test scripts and analysis evidence | See the [experiment README](integration_feasibility/task2/README.md) and [feasibility findings](integration_feasibility/task2/FEASIBILITY.md). |
-| [Metric and presentation extensibility](extensibility_prototype/task3/) | Python registry, nesting-depth extension, tests, captured synthetic inputs, baseline and extended output | Open [extended.html](extensibility_prototype/task3/output/extended.html) in a browser after downloading the repository, or read the [prototype README](extensibility_prototype/task3/README.md) and [interface](extensibility_prototype/task3/INTERFACE.md). |
+## See the results
 
-The [existing Majordomo application](https://github.com/MQ-EdTech/majordomo) contains a separate staff dashboard. This repository does not include a new Moodle staff dashboard. The student view is a bounded experimental page, not a complete production dashboard.
+| Goal | Start here |
+| --- | --- |
+| Compare two student attempts | Compare the saved Moodle excerpts for [Attempt 1](integration_feasibility/revision_ingestion/evidence/test_student-fec07b204add4e82ad18c647629fda43/a1_main.html) and [Attempt 2](integration_feasibility/revision_ingestion/evidence/test_student-fec07b204add4e82ad18c647629fda43/a2_default.html). See [what happens when the source changes](integration_feasibility/revision_ingestion/STUDENT_VIEW_FINDINGS.md). |
+| Try a demo without Moodle | Download or clone the repository. Open [extended.html](extensibility_prototype/task3/output/extended.html) locally in a browser, then compare it with [baseline.html](extensibility_prototype/task3/output/baseline.html). The new table displays an existing nesting-depth measurement. |
+| Understand why a plugin was needed | The earlier [Moodle comments experiment](integration_feasibility/task2/FEASIBILITY.md) found that the API retained earlier ungraded feedback while the default history page hid it. |
 
-## Getting the files
+GitHub shows HTML source. The saved Moodle excerpts contain the main page content only. The standalone metric demo renders locally without a server. An interactive attempt history needs an isolated Moodle installation.
 
-Use GitHub's **Code → Download ZIP**, extract the archive, and open the folders above; or clone this repository using the URL displayed under **Code**:
+## Quick start
+
+Use Python 3.14.3 to match the recorded environment. The offline checks use only the standard library and the synthetic data in this repository.
 
 ```sh
-git clone <repository-url>
+git clone https://github.com/leonyousif/continuous-formative-assessment-in-programming-education.git
 cd continuous-formative-assessment-in-programming-education
+python -B scripts/check.py
 ```
 
-The static demonstration works locally without a server. GitHub displays HTML source rather than running it; download the file and its repository first, then open it in a browser. The Moodle view requires a locally configured test instance; there is no hosted dashboard in this repository.
+If you already have the repository, run the last command from its root. The [offline runner](scripts/check.py) runs 23 registry and HTML tests and 10 connector tests. It also verifies SHA-256 checksums for 12 captured or derived inputs and eight frozen baseline files. A successful run ends with `All offline checks passed.` It leaves the evidence unchanged and requires no running Moodle site.
 
-## Quick checks
+## Architecture
 
-Python 3.10 or later is required for the extensibility prototype; the recorded experiment used Python 3.14.3 on Windows. From the repository root:
+Zita and Majordomo analyse four synthetic Processing sketches, including one with a parser error. Three experiments use the captured results.
 
-```sh
-cd extensibility_prototype/task3
-python -B -m unittest discover -s tests -v
-```
+| Experiment | How it works |
+| --- | --- |
+| [Moodle assignment comments](integration_feasibility/task2/) | The original connector sends feedback through Moodle's REST API. Students can see the current feedback on the assignment page. |
+| [Revision-bound feedback](integration_feasibility/revision_ingestion/) | A [Python connector](integration_feasibility/revision_ingestion/scripts/connector.py) sends the result and submission identity to a [Moodle plugin](integration_feasibility/revision_ingestion/plugin/). The plugin checks the assignment, student, attempt, modification time and source hash. It stores feedback separately from grades and marks analysis errors as provisional. |
+| [Metric registry](extensibility_prototype/task3/INTERFACE.md) | A standalone Python demo reads archived results. A [nesting-depth extension](extensibility_prototype/task3/prototype/extensions/nesting_depth.py) registers a metric and a table that displays it. This demo runs independently of Moodle. |
 
-For connector boundary tests, from the repository root:
+## Languages and recorded versions
 
-```sh
-cd integration_feasibility/task2
-python -B -m unittest discover -s scripts -p test_connector.py -v
-```
+| Component | Version used in the research | When needed |
+| --- | --- | --- |
+| Python | 3.14.3 on Windows | Offline tests, connectors and metric demo. The registry uses Python 3.10+ syntax. |
+| Moodle | 5.2.4, build 20261005 | Interactive plugin and original comments experiment |
+| PHP | 8.3.36 x64 NTS | Moodle and the local plugin |
+| PostgreSQL | 18.3 | Native integration experiments |
+| Majordomo | 4.5.17 | Fresh analysis and source-dependent checks |
+| Zita | v4.2.5, commit `0f479da2b43830195d4d4ae4a805f75e48e636c9` | Processing analysis |
+| Java JDK and Apache Maven | 17.0.12 and 3.9.15 | Build and verify Zita |
+| Windows and PowerShell | Windows 11 build 26200 | Native setup scripts |
 
-These checks use synthetic captured inputs and do not start Moodle. The historical full integration experiments required an isolated local Moodle and PostgreSQL, PHP, Java and Maven; setup and detailed commands are in the individual READMEs. Those scripts were written for the original Windows machine and reference local paths and runtime state. **A fresh, portable end-to-end setup has not been verified.** Do not run the scripts against a production Moodle instance. The Task 3 full integrity/calculator verification additionally requires the exact pinned Majordomo calculator and original external files; see its README for the independent tests and relocation limitations.
+The [plugin metadata](integration_feasibility/revision_ingestion/plugin/version.php) declares component `local_revisioningest`, version `2026110702` and required Moodle core `2026042000`. The recorded versions describe the tested environment. Compatibility with other combinations remains unverified. See [analysis provenance](integration_feasibility/task2/evidence/analysis/provenance.json) for source and configuration hashes.
 
-## Tools and dependencies
+## Reproduce the experiments
 
-- [Moodle](https://moodle.org/) 5.2.4, PHP 8.3.36 and PostgreSQL 18.3 were used for the local integration experiments.
-- [Majordomo](https://github.com/MQ-EdTech/majordomo), application version 4.5.17, supplied the existing analysis and presentation logic. Refer to the experiment provenance for exact source hashes; a later checkout is not necessarily identical.
-- [Zita](https://github.com/MQ-EdTech/Zita) v4.2.5, commit `0f479da2b43830195d4d4ae4a805f75e48e636c9`, supplied the Processing analysis; Java 17 and Maven 3.9.15 were used for its build.
-- The bounded registry demonstration uses Python's standard library; its captured fixtures and evidence derive from the integration experiment.
+**Use an isolated test site and a separate working copy.** Some historical scripts overwrite recorded results. They also refer to local paths and unpublished research files. The full setup has yet to be verified on a fresh machine.
 
-Third-party applications and dependencies are not bundled as full source trees. Consult their own licences and terms. The repository's code licence has not yet been specified; publication alone does not grant an open-source licence.
+1. **Prepare the original site.** Follow the [connector setup](integration_feasibility/task2/README.md) to build Zita and seed a local Moodle instance. The [recorded experiment](integration_feasibility/task2/FEASIBILITY.md) used native Windows services. The Docker configuration uses PostgreSQL 16 and remains unverified.
+2. **Install the plugin in a copy.** Stop the first site's database before copying its seeded environment. Follow the [plugin setup](integration_feasibility/revision_ingestion/README.md), then review the [ingestion checks](integration_feasibility/revision_ingestion/FINDINGS.md) and [student-page checks](integration_feasibility/revision_ingestion/STUDENT_VIEW_FINDINGS.md).
 
-## Evidence and limitations
+The [standalone registry](extensibility_prototype/task3/README.md) can generate its demo without either site. Repeating the [full calculator and integrity checks](extensibility_prototype/task3/FINDINGS.md) requires the original calculator and external research files.
 
-The evidence directories preserve synthetic inputs and selected recorded results, including unsuccessful attempts where retained. Findings describe what each experiment actually tested. Results do not establish learning gains, participant understanding, production scalability, full rubric scoring or general compatibility with arbitrary tools and courses.
+## Scope and reuse
 
-The ingestion prototype detects stale revisions at check time, but independent Moodle submission writers do not share its result lock. A submission can change between validation and storage or after a read. The producer is trusted, and a delivery digest does not prove that analysis is truthful. The extension interface runs trusted Python code and is not a sandbox.
+A student can change a submission after the plugin checks it. The plugin cannot guarantee that the revision stays current through storage or display. The experiments assume a trusted producer and trusted Python extensions. They do not establish learning gains, production scalability or support for graded and group assignments. The staff dashboard belongs to [Majordomo](https://github.com/MQ-EdTech/majordomo).
 
-Local runtime databases, credentials, tokens, caches, downloaded dependencies and the thesis report are intentionally excluded. Historical documentation and scripts may contain original local paths, timestamps and references to the original environment; they are evidence of the recorded run, not instructions guaranteed to work unchanged elsewhere.
+The evidence includes synthetic inputs and selected results, including failed runs. Runtime databases, credentials, tokens, downloaded dependencies and the thesis report are excluded.
+
+This research snapshot has no specified code licence. [Moodle](https://moodle.org/), [Majordomo](https://github.com/MQ-EdTech/majordomo) and [Zita](https://github.com/MQ-EdTech/Zita) are maintained separately.
