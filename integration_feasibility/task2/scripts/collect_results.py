@@ -11,12 +11,12 @@ import tempfile
 import sys
 from datetime import datetime, timezone
 
+from compare_results import ARCHIVE, FIXTURES, compare
+
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = ROOT / "evidence/analysis"
 MAJORDOMO_REV = "8ab12c4a1ac1d3c23e861f5ca9951e6cd3848115"
 ZITA_REV = "0f479da2b43830195d4d4ae4a805f75e48e636c9"
-FIXTURES = ("a1", "a2", "b1", "invalid")
 
 
 def archived_sources(provenance):
@@ -147,7 +147,7 @@ def main() -> None:
             "visible_rules": len(visible), "metrics": result["metrics"], "zita_exit": process.returncode,
         }
     (output / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print(json.dumps(summary, indent=2))
+    compare(output)
 
 
 if __name__ == "__main__":
