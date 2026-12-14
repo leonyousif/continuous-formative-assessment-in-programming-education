@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Check the REST readback and actual student pages without saving session data."""
+import argparse
+import http.cookiejar
+import json
+import os
+from html.parser import HTMLParser
+from pathlib import Path
+import sys
+from urllib.parse import urlencode
+from urllib.request import build_opener, HTTPCookieProcessor, ProxyHandler
+
+sys.path.insert(0, "/demo/revision/scripts")
+from connector import call, envelope
+
+STATE = Path("/demo/state")
+PORT = int(os.environ["MOODLE_PORT"])
+BASE = f"http://localhost:{PORT}"
+MANIFEST = STATE / "manifest.json"
+
+
+class Page(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.login_token = None
+        self.rules = []
+        self.text = []
+        self.feed(html.decode())
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "input" and attrs.get("name") == "logintoken":
+            self.login_token = attrs["value"]
+        if tag == "li" and "data-rule" in attrs:
+            self.rules.append(attrs["data-rule"])
+
+    def handle_data(self, data):
+        self.text.append(data)
+
+
+def login(user, password):
+    session = build_opener(ProxyHandler({}), HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    url = BASE + "/login/index.php"
+    page = Page(session.open(url, timeout=30).read())
+    if not page.login_token:
+        raise RuntimeError("Missing Moodle login form")
+    data = urlencode(dict(username=user, password=password, logintoken=page.login_token))
+    session.open(url, data.encode(), timeout=30).read()
+    return session
+
+
+def verify(deliver):
+    token = (STATE / "token.txt").read_text().strip()
+    credentials = json.loads((STATE / "credentials.json").read_text())
+    bindings = json.loads(MANIFEST.read_text())["bindings"]
+    if set(bindings) != {"a1_main", "a2_main", "b1_main", "a1_other", "invalid_other"}:
+        raise RuntimeError("Incomplete demo manifest")
+    pages = {}
+    for name, binding in bindings.items():
+        raw = envelope(name, MANIFEST)
+        payload = json.loads(raw)
+        key = payload["result_id"]
+        if deliver:
+            saved = call(token, "local_revisioningest_put", port=PORT, envelope=raw)
+            if saved["resultkey"] != key or saved["status"] not in ("stored", "existing"):
+                raise RuntimeError(f"Delivery failed for {name}")
+            print(name, saved["status"])
+        verified = call(token, "local_revisioningest_verify", port=PORT, resultkey=key)
+        if verified["status"] != "current" or verified["envelope"] != raw:
+            raise RuntimeError(f"Readback mismatch for {name}")
+        pages[name] = payload
+
+    a, b = (login(user, credentials[user]) for user in ("task2a", "task2b"))
+    for name, payload in pages.items():
+        identity = payload["identity"]
+        session = a if name.startswith("a") else b
+        url = BASE + "/local/revisioningest/student.php?id=" + str(identity["course_module_id"])
+        display = payload["result"]["student_display"]
+        rules = [row for group in display["topic_results"].values() for row in group]
+        rules += display["pdps_results"] + display["out_of_scope_results"]
+        expected = sorted(row["rule_name"] for row in rules)
+        page = Page(session.open(url + "&attempt=" + str(identity["attempt_number"]), timeout=30).read())
+        if not expected or sorted(page.rules) != expected:
+            raise RuntimeError(f"Unexpected student feedback for {name}")
+        if name == "invalid_other":
+            if "provisional" not in " ".join(page.text) or "Source code measurements" in page.text:
+                raise RuntimeError("Expected a provisional parser error without metrics")
+        if name == "a2_main":
+            default = Page(a.open(url, timeout=30).read())
+            if sorted(default.rules) != expected or not {"Attempt 1", "Attempt 2"} <= set(default.text):
+                raise RuntimeError("Expected attempt 2 by default with both attempts selectable")
+            other = Page(b.open(url + "&attempt=1&userid=" + str(identity["user_id"]), timeout=30).read())
+            if other.rules or "Attempt 2" in other.text:
+                raise RuntimeError("Student B saw student A's attempt")
+    print("Verified five current results, both student logins, attempt history, isolation and parser error.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--deliver", action="store_true", help="Replay demo results before checking")
+    verify(parser.parse_args().deliver)

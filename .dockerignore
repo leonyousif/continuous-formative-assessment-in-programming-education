@@ -20,3 +20,4 @@
 **/runtime/
 **/credentials.json
 **/*token*.txt
+!integration_feasibility/revision_ingestion/scripts/student_course.php

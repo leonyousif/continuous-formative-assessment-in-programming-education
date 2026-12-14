@@ -22,12 +22,12 @@ def envelope(binding_key, manifest_path=TASK2 / 'runtime/manifest.json'):
     return json.dumps(body, sort_keys=True, ensure_ascii=True, separators=(',', ':'))
 
 
-def call(token, function, **kwargs):
+def call(token, function, *, port=8081, **kwargs):
     if function == 'local_revisioningest_put':
         # Compute before transport; this detects changed bytes, not dishonest analysis.
         kwargs.setdefault('payloadsha256', hashlib.sha256(kwargs['envelope'].encode('utf-8')).hexdigest())
     data = {'wstoken': token, 'moodlewsrestformat': 'json', 'wsfunction': function, **kwargs}
-    request = Request('http://localhost:8081/webservice/rest/server.php', data=urlencode(data).encode())
+    request = Request(f'http://localhost:{int(port)}/webservice/rest/server.php', data=urlencode(data).encode())
     with urlopen(request, timeout=30) as response:
         result = json.load(response)
     if 'exception' in result:

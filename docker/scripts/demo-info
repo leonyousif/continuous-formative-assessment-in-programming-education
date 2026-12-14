@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Only display credentials on explicit request."""
+import json
+import os
+from pathlib import Path
+
+state = Path("/demo/state")
+credentials = json.loads((state / "credentials.json").read_text())
+manifest = json.loads((state / "manifest.json").read_text())
+base = "http://localhost:" + os.environ["MOODLE_PORT"]
+print(f"Demo course: {base}/course/view.php?id={manifest['course_id']}")
+for user in ("task2a", "task2b"):
+    print(f"{user} password: {credentials[user]}")
+for key in ("a1_main", "invalid_other"):
+    cmid = manifest["bindings"][key]["identity"]["course_module_id"]
+    print(f"{key.split('_')[1]}: {base}/local/revisioningest/student.php?id={cmid}")
