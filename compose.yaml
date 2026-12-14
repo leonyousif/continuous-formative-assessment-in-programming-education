@@ -1,0 +1,69 @@
+name: formative-assessment
+x-demo-env: &demo-env
+  POSTGRES_DB: ${POSTGRES_DB:-formative_assessment}
+  POSTGRES_USER: ${POSTGRES_USER:-moodle}
+  MOODLE_PORT: "${MOODLE_PORT:-8080}"
+  MOODLE_TIMEZONE: ${MOODLE_TIMEZONE:-Australia/Sydney}
+
+services:
+  db:
+    image: postgres:18.3
+    entrypoint: [sh, /demo/database.sh]
+    environment:
+      <<: *demo-env
+      POSTGRES_PASSWORD_FILE: /private/db-password
+    volumes:
+      - ./docker/scripts/database.sh:/demo/database.sh:ro
+      - database:/var/lib/postgresql
+      - db-password:/private
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  moodle:
+    build:
+      context: .
+      dockerfile: docker/moodle/Dockerfile
+    environment: *demo-env
+    ports:
+      - "127.0.0.1:${MOODLE_PORT:-8080}:${MOODLE_PORT:-8080}"
+    volumes:
+      - db-password:/private:ro
+      - state:/demo/state
+      - moodledata:/var/moodledata
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/demo-ready && curl -fsS -o /dev/null http://localhost:$$MOODLE_PORT/login/index.php"]
+      interval: 10s
+      start_period: 5m
+      timeout: 8s
+      retries: 6
+
+  analysis:
+    profiles: [analysis]
+    build:
+      context: .
+      dockerfile: docker/analysis/Dockerfile
+    volumes:
+      - type: bind
+        source: ${MAJORDOMO_SOURCE:-./docker/analysis}
+        target: /sources/majordomo
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${ZITA_SOURCE:-./docker/analysis}
+        target: /sources/Zita
+        read_only: true
+        bind: {create_host_path: false}
+      - ./runs:/work/runs
+      - maven-cache:/root/.m2
+volumes:
+  maven-cache:
+  database:
+  db-password:
+  state:
+  moodledata:

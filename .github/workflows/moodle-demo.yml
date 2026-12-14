@@ -1,0 +1,91 @@
+name: Moodle demo
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      analysis:
+        description: Also verify the pinned analysis with the configured read-only upstream token
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    name: Install, replay and restart
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Start a clean disposable site
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          docker compose up -d --build --wait --wait-timeout 600
+          curl --fail --silent --show-error -o /dev/null http://localhost:8080/login/index.php
+
+      - name: Check feedback and persistent state
+        shell: bash
+        run: |
+          set -euo pipefail
+          snapshot() {
+            docker compose exec -T moodle sha256sum /demo/state/manifest.json /demo/state/credentials.json
+            docker compose exec -T db psql -XAt -U moodle -d formative_assessment -v ON_ERROR_STOP=1 -c \
+              'SELECT (SELECT COUNT(*) FROM mdl_user), (SELECT COUNT(*) FROM mdl_assign),
+                      (SELECT COUNT(*) FROM mdl_assign_submission), (SELECT COUNT(*) FROM mdl_local_revisioningest_result);'
+          }
+          docker compose exec -T moodle demo-verify
+          before=$(snapshot)
+          grep -qx '5|2|5|5' <<< "$before"
+          docker compose down
+          docker compose up -d --wait --wait-timeout 240
+          docker compose exec -T moodle demo-verify --deliver
+          after=$(snapshot)
+          test "$before" = "$after"
+          git diff --exit-code HEAD
+
+      - name: Report startup failures
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --tail 40 db moodle
+
+      - name: Remove the CI demo and volumes
+        if: always()
+        run: docker compose down -v
+
+  analysis:
+    name: Compare fresh analysis with archived results
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: MQ-EdTech/majordomo
+          ref: 8ab12c4a1ac1d3c23e861f5ca9951e6cd3848115
+          path: upstream/majordomo
+          token: ${{ secrets.ANALYSIS_READ_TOKEN }}
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: MQ-EdTech/Zita
+          ref: 0f479da2b43830195d4d4ae4a805f75e48e636c9
+          path: upstream/Zita
+          token: ${{ secrets.ANALYSIS_READ_TOKEN }}
+          persist-credentials: false
+      - name: Build and compare
+        env:
+          MAJORDOMO_SOURCE: ${{ github.workspace }}/upstream/majordomo
+          ZITA_SOURCE: ${{ github.workspace }}/upstream/Zita
+        run: docker compose --profile analysis run --rm --build analysis

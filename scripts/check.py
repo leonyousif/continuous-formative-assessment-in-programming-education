@@ -37,7 +37,7 @@ def verify_archive(directory, expected_count):
 def main():
     checks = [
         ("Registry and HTML tests", run_tests, REGISTRY, "-s", "tests"),
-        ("Connector tests", run_tests, CONNECTOR, "-s", "scripts", "-p", "test_connector.py"),
+        ("Connector and analysis tests", run_tests, CONNECTOR, "-s", "scripts", "-p", "test_*.py"),
         ("Captured and derived inputs (12)", verify_archive, REGISTRY / "inputs", 12),
         ("Frozen baseline (8)", verify_archive, REGISTRY / "evidence/baseline", 8),
     ]

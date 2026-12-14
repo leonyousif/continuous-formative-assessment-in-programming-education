@@ -9,3 +9,10 @@
 *.db
 *.sqlite
 *.sqlite3
+/runs/
+credentials.json
+tokens.json
+token.txt
+*-token.txt
+compose.env
+.venv/
