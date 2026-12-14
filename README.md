@@ -2,7 +2,23 @@
 
 When a student resubmits code, how can Moodle show which feedback belongs to each attempt? This thesis project tests a Moodle plugin that matches analysis results to a specific submission and hides feedback when the source changes.
 
-**Research snapshot** · [Thesis A v0.1.0](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/releases/tag/v0.1.0) · Individual, ungraded assignments · Synthetic data only
+**Research snapshot** Â· [Thesis A v0.1.0](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/releases/tag/v0.1.0) Â· Individual, ungraded assignments Â· Synthetic data only
+
+## Try it in Moodle
+
+With Docker Desktop in Linux container mode or Docker Engine and Compose, run these commands in a terminal. Skip the first two lines if you are already in the repository. On PowerShell use `Copy-Item .env.example .env` instead of `cp -n` for first setup. Keep any existing `.env`.
+
+```sh
+git clone https://github.com/leonyousif/continuous-formative-assessment-in-programming-education.git
+cd continuous-formative-assessment-in-programming-education
+cp -n .env.example .env
+docker compose up -d --build --wait
+docker compose exec moodle demo-info
+```
+
+Use the generated student logins at [localhost:8080](http://localhost:8080). Open the main assignment as `task2a` and select **Programming feedback** to switch between attempts. Run `docker compose exec moodle demo-verify` to check the five results, then `docker compose down` to stop the demo and keep its data.
+
+This demo replays captured results. It requires no private repositories or host language runtimes. See the [setup guide](docs/setup.md) for fresh analysis, configuration and manual test-site installation, and the [architecture diagrams](docs/architecture.md) for the feedback lifecycle.
 
 ## See the results
 
@@ -14,17 +30,15 @@ When a student resubmits code, how can Moodle show which feedback belongs to eac
 
 GitHub shows HTML source. The saved Moodle excerpts contain the main page content only. The standalone metric demo renders locally without a server. An interactive attempt history needs an isolated Moodle installation.
 
-## Quick start
+## Offline checks
 
-Use Python 3.14.3 to match the recorded environment. The offline checks use only the standard library and the synthetic data in this repository.
+From the repository root, use Python 3.14 to run the standard-library checks without Docker or Moodle.
 
 ```sh
-git clone https://github.com/leonyousif/continuous-formative-assessment-in-programming-education.git
-cd continuous-formative-assessment-in-programming-education
 python -B scripts/check.py
 ```
 
-If you already have the repository, run the last command from its root. The [offline runner](scripts/check.py) runs 23 registry and HTML tests and 10 connector tests. It also verifies SHA-256 checksums for 12 captured or derived inputs and eight frozen baseline files. A successful run ends with `All offline checks passed.` It leaves the evidence unchanged and requires no running Moodle site.
+The [offline runner](scripts/check.py) runs 23 registry and HTML tests, 10 connector tests and two portability tests. It also verifies 12 input checksums and eight frozen baseline files.
 
 ## Architecture
 
@@ -53,12 +67,9 @@ The [plugin metadata](integration_feasibility/revision_ingestion/plugin/version.
 
 ## Reproduce the experiments
 
-**Use an isolated test site and a separate working copy.** Some historical scripts overwrite recorded results. They also refer to local paths and unpublished research files. The full setup has yet to be verified on a fresh machine.
-
-1. **Prepare the original site.** Follow the [connector setup](integration_feasibility/task2/README.md) to build Zita and seed a local Moodle instance. The [recorded experiment](integration_feasibility/task2/FEASIBILITY.md) used native Windows services. The Docker configuration uses PostgreSQL 16 and remains unverified.
-2. **Install the plugin in a copy.** Stop the first site's database before copying its seeded environment. Follow the [plugin setup](integration_feasibility/revision_ingestion/README.md), then review the [ingestion checks](integration_feasibility/revision_ingestion/FINDINGS.md) and [student-page checks](integration_feasibility/revision_ingestion/STUDENT_VIEW_FINDINGS.md).
-
-The [standalone registry](extensibility_prototype/task3/README.md) can generate its demo without either site. Repeating the [full calculator and integrity checks](extensibility_prototype/task3/FINDINGS.md) requires the original calculator and external research files.
+- [Run fresh analysis](docs/setup.md#rerun-analysis) with the optional Compose profile and authorised local sources. Compare four sketches, 1,032 rule outcomes and 40 metric values.
+- [Review the evidence](docs/evidence.md) for the original comments experiment, plugin checks and standalone registry. Some historical native scripts overwrite results or check unpublished files. Run them only in a disposable copy.
+- [Install the plugin manually](docs/setup.md#install-on-an-existing-test-site) on a separate test site with synthetic users.
 
 ## Scope and reuse
 

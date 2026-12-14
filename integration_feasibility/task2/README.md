@@ -1,31 +1,27 @@
 # Task 2 local connector experiment
 
-**Transfer demonstrated:** 36 live cases and 10 connector boundary tests passed. Read [FEASIBILITY.md](FEASIBILITY.md) for the evidence and limitations. In particular, current ungraded feedback is visible, while Moodle's default history page hides previous ungraded feedback that remains readable through the API. The canonical thesis report is not edited here. All data is synthetic.
+The original experiment recorded 36 live cases and 10 connector boundary tests. Read [FEASIBILITY.md](FEASIBILITY.md) for the ungraded history limitation. For the current plugin demo and fresh analysis, use the [root setup guide](../../docs/setup.md). The procedures below describe the earlier native experiment.
 
-## Source and credentials
+## Native development prerequisites
 
-The existing local Majordomo and Moodle source directories are inputs. Zita v4.2.5 was cloned after user review, at commit `0f479da2b43830195d4d4ae4a805f75e48e636c9`. Experimental code and dependencies remain in this directory. `runtime/` contains private synthetic credentials/tokens and disposable local state; do not publish it. No external LLM or university endpoint is used.
+Use a disposable checkout on Windows. Record absolute paths in the repository root `.env` using the [example](../../.env.example). Set `MOODLE_SOURCE` to an unconfigured Moodle 5.2.4 tree separate from the runtime, and `POSTGRES_BIN` to the PostgreSQL 18 bin directory if it is outside PATH. The scripts prepare PHP 8.3 locally. The native loader reads literal path values, including quoted paths with spaces. Existing process variables take precedence.
 
-The tested host has Python 3.14.3, JDK 17, Maven 3.9.15 and PostgreSQL 18.3 binaries in the paths recorded by the scripts. The connector itself uses Python's standard library. Moodle source is read from `D:\moodle`; Majordomo modules are read from `C:\Users\leony\Desktop\majordomo`. PHP 8.3.36 is installed portably under this task's runtime directory.
+## Optional native analysis
 
-## Fresh analysis and boundary checks
-
-From this directory in PowerShell:
+Set `TASK2_MAJORDOMO` and `ZITA_SOURCE` to clean checkouts at the [pinned commits](../../docs/setup.md#rerun-analysis). Use JDK 17 and Maven 3.9.15 on PATH. Set `TASK2_JAVA` to override the analysis executable. From this directory in PowerShell run the following.
 
 ```powershell
-python scripts/setup_runtime.py
-$env:JAVA_HOME = 'C:\Program Files\Java\jdk-17'
-$env:PATH = "$env:JAVA_HOME\bin;" + $env:PATH
-mvn -f vendor/Zita/pom.xml "-Dmaven.repo.local=$PWD\runtime\m2" -B verify
+. ../../scripts/native-env.ps1
+mvn -f (Join-Path $env:ZITA_SOURCE 'pom.xml') -B verify
 python -B scripts/collect_results.py
 python -B -m unittest discover -s scripts -p test_connector.py -v
 ```
 
-Analysis is real and local. `invalid` deliberately produces parser errors and N/A outcomes. This is not a numeric rubric scorer or a full Majordomo deployment.
+The collector writes fresh results to a unique folder under the repository's ignored `runs/` directory. The native Moodle experiment continues to consume the original captured results.
 
 ## Native Moodle setup and first experiment
 
-The user approved this alternative after Docker failed. Installation and the full experiment completed successfully. From this directory, the following sequence reproduces the setup on a **fresh task-local instance**:
+Stop the root demo first to free port 8080. Run the following only on a fresh task-local runtime. The original scripts write tracked evidence. Never publish `runtime/`, which contains generated credentials, tokens and disposable data.
 
 ```powershell
 python scripts/setup_runtime.py
@@ -44,11 +40,11 @@ python -B scripts/verify_existing.py
 
 The first experiment publishes processing states and checks roles. The extended experiment creates attempt 2, injects lost client observation after an acknowledged save, and changes/restores one source submission. Its first-run fault-injection scenario expects a fresh course; use the repeat-verification command below after the initial run. `seed.php` preserves existing bindings, including history, when run again.
 
-The prepared Docker configuration remains an unvalidated alternative because Docker cannot start. It is not needed for the demonstrated native route. Both alternatives use the same HTTP port and should not be started together.
+The nested Task 2 Compose file is a historical alternative. The supported demo uses the repository root Compose file.
 
 ## Review, restart and repeat verification
 
-The site is left running at [local Moodle](http://localhost:8080). Accounts are `task2a`, `task2b`, `task2teacher` and `task2admin`. The generated password fields are `users` and `admin` in `runtime/credentials.json`; no credential values appear in the report. The connector account is for service exchange, not routine administration.
+The native startup command serves [local Moodle](http://localhost:8080). Accounts are `task2a`, `task2b`, `task2teacher` and `task2admin`. The generated password fields are `users` and `admin` in `runtime/credentials.json`; no credential values appear in the report. The connector account is for service exchange, not routine administration.
 
 ```powershell
 # Resume the existing test services and verify persisted results, without creating another attempt:

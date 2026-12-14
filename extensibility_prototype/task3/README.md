@@ -2,23 +2,13 @@
 
 This standalone Python prototype exposes Majordomo's **existing** maximum nesting-depth value through a new metric/presentation registration interface. It uses synthetic archived Task 2 evidence and makes no network requests. It adds no Moodle plugin, calculator, scoring rule, language backend or service.
 
-Open [the extended demonstration](output/extended.html), [the frozen baseline](evidence/baseline/output/baseline.html), [zero/missing examples](output/edge-cases.html) and [the findings](FINDINGS.md). The HTML files are self-contained and can be opened locally in a normal browser. Automated browser inspection was blocked by the tool's local-file URL policy; structural/text QA is recorded instead, and visual browser layout remains unverified.
+Open [the extended demonstration](output/extended.html), [the frozen baseline](evidence/baseline/output/baseline.html), [zero/missing examples](output/edge-cases.html) and [the findings](FINDINGS.md). The HTML files are self-contained and can be opened locally in a normal browser. The recorded checks cover structure and text. Visual browser layout remains unverified.
 
-## Reproduce on the current machine
+## Run the registry
 
-Only Python's standard library is used. The recorded run used Python 3.14.3 on Windows. Python 3.10+ syntax is required; other interpreter versions/platforms have not been tested.
+Use Python 3.14 and the standard library. Run `python -B scripts/check.py` from the repository root for the read-only tests and checksum checks. For the Moodle demo and fresh Zita comparison, see the [setup guide](../../docs/setup.md).
 
-```powershell
-Set-Location D:\compTHESISagy\extensibility_prototype\task3
-python -B scripts/run_checks.py
-python -B -m scripts.write_findings
-```
-
-The first command runs the tests, regenerates both demonstrations, verifies the archive/calculator/external-file checksums, and measures overhead. The second refreshes FINDINGS.md from the latest evidence without changing the original effort intervals. The frozen baseline and captured inputs are never overwritten by these commands. Measurement results are machine-dependent and may differ on each run; repeat logs/measurement files are overwritten, so copy `evidence/` before a rerun if retaining every measurement run is necessary.
-
-The calculator is read from `C:\Users\leony\Desktop\majordomo\engine\pipeline\metrics\calculator.py` only after verifying its exact Task 2 SHA-256. It is imported as a single module, without starting Majordomo or importing its application. No bytecode is written to its source directory. Set `$env:TASK3_CALCULATOR` to another copy of **the identical file** to relocate it; a changed calculator is rejected.
-
-The full local integrity check also compares 102 original Task 2/source/report files with the session-start snapshot. If another task changes them, it deliberately reports drift: review that change separately. These original files are read-only dependencies of the check, not mutable outputs. For a relocated checkout, the unit tests and demo generation can run independently of that machine-specific external-file check:
+To regenerate the static demos and benchmark in a disposable copy, run the commands below from this directory. They overwrite tracked outputs. The historical `scripts/run_checks.py` and `scripts.write_findings` additionally depend on recorded evidence and original external files. The full verifier checks 102 original paths and requires the exact archived calculator hash. Set `TASK3_CALCULATOR` in the process environment to locate that file. The offline suite requires none of those external files.
 
 ```powershell
 python -B -m unittest discover -s tests -v
