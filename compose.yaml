@@ -1,0 +1,22 @@
+name: formative-assessment
+services:
+  analysis:
+    profiles: [analysis]
+    build:
+      context: .
+      dockerfile: docker/analysis/Dockerfile
+    volumes:
+      - type: bind
+        source: ${MAJORDOMO_SOURCE:-./docker/analysis}
+        target: /sources/majordomo
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${ZITA_SOURCE:-./docker/analysis}
+        target: /sources/Zita
+        read_only: true
+        bind: {create_host_path: false}
+      - ./runs:/work/runs
+      - maven-cache:/root/.m2
+volumes:
+  maven-cache:
