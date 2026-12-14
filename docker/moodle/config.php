@@ -1,0 +1,20 @@
+<?php
+unset($CFG);
+global $CFG;
+$CFG = new stdClass();
+$CFG->dbtype = 'pgsql';
+$CFG->dblibrary = 'native';
+$CFG->dbhost = 'db';
+$CFG->dbname = getenv('POSTGRES_DB');
+$CFG->dbuser = getenv('POSTGRES_USER');
+$CFG->dbpass = trim(file_get_contents('/private/db-password'));
+$CFG->prefix = 'mdl_';
+$CFG->dboptions = ['dbpersist' => false, 'dbport' => 5432, 'dbsocket' => false];
+$CFG->wwwroot = 'http://localhost:' . getenv('MOODLE_PORT');
+$CFG->dataroot = '/var/moodledata';
+$CFG->directorypermissions = 02770;
+$CFG->timezone = getenv('MOODLE_TIMEZONE');
+$CFG->noemailever = true;
+$CFG->disableupdatenotifications = true;
+$CFG->disableupdateautodeploy = true;
+require_once(__DIR__ . '/lib/setup.php');
