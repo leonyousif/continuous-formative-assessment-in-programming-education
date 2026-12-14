@@ -92,6 +92,8 @@ Inspect the new `runs/analysis-*/comparison.json` and `provenance.json`. Success
 
 The collector verifies the original Windows source digests using CRLF line endings and records actual source hashes separately. It reproduces the original overlay bytes before checking the plugin's pinned digest. Comparison ignores timestamps and platform line endings in error messages. The new results stay separate from the archived evidence and the demo.
 
+For maintainers, the **Moodle demo** GitHub Actions workflow offers an optional analysis checkbox on manual runs from `main`. It needs an `ANALYSIS_READ_TOKEN` repository secret with read access to both upstream sources. Enable this only if authorised to build them on a hosted runner. Pull requests run the captured demo without that secret.
+
 ## Install on an existing test site
 
 This optional route is for a Moodle administrator with a backed-up, isolated test site. It does not recreate the synthetic demo automatically. Use Moodle 5.2.4 as the reference environment. [Plugin metadata](../integration_feasibility/revision_ingestion/plugin/version.php) declares Moodle core build `2026042000` as the minimum. Other combinations remain unverified.

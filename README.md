@@ -2,7 +2,7 @@
 
 When a student resubmits code, how can Moodle show which feedback belongs to each attempt? This thesis project tests a Moodle plugin that matches analysis results to a specific submission and hides feedback when the source changes.
 
-**Research snapshot** Â· [Thesis A v0.1.0](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/releases/tag/v0.1.0) Â· Individual, ungraded assignments Â· Synthetic data only
+**Research snapshot** · [Thesis A v0.1.0](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/releases/tag/v0.1.0) · Individual, ungraded assignments · Synthetic data only
 
 ## Try it in Moodle
 
