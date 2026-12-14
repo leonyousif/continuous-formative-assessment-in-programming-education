@@ -1,5 +1,8 @@
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'runtime_env.ps1')
+foreach ($required in @($Task2Php, $Task2PhpIni, (Join-Path $env:TASK2_MOODLE_ROOT 'config.php'))) {
+    if (!(Test-Path -LiteralPath $required -PathType Leaf)) { throw "Incomplete native runtime. Missing $required" }
+}
 $Task2Data = Join-Path $Task2Root 'runtime\pgdata'
 $Task2PgLog = Join-Path $Task2Root 'runtime\postgres.log'
 $env:PGPASSWORD = $Task2Credentials.database
@@ -13,7 +16,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $Task2Data 'PG_VERSION'))) {
 & (Join-Path $Task2PgBin 'pg_ctl.exe') -D $Task2Data status *> $null
 if ($LASTEXITCODE -ne 0) {
     $Task2PgStart = Start-Process -FilePath (Join-Path $Task2PgBin 'pg_ctl.exe') -WindowStyle Hidden -ArgumentList @(
-        '-D', $Task2Data, '-l', $Task2PgLog, '-o', '"-p 55432 -h 127.0.0.1"', '-w', 'start'
+        '-D', ('"' + $Task2Data + '"'), '-l', ('"' + $Task2PgLog + '"'), '-o', '"-p 55432 -h 127.0.0.1"', '-w', 'start'
     ) -PassThru
     # Start-Process -Wait waits for descendants too, including the persistent server.
     if (-not $Task2PgStart.WaitForExit(30000)) { throw 'PostgreSQL control command timed out.' }
@@ -39,7 +42,7 @@ if (Test-Path -LiteralPath $Task2PidFile) {
 }
 if (-not $Task2PhpRunning) {
     $Task2Server = Start-Process -FilePath $Task2Php -WindowStyle Hidden -ArgumentList @(
-        '-c', $Task2PhpIni, '-S', '127.0.0.1:8080', '-t', (Join-Path $env:TASK2_MOODLE_ROOT 'public')
+        '-c', ('"' + $Task2PhpIni + '"'), '-S', '127.0.0.1:8080', '-t', ('"' + (Join-Path $env:TASK2_MOODLE_ROOT 'public') + '"')
     ) -RedirectStandardOutput (Join-Path $Task2Root 'runtime\php-server.out.log') -RedirectStandardError (Join-Path $Task2Root 'runtime\php-server.err.log') -PassThru
     $Task2Server.Id | Set-Content -LiteralPath $Task2PidFile
 }

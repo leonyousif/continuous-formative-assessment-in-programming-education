@@ -9,7 +9,11 @@ $output = Join-Path $root "evidence/followup-$runId.json"
 $task2 = Join-Path (Split-Path -Parent $root) 'task2'
 $php = Join-Path $task2 'runtime/php/php.exe'
 $ini = Join-Path $task2 'runtime/php/php.ini'
-$pg = 'C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe'
+. (Join-Path $PSScriptRoot '..\..\..\scripts\native-env.ps1')
+$pg = Join-Path (Get-TaskPostgresBin) 'pg_ctl.exe'
+foreach ($required in @($php, $ini, (Join-Path $runtime 'moodle/config.php'), (Join-Path $runtime 'pgdata/PG_VERSION'))) {
+    if (!(Test-Path -LiteralPath $required -PathType Leaf)) { throw "Incomplete native runtime. Missing $required" }
+}
 $data = Join-Path $runtime 'pgdata'
 $public = Join-Path $runtime 'moodle/public'
 $databaseStarted = $false
@@ -33,7 +37,7 @@ try {
         try { $probe.Start() } finally { $probe.Stop() }
     }
     $database = Start-Process $pg -WindowStyle Hidden -PassThru -ArgumentList @(
-        '-D', $data, '-l', (Join-Path $logs 'postgres.log'), '-o', '"-p 55433 -h 127.0.0.1"', '-w', 'start')
+        '-D', ('"' + $data + '"'), '-l', ('"' + (Join-Path $logs 'postgres.log') + '"'), '-o', '"-p 55433 -h 127.0.0.1"', '-w', 'start')
     if (!$database.WaitForExit(30000) -or $database.ExitCode -ne 0) { throw 'Copied PostgreSQL failed to start.' }
     $databaseStarted = $true
     $env:TASK2_DB_HOST = '127.0.0.1'
@@ -41,7 +45,7 @@ try {
     $env:TASK2_DATAROOT = Join-Path $runtime 'moodledata'
     $env:TASK2_DB_PASSWORD = (Get-Content -Raw -LiteralPath (Join-Path $runtime 'credentials.json') | ConvertFrom-Json).database
     $server = Start-Process $php -WindowStyle Hidden -PassThru -ArgumentList @(
-        '-c', $ini, '-S', '127.0.0.1:8081', '-t', $public) -RedirectStandardOutput (Join-Path $logs 'php.out.log') `
+        '-c', ('"' + $ini + '"'), '-S', '127.0.0.1:8081', '-t', ('"' + $public + '"')) -RedirectStandardOutput (Join-Path $logs 'php.out.log') `
         -RedirectStandardError (Join-Path $logs 'php.err.log')
     Start-Sleep -Milliseconds 400
     if ($server.HasExited) { throw 'Copied PHP server failed to start.' }

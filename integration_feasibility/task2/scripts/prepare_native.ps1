@@ -1,6 +1,13 @@
-# Native alternative. Execute only after authorization to use this runtime route.
+# Prepare the original isolated Windows experiment.
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'runtime_env.ps1')
+$source = Get-TaskMoodleSource $env:TASK2_MOODLE_ROOT
+$runtimeDir = Join-Path $Task2Root 'runtime'
+foreach ($dir in @($runtimeDir, $env:TASK2_MOODLE_ROOT)) {
+    if ((Test-Path -LiteralPath $dir) -and ((Get-Item -LiteralPath $dir).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw 'Refusing to copy Moodle into a linked runtime directory.'
+    }
+}
 $Task2DownloadRecord = Join-Path $Task2Root 'evidence\php-download.json'
 if (Test-Path -LiteralPath $Task2DownloadRecord) {
     $Task2Package = Get-Content -LiteralPath $Task2DownloadRecord -Raw | ConvertFrom-Json
@@ -48,7 +55,7 @@ $Task2Destination = [System.IO.Path]::GetFullPath($env:TASK2_MOODLE_ROOT)
 if (-not $Task2Destination.StartsWith($Task2Root + '\', [System.StringComparison]::OrdinalIgnoreCase)) {
     throw 'Moodle runtime destination escaped the task directory.'
 }
-& robocopy 'D:\moodle' $Task2Destination /E /R:1 /W:1 /NFL /NDL /NJH /NJS /NP /XJ /XD .git .codex .agents | Set-Content -LiteralPath (Join-Path $Task2Root 'evidence\moodle-copy.log')
+& robocopy $source $Task2Destination /E /R:1 /W:1 /NFL /NDL /NJH /NJS /NP /XJ /XD .git .codex .agents | Set-Content -LiteralPath (Join-Path $Task2Root 'evidence\moodle-copy.log')
 if ($LASTEXITCODE -ge 8) { throw 'Copying the local Moodle source failed.' }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'config.php') -Destination (Join-Path $Task2Destination 'config.php')
 New-Item -ItemType Directory -Path $env:TASK2_DATAROOT -Force | Out-Null

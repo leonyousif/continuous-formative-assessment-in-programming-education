@@ -29,7 +29,7 @@ services:
         condition: service_healthy
     volumes:
       - type: bind
-        source: D:/moodle
+        source: ${MOODLE_SOURCE:?Set MOODLE_SOURCE to a clean Moodle tree}
         target: /source/moodle
         read_only: true
       - application:/var/www/moodle
