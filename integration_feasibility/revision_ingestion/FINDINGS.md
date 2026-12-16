@@ -54,7 +54,7 @@ Evidence in this directory:
 | [Original first-delivery baseline](evidence/first_delivery_baseline.json) | Before the digest change: corrupted first delivery accepted, current readback and correct retry rejected |
 | [Existing live regression](evidence/existing_live_after.json) | All 19 existing cases passed after the change and after the timestamp test restored the fixture |
 | [Existing timestamp regression](evidence/existing_stale_after.txt) | Changed timestamp reported stale; command exited 0 and the following live check verified current restored fixtures |
-| [PHP lint](evidence/php_lint_after.txt), [Python syntax](evidence/python_syntax_after.txt) | All plugin/script PHP files and all five Python scripts passed |
+| [PHP lint](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/blob/v0.1.0/integration_feasibility/revision_ingestion/evidence/php_lint_after.txt), [Python syntax](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/blob/v0.1.0/integration_feasibility/revision_ingestion/evidence/python_syntax_after.txt) | All plugin/script PHP files and all five Python scripts passed |
 
 JSON evidence timestamps are UTC. The successful suite ran **04:11:29–04:11:50 AEDT, 7 November 2026**. Each rerun saves a new UUID-named report instead of overwriting evidence. Runtime-only logs, gates and the full fixture backup are under `runtime/verification/<run-id>/` and remain ignored. Credentials and tokens are not included in evidence. Test-specific synthetic result rows are retained; the deliberately fabricated baseline/result rows are experimental evidence, not trustworthy feedback.
 
