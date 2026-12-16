@@ -5,10 +5,10 @@ $root = Split-Path -Parent $PSScriptRoot
 $runtime = Join-Path $root 'runtime'
 $runId = [guid]::NewGuid().ToString('N')
 $logs = Join-Path $runtime "followup-$runId"
-$task2 = Join-Path (Split-Path -Parent $root) 'task2'
+$task2 = Join-Path (Split-Path -Parent $root) 'experiments/moodle-comments'
 $php = Join-Path $task2 'runtime/php/php.exe'
 $ini = Join-Path $task2 'runtime/php/php.ini'
-. (Join-Path $PSScriptRoot '..\..\..\scripts\native-env.ps1')
+. (Join-Path $PSScriptRoot '..\..\scripts\native-env.ps1')
 $output = Join-Path (New-TaskRunDirectory followup) "followup-$runId.json"
 $pg = Join-Path (Get-TaskPostgresBin) 'pg_ctl.exe'
 foreach ($required in @($php, $ini, (Join-Path $runtime 'moodle/config.php'), (Join-Path $runtime 'pgdata/PG_VERSION'))) {

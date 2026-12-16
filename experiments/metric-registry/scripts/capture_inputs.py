@@ -9,7 +9,7 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parents[1]
-TASK2 = PROJECT / 'integration_feasibility/task2'
+TASK2 = PROJECT / 'experiments/moodle-comments'
 
 
 def sha(path):

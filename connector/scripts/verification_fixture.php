@@ -5,7 +5,7 @@ define('CLI_SCRIPT', true);
 $root = dirname(__DIR__);
 $expected = realpath($root . '/runtime/moodle');
 if (!$expected || realpath(getenv('REVISION_MOODLE_ROOT')) !== $expected) {
-    throw new RuntimeException('Only the revision_ingestion runtime is allowed');
+    throw new RuntimeException('Only the isolated connector runtime is allowed');
 }
 require($expected . '/config.php');
 if ($CFG->wwwroot !== 'http://localhost:8081' || $CFG->dbhost !== '127.0.0.1' ||

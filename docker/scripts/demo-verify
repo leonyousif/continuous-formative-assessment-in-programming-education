@@ -10,7 +10,7 @@ import sys
 from urllib.parse import urlencode
 from urllib.request import build_opener, HTTPCookieProcessor, ProxyHandler
 
-sys.path.insert(0, "/demo/revision/scripts")
+sys.path.insert(0, "/demo/connector/scripts")
 from connector import call, envelope
 
 STATE = Path("/demo/state")

@@ -7,8 +7,8 @@ ENV JAVA_HOME=/opt/java/openjdk PATH="/opt/java/openjdk/bin:/usr/share/maven/bin
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /work
-COPY integration_feasibility/task2/scripts/*.py integration_feasibility/task2/scripts/
-COPY integration_feasibility/task2/fixtures integration_feasibility/task2/fixtures
-COPY integration_feasibility/task2/evidence/analysis integration_feasibility/task2/evidence/analysis
+COPY experiments/moodle-comments/scripts/*.py experiments/moodle-comments/scripts/
+COPY experiments/moodle-comments/fixtures experiments/moodle-comments/fixtures
+COPY experiments/moodle-comments/evidence/analysis experiments/moodle-comments/evidence/analysis
 COPY docker/analysis/run.sh /run-analysis
 ENTRYPOINT ["sh", "/run-analysis"]

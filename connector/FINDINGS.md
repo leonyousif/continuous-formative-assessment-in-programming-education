@@ -4,7 +4,7 @@ All requested checks were exercised against the copied synthetic environment. Tw
 
 ## Scope and setup
 
-This initial ingestion work was confined to `D:\compTHESISagy\integration_feasibility\revision_ingestion`. The original Moodle and Majordomo source trees, Task 2 environment and archived Task 2 evidence were used as read-only references and tools. No Moodle core file was edited. The subsequent synthetic student view is described in [STUDENT_VIEW_FINDINGS.md](STUDENT_VIEW_FINDINGS.md). Numeric grading, the staff view, automated intake and participant evaluation remain outside this evidence.
+This initial ingestion work was confined to the isolated revision ingestion directory. The original Moodle and Majordomo source trees, Task 2 environment and archived Task 2 evidence were used as read-only references and tools. No Moodle core file was edited. The subsequent synthetic student view is described in [STUDENT_VIEW_FINDINGS.md](STUDENT_VIEW_FINDINGS.md). Numeric grading, the staff view, automated intake and participant evaluation remain outside this evidence.
 
 The already-running copied database uses `127.0.0.1:55433`, database `moodle_task2`, copied `runtime/pgdata` and copied `runtime/moodledata`. Its configured web root is `http://localhost:8081`. The ordinary PHP development server on 8081 has one HTTP worker and was not treated as a concurrent server.
 
@@ -23,7 +23,7 @@ The original README's copied-runtime prerequisites still apply. Use the existing
 Commands used from PowerShell:
 
 ```powershell
-Set-Location D:\compTHESISagy\integration_feasibility\revision_ingestion
+Set-Location ./connector
 
 # Before the delivery-contract change:
 python -B scripts/test_live.py
@@ -38,9 +38,9 @@ python -B scripts/test_live.py
 
 # Syntax verification without writing Python bytecode:
 python -B -c "import ast,pathlib; [ast.parse(p.read_text(encoding='utf-8')) for p in pathlib.Path('scripts').glob('*.py')]"
-$php = '..\task2\runtime\php\php.exe'
-$ini = '..\task2\runtime\php\php.ini'
-Get-ChildItem -LiteralPath '../../moodle/local/revisioningest','scripts' -Recurse -Filter '*.php' |
+$php = '..\experiments\moodle-comments\runtime\php\php.exe'
+$ini = '..\experiments\moodle-comments\runtime\php\php.ini'
+Get-ChildItem -LiteralPath '../moodle/local/revisioningest','scripts' -Recurse -Filter '*.php' |
     ForEach-Object { & $php -c $ini -l $_.FullName; if ($LASTEXITCODE -ne 0) { throw 'PHP lint failed' } }
 ```
 

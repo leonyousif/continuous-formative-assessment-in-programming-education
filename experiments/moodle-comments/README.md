@@ -21,7 +21,7 @@ The collector writes fresh results to a unique folder under the repository's ign
 
 ## Native Moodle setup and first experiment
 
-Stop the root demo first to free port 8080. Run the following only on a fresh task-local runtime. The original scripts write tracked evidence. Never publish `runtime/`, which contains generated credentials, tokens and disposable data.
+Stop the root demo first to free port 8080. Run the following only on a fresh task-local runtime. The scripts save new reports in ignored runs/ directories at the repository root. Never publish `runtime/`, which contains generated credentials, tokens and disposable data.
 
 ```powershell
 python scripts/setup_runtime.py

@@ -7,8 +7,8 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-TASK2 = ROOT.parent / 'task2'
-PROJECT = ROOT.parents[1]
+PROJECT = ROOT.parent
+TASK2 = PROJECT / 'experiments/moodle-comments'
 PLUGIN = PROJECT / 'moodle/local/revisioningest'
 RUNS = PROJECT / 'runs'
 

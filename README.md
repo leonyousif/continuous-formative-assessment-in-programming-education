@@ -24,9 +24,9 @@ This demo replays captured results. It requires no private repositories or host 
 
 | Goal | Start here |
 | --- | --- |
-| Compare two student attempts | Compare the saved Moodle excerpts for [Attempt 1](integration_feasibility/revision_ingestion/evidence/test_student-fec07b204add4e82ad18c647629fda43/a1_main.html) and [Attempt 2](integration_feasibility/revision_ingestion/evidence/test_student-fec07b204add4e82ad18c647629fda43/a2_default.html). See [what happens when the source changes](integration_feasibility/revision_ingestion/STUDENT_VIEW_FINDINGS.md). |
+| Compare two student attempts | Compare the saved Moodle excerpts for [Attempt 1](connector/evidence/test_student-fec07b204add4e82ad18c647629fda43/a1_main.html) and [Attempt 2](connector/evidence/test_student-fec07b204add4e82ad18c647629fda43/a2_default.html). See [what happens when the source changes](connector/STUDENT_VIEW_FINDINGS.md). |
 | Try a demo without Moodle | Download or clone the repository. Open [extended.html](experiments/metric-registry/output/extended.html) locally in a browser, then compare it with [baseline.html](experiments/metric-registry/output/baseline.html). The new table displays an existing nesting-depth measurement. |
-| Understand why a plugin was needed | The earlier [Moodle comments experiment](integration_feasibility/task2/FEASIBILITY.md) found that the API retained earlier ungraded feedback while the default history page hid it. |
+| Understand why a plugin was needed | The earlier [Moodle comments experiment](experiments/moodle-comments/FEASIBILITY.md) found that the API retained earlier ungraded feedback while the default history page hid it. |
 
 GitHub shows HTML source. The saved Moodle excerpts contain the main page content only. The standalone metric demo renders locally without a server. An interactive attempt history needs an isolated Moodle installation.
 
@@ -38,7 +38,7 @@ From the repository root, use Python 3.14 to run the standard-library checks wit
 python -B scripts/check.py
 ```
 
-The [offline runner](scripts/check.py) runs 23 registry and HTML tests, 10 connector tests and two portability tests. It also verifies 12 input checksums and eight frozen baseline files.
+The [offline runner](scripts/check.py) runs 23 registry and HTML tests, 13 comments and analysis tests and two offline revision tests. It also verifies 12 input checksums and eight frozen baseline files.
 
 ## Architecture
 
@@ -46,8 +46,8 @@ Zita and Majordomo analyse four synthetic Processing sketches, including one wit
 
 | Experiment | How it works |
 | --- | --- |
-| [Moodle assignment comments](integration_feasibility/task2/) | The original connector sends feedback through Moodle's REST API. Students can see the current feedback on the assignment page. |
-| [Revision-bound feedback](integration_feasibility/revision_ingestion/) | A [Python connector](integration_feasibility/revision_ingestion/scripts/connector.py) sends the result and submission identity to a [Moodle plugin](moodle/local/revisioningest/). The plugin checks the assignment, student, attempt, modification time and source hash. It stores feedback separately from grades and marks analysis errors as provisional. |
+| [Moodle assignment comments](experiments/moodle-comments/) | The original connector sends feedback through Moodle's REST API. Students can see the current feedback on the assignment page. |
+| [Revision-bound feedback](connector/) | A [Python connector](connector/scripts/connector.py) sends the result and submission identity to a [Moodle plugin](moodle/local/revisioningest/). The plugin checks the assignment, student, attempt, modification time and source hash. It stores feedback separately from grades and marks analysis errors as provisional. |
 | [Metric registry](experiments/metric-registry/INTERFACE.md) | A standalone Python demo reads archived results. A [nesting-depth extension](experiments/metric-registry/prototype/extensions/nesting_depth.py) registers a metric and a table that displays it. This demo runs independently of Moodle. |
 
 ## Languages and recorded versions
@@ -63,7 +63,7 @@ Zita and Majordomo analyse four synthetic Processing sketches, including one wit
 | Java JDK and Apache Maven | 17.0.12 and 3.9.15 | Build and verify Zita |
 | Windows and PowerShell | Windows 11 build 26200 | Native setup scripts |
 
-The [plugin metadata](moodle/local/revisioningest/version.php) declares component `local_revisioningest`, version `2026110702` and required Moodle core `2026042000`. The recorded versions describe the tested environment. Compatibility with other combinations remains unverified. See [analysis provenance](integration_feasibility/task2/evidence/analysis/provenance.json) for source and configuration hashes.
+The [plugin metadata](moodle/local/revisioningest/version.php) declares component `local_revisioningest`, version `2026110702` and required Moodle core `2026042000`. The recorded versions describe the tested environment. Compatibility with other combinations remains unverified. See [analysis provenance](experiments/moodle-comments/evidence/analysis/provenance.json) for source and configuration hashes.
 
 ## Reproduce the experiments
 

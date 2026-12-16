@@ -15,6 +15,6 @@ if ($CFG->wwwroot !== 'http://localhost:8081' || $CFG->dboptions['dbport'] != 55
 $manifestpath = $root . '/runtime/student-manifest.json';
 if (file_exists($manifestpath)) { echo "Existing student fixtures preserved.\n"; exit; }
 require_once(__DIR__ . '/student_course.php');
-$manifest = create_student_course(dirname($root) . '/task2/fixtures');
+$manifest = create_student_course(dirname($root) . '/experiments/moodle-comments/fixtures');
 file_put_contents($manifestpath, json_encode($manifest, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
 echo "Separate synthetic student-view fixtures created.\n";
