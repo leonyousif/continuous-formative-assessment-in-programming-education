@@ -20,4 +20,4 @@ checkout() {
 checkout majordomo 8ab12c4a1ac1d3c23e861f5ca9951e6cd3848115
 checkout Zita 0f479da2b43830195d4d4ae4a805f75e48e636c9
 mvn --batch-mode --no-transfer-progress -f "$ZITA_SOURCE/pom.xml" verify
-exec python -B integration_feasibility/task2/scripts/collect_results.py
+exec python -B experiments/moodle-comments/scripts/collect_results.py

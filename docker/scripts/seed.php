@@ -57,7 +57,7 @@ $role = create_role('Demo connector', 'task2connector', 'Exchange synthetic feed
 foreach (['moodle/course:view', 'mod/assign:view', 'local/revisioningest:exchange'] as $capability) {
     assign_capability($capability, CAP_ALLOW, $role, $system->id, true);
 }
-$manifest = create_student_course('/demo/task2/fixtures');
+$manifest = create_student_course('/demo/experiments/moodle-comments/fixtures');
 
 $manager = new webservice();
 $serviceid = $manager->add_external_service((object)[

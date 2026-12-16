@@ -8,8 +8,9 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTRY = ROOT / "extensibility_prototype/task3"
-CONNECTOR = ROOT / "integration_feasibility/task2"
+REGISTRY = ROOT / "experiments/metric-registry"
+COMMENTS = ROOT / "experiments/moodle-comments"
+CONNECTOR = ROOT / "connector"
 
 
 def run_tests(directory, *args):
@@ -37,7 +38,9 @@ def verify_archive(directory, expected_count):
 def main():
     checks = [
         ("Registry and HTML tests", run_tests, REGISTRY, "-s", "tests"),
-        ("Connector and analysis tests", run_tests, CONNECTOR, "-s", "scripts", "-p", "test_*.py"),
+        ("Comments and analysis tests", run_tests, COMMENTS, "-s", "scripts", "-p", "test_*.py"),
+        # Other connector scripts require a live disposable site and can change submissions.
+        ("Revision envelope tests", run_tests, CONNECTOR, "-s", "scripts", "-p", "test_envelope.py"),
         ("Captured and derived inputs (12)", verify_archive, REGISTRY / "inputs", 12),
         ("Frozen baseline (8)", verify_archive, REGISTRY / "evidence/baseline", 8),
     ]

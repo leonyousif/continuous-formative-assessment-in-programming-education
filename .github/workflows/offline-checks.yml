@@ -21,6 +21,14 @@ jobs:
         with:
           python-version: '3.14'
       - run: python -B scripts/check.py
+      - name: Check tracked Python syntax
+        run: git ls-files -z -- '*.py' | xargs -0 python -m py_compile
+      - name: Repeat the registry demo without touching recorded files
+        run: |
+          python -B experiments/metric-registry/scripts/run_checks.py
+          python -B experiments/metric-registry/scripts/run_checks.py
+          test "$(find runs -name checks.json | wc -l)" -eq 2
+          test -z "$(git status --porcelain)"
 
   php:
     name: PHP 8.3 syntax

@@ -4,9 +4,9 @@ This repository accompanies a thesis on connecting programming feedback to the c
 
 ## Find the relevant component
 
-- [Revision ingestion](integration_feasibility/revision_ingestion/) contains the Moodle plugin, Python delivery scripts and student attempt history. Preserve the checks on student identity, assignment, attempt, timestamp and source hash. The plugin checks freshness at a point in time.
-- [Task 2](integration_feasibility/task2/) is the earlier assignment comments experiment. Its fixtures and captured Majordomo results also feed the revision tests.
-- [Task 3](extensibility_prototype/task3/) is a standalone Python metric registry and HTML demo. Follow the [extension interface](extensibility_prototype/task3/INTERFACE.md) when adding metrics. Edit the active implementation in `prototype/`, never the frozen baseline.
+- [Revision ingestion](connector/) contains the Python delivery and student tests. The [Moodle plugin](moodle/local/revisioningest/) implements ingestion and student attempt history. Preserve the checks on student identity, assignment, attempt, timestamp and source hash. The plugin checks freshness at a point in time.
+- [Task 2](experiments/moodle-comments/) is the earlier assignment comments experiment. Its fixtures and captured Majordomo results also feed the revision tests.
+- [Task 3](experiments/metric-registry/) is a standalone Python metric registry and HTML demo. Follow the [extension interface](experiments/metric-registry/INTERFACE.md) when adding metrics. Edit the active implementation in `prototype/`, never the frozen baseline.
 
 ## Work in small changes
 
@@ -21,7 +21,7 @@ This repository accompanies a thesis on connecting programming feedback to the c
 python -B scripts/check.py
 ```
 
-This runs both offline test suites and checks the captured inputs and frozen baseline. It needs no Moodle installation. Investigate checksum failures before changing any expected values. For PHP changes, run `php -n -l path/to/file.php` on each changed file with PHP 8.3. The [CI workflow](.github/workflows/offline-checks.yml) checks all tracked PHP files and runs the offline suite on Python 3.14.
+This runs the registry, comments and offline revision tests and checks the captured inputs and frozen baseline. It needs no Moodle installation. Investigate checksum failures before changing any expected values. For PHP changes, run `php -n -l path/to/file.php` on each changed file with PHP 8.3. The [CI workflow](.github/workflows/offline-checks.yml) checks all tracked PHP files and runs the offline suite on Python 3.14.
 
 Offline checks do not exercise live Moodle. Only run integration scripts for an assigned integration task, using a disposable isolated site with synthetic data. Some scripts change submissions, enrolments and stored feedback. Report live checks separately.
 
@@ -29,5 +29,5 @@ Offline checks do not exercise live Moodle. Only run integration scripts for an 
 
 - Preserve the [v0.1.0 release](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/releases/tag/v0.1.0), tag and history. Keep changes in new commits.
 - Treat archived inputs, evidence and example outputs as read-only during routine work. Preserve byte-level hashes and the repository's Git attributes. Check readers and links before proposing any move or removal.
-- The historical Task 3 `scripts/run_checks.py` rewrites outputs and logs. Use the root command above for routine verification. Run any requested regeneration in a disposable copy and review the differences separately.
+- Run `python -B experiments/metric-registry/scripts/run_checks.py` to regenerate and compare registry examples. Keep new reports in ignored `runs/<id>/` directories and private site state in ignored `runtime/` directories.
 - Keep runtime directories, tokens, credentials, database copies, real student data and unpublished thesis files out of Git. Avoid personal machine paths in new code and documentation.

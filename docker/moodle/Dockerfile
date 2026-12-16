@@ -21,11 +21,11 @@ RUN curl -fsSL --retry 3 https://codeload.github.com/moodle/moodle/tar.gz/2df605
 
 FROM runtime
 COPY --from=build /var/www/moodle/ ./
-COPY integration_feasibility/revision_ingestion/plugin/ public/local/revisioningest/
-COPY integration_feasibility/task2/fixtures/ /demo/task2/fixtures/
-COPY integration_feasibility/task2/evidence/analysis/*.majordomo.json /demo/task2/evidence/analysis/
-COPY integration_feasibility/revision_ingestion/scripts/connector.py /demo/revision/scripts/
-COPY integration_feasibility/revision_ingestion/scripts/student_course.php /demo/bin/
+COPY moodle/local/revisioningest/ public/local/revisioningest/
+COPY experiments/moodle-comments/fixtures/ /demo/experiments/moodle-comments/fixtures/
+COPY experiments/moodle-comments/evidence/analysis/*.majordomo.json /demo/experiments/moodle-comments/evidence/analysis/
+COPY connector/scripts/connector.py /demo/connector/scripts/
+COPY connector/scripts/student_course.php /demo/bin/
 COPY docker/moodle/config.php config.php
 COPY docker/scripts/ /demo/bin/
 RUN chmod +x /demo/bin/demo-* && ln -s /demo/bin/demo-info /usr/local/bin/ && ln -s /demo/bin/demo-verify /usr/local/bin/
