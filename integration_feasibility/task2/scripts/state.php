@@ -11,6 +11,18 @@ $taskroot = dirname(__DIR__);
 $manifest = json_decode(file_get_contents($taskroot . '/runtime/manifest.json'), true, 512, JSON_THROW_ON_ERROR);
 $course = $DB->get_record('course', ['id' => $manifest['course_id'], 'shortname' => 'TASK2_COURSE'], '*', MUST_EXIST);
 $action = $argv[1] ?? 'snapshot';
+// The live Python runner supplies its generated ID. Direct CLI use stays private.
+$runid = getenv('TASK2_RUN_ID');
+$output = $taskroot . '/runtime';
+if ($runid !== false) {
+    if (!preg_match('/^comments-[0-9a-f]{32}$/D', $runid)) {
+        throw new RuntimeException('Invalid run identifier.');
+    }
+    $output = dirname($taskroot, 2) . '/runs/' . $runid;
+    if (!is_dir($output)) {
+        throw new RuntimeException('Missing comments run directory.');
+    }
+}
 \core\session\manager::set_user(get_admin());
 
 function task2_assign(array $binding): assign {
@@ -60,7 +72,7 @@ if ($action === 'advance_a') {
     $binding['identity']['modified_at'] = (int)$sub->timemodified;
     $manifest['bindings']['a2_main'] = $binding;
     file_put_contents($taskroot . '/runtime/manifest.json', json_encode($manifest, JSON_PRETTY_PRINT));
-    file_put_contents($taskroot . '/evidence/evolved-manifest.json', json_encode($manifest, JSON_PRETTY_PRINT));
+    file_put_contents($output . '/evolved-manifest.json', json_encode($manifest, JSON_PRETTY_PRINT));
     echo json_encode(['new_attempt' => $binding['identity']]);
 } else if ($action === 'revise_b' || $action === 'restore_b') {
     $binding = $manifest['bindings']['b1_main'];
@@ -86,7 +98,7 @@ if ($action === 'advance_a') {
     $gradebook = array_values($DB->get_records_sql('SELECT gg.* FROM {grade_grades} gg JOIN {grade_items} gi ON gi.id=gg.itemid WHERE gi.courseid=:courseid AND gi.itemmodule=:module', ['courseid' => $course->id, 'module' => 'assign']));
     $snapshot = ['captured_at_utc' => gmdate('c'), 'assignment_grades' => $grades, 'feedback_comments' => $comments, 'grade_items' => $items, 'gradebook' => $gradebook];
     $numeric = array_filter($grades, fn($grade) => $grade->grade !== null && (float)$grade->grade >= 0);
-    file_put_contents($taskroot . '/evidence/moodle-snapshot-' . $phase . '.json', json_encode($snapshot, JSON_PRETTY_PRINT));
+    file_put_contents($output . '/moodle-snapshot-' . $phase . '.json', json_encode($snapshot, JSON_PRETTY_PRINT));
     echo json_encode(['phase' => $phase, 'grade_records' => count($grades), 'numeric_grade_records' => count($numeric), 'feedback_records' => count($comments)]);
 } else {
     throw new RuntimeException('Unknown controlled state action.');

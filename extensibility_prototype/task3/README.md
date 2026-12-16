@@ -8,14 +8,15 @@ Open [the extended demonstration](output/extended.html), [the frozen baseline](e
 
 Use Python 3.14 and the standard library. Run `python -B scripts/check.py` from the repository root for the read-only tests and checksum checks. For the Moodle demo and fresh Zita comparison, see the [setup guide](../../docs/setup.md).
 
-To regenerate the static demos and benchmark in a disposable copy, run the commands below from this directory. They overwrite tracked outputs. The historical `scripts/run_checks.py` and `scripts.write_findings` additionally depend on recorded evidence and original external files. The full verifier checks 102 original paths and requires the exact archived calculator hash. Set `TASK3_CALCULATOR` in the process environment to locate that file. The offline suite requires none of those external files.
+From this directory, run the registry tests, both demos, verification and benchmark together.
 
-```powershell
-python -B -m unittest discover -s tests -v
-python -B -m prototype.demo
-python -B -m prototype.demo --extended
-python -B -m scripts.benchmark
+```sh
+python -B scripts/run_checks.py
 ```
+
+Each run prints a new repository-level `runs/registry-<id>/` path. Open `extended.html` there and inspect `checks.json`, `verification.json` and `benchmark.json`. Verification compares the four regenerated HTML and JSON files against the recorded examples with line endings normalised. Separate invocations of `python -B -m prototype.demo --extended` and `python -B -m scripts.benchmark` also get their own directories.
+
+Use `python -B scripts/run_checks.py --full` only in the original research environment. It additionally checks 102 original paths and requires the exact archived calculator hash. Set `TASK3_CALCULATOR` in the process environment to locate that file. The findings generator exports the historical report from archived measurements.
 
 Do not rerun `capture_inputs.py`, `freeze_baseline.py` or `close_extension_phase.py` for normal verification. They establish one-time capture and chronology, and refuse to overwrite their evidence. `close_extension_phase.py` records the actual start observed in this session; it is not a reusable timing estimator.
 
@@ -25,13 +26,13 @@ The baseline contained the version-1 registry, validation and HTML host plus a c
 
 The actual extension is `prototype/extensions/nesting_depth.py`, with a package marker and **one explicit entry** in `prototype/configuration.py`. That entry loads a registration function which adds a metric extractor and its own table presenter. The frozen `core.py`, host renderer and baseline definition are unchanged. This is an actual addition to the interface: enabling a pre-existing depth card is not the demonstration. Adding the registration mechanism itself and adding a capability through it are measured separately.
 
-Read [INTERFACE.md](INTERFACE.md) for contracts, extension steps and trust/compatibility boundaries. `evidence/registration.diff` shows the only changed frozen file; `verification.json` records core and baseline checks.
+Read [INTERFACE.md](INTERFACE.md) for contracts, extension steps and trust/compatibility boundaries. `evidence/registration.diff` shows the registration change at the time of the experiment. The active demo now selects a fresh output directory. The archived `verification.json` records core and baseline checks.
 
 ## Evidence map
 
 - `inputs/manifest.json`: checksums and source paths for four result JSONs, four Processing fixtures, analysis provenance and final reconciliation; also checksums for derived bindings/envelopes. No credentials, runtime database or private manifest is copied.
 - `evidence/baseline/`: original pre-extension core, configuration, baseline tests, HTML/JSON output and timestamped checksum manifest.
-- `evidence/unit-tests.log`, `checks.json`: current automated checks and exit codes.
+- `evidence/unit-tests.log`, `checks.json`: recorded automated checks and exit codes.
 - `evidence/verification.json`: all 40 fixture metric values, 11 calculator cases, content hashes, source association and unchanged-file checks.
 - `evidence/benchmark.json`: raw samples, median, range, variability, runtime, workload and exclusions.
 - `evidence/effort.json`: observed phase intervals; these are agent wall-clock intervals, not human effort estimates or general productivity evidence.

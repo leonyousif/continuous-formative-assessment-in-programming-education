@@ -1,12 +1,14 @@
 """Run baseline checks and archive the actual pre-extension core and outputs."""
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 
 from capture_inputs import ROOT, sha, write_json
+from run_output import run_dir
 
 
 def main():
@@ -18,14 +20,16 @@ def main():
     if process.returncode:
         print(process.stdout + process.stderr)
         raise SystemExit(process.returncode)
-    subprocess.run([sys.executable, '-B', '-m', 'prototype.demo'], cwd=ROOT, check=True)
+    run = run_dir()
+    subprocess.run([sys.executable, '-B', '-m', 'prototype.demo'], cwd=ROOT, check=True,
+                   env=dict(os.environ, REGISTRY_RUN_ID=run.name))
     archive.mkdir(parents=True)
     (archive / 'tests.log').write_text(process.stdout + process.stderr, encoding='utf-8')
     files = list((ROOT / 'prototype').glob('*.py')) + [ROOT / 'tests/test_baseline.py']
-    files += [ROOT / 'output/baseline.html', ROOT / 'output/baseline.json']
+    files += [run / 'baseline.html', run / 'baseline.json']
     hashes = {}
     for source in files:
-        relative = source.relative_to(ROOT)
+        relative = Path('output') / source.name if source.parent == run else source.relative_to(ROOT)
         destination = archive / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)

@@ -1,7 +1,7 @@
 """Repeatable reconciliation of already-seeded local records (no new attempt)."""
 import json
 
-from connector import ROOT, Moodle, load_json, make_envelope, publish
+from connector import ROOT, run_dir, Moodle, load_json, make_envelope, publish
 from extended_experiment import check_fidelity, php_state
 
 
@@ -17,7 +17,7 @@ def main():
     snapshot = php_state('snapshot', 'final')
     assert snapshot['numeric_grade_records'] == 0
     report = {'receipts': receipts, 'fidelity': fidelity, 'database_snapshot': snapshot}
-    (ROOT / 'evidence/final-reconciliation.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    (run_dir() / 'final-reconciliation.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
     print(json.dumps({'records_reconciled': len(fidelity),
                       'rules_reconciled': sum(item['rules_reconciled'] for item in fidelity),
                       'metrics_reconciled': sum(item['metrics_reconciled'] for item in fidelity),

@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from connector import ROOT, Moodle, RemoteError, Rejected, load_json, make_envelope, publish, attempt_record, feedback_text, render_feedback
+from connector import ROOT, run_dir, Moodle, RemoteError, Rejected, load_json, make_envelope, publish, attempt_record, feedback_text, render_feedback
 
 
 class FeedbackParser(HTMLParser):
@@ -41,7 +41,7 @@ def php_state(action, *arguments):
     php = ROOT / 'runtime/php/php.exe'
     env = os.environ.copy()
     credentials = load_json(ROOT / 'runtime/credentials.json')
-    env.update(TASK2_MOODLE_ROOT=str(ROOT / 'runtime/moodle'), TASK2_DATAROOT=str(ROOT / 'runtime/moodledata'),
+    env.update(TASK2_RUN_ID=run_dir().name, TASK2_MOODLE_ROOT=str(ROOT / 'runtime/moodle'), TASK2_DATAROOT=str(ROOT / 'runtime/moodledata'),
                TASK2_DB_HOST='127.0.0.1', TASK2_DB_PORT='55432', TASK2_DB_PASSWORD=credentials['database'])
     process = subprocess.run([str(php), '-c', str(ROOT / 'runtime/php/php.ini'), str(ROOT / 'scripts/state.php'), action, *arguments],
                              env=env, text=True, capture_output=True, timeout=60)
@@ -82,7 +82,10 @@ def main():
     tokens = load_json(ROOT / 'runtime/tokens.json')
     client = Moodle(tokens['connector'])
     cases = []
-    prior = load_json(ROOT / 'evidence/extended-results.json') if '--retry-failed' in sys.argv else None
+    latest = ROOT / 'runtime/last-extended-results.json'
+    if '--retry-failed' in sys.argv and not latest.is_file():
+        raise SystemExit('No prior report for this runtime. Run the initial experiment first.')
+    prior = load_json(latest) if '--retry-failed' in sys.argv else None
     retry_names = {item['case'] for item in prior['cases'] if item['outcome'] == 'fail'} if prior else None
 
     def case(name, action):
@@ -165,7 +168,9 @@ def main():
         cases = [replacements.get(item['case'], item) for item in prior['cases']]
     report = {'executed_at_utc': datetime.now(timezone.utc).isoformat(), 'cases': cases,
               'passed': sum(case['outcome'] == 'pass' for case in cases), 'failed': sum(case['outcome'] == 'fail' for case in cases)}
-    (ROOT / 'evidence/extended-results.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    data = json.dumps(report, indent=2)
+    (run_dir() / 'extended-results.json').write_text(data, encoding='utf-8')
+    latest.write_text(data, encoding='utf-8')
     print(f"Extended cases: {report['passed']} passed, {report['failed']} failed")
     return bool(report['failed'])
 

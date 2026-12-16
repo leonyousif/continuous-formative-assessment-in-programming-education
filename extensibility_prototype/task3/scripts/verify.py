@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import datetime, timezone
+import argparse
 import difflib
 import hashlib
 import importlib.util
@@ -14,6 +15,7 @@ import sys
 from prototype.core import digest, freeze
 from prototype.demo import ROOT, build_registry, document, load_inputs, render_record
 from scripts.capture_inputs import sha, write_json
+from scripts.run_output import run_dir
 
 sys.dont_write_bytecode = True
 
@@ -46,7 +48,7 @@ def check_protected():
     before = json.loads((ROOT / 'evidence/protected-before.json').read_text())
     after = {p: sha(p) if Path(p).is_file() else None for p in before}
     changed = [p for p in before if before[p] != after[p]]
-    write_json(ROOT / 'evidence/protected-after.json', after)
+    write_json(run_dir() / 'protected-after.json', after)
     if changed:
         raise RuntimeError(f'Protected input drift detected: {changed}')
     return len(before)
@@ -63,12 +65,16 @@ def check_baseline():
             raise RuntimeError(f'Baseline archive changed: {name}')
         if sha(ROOT / name) != expected:
             changed.append(name)
-    if changed != ['prototype/configuration.py']:
+    # Only the CLI entry point now selects a per-run output directory.
+    demo = Path('prototype/demo.py')
+    if (archive / demo).read_bytes().split(b'def main():')[0] != (ROOT / demo).read_bytes().split(b'def main():')[0]:
+        raise RuntimeError('The frozen renderer changed')
+    if changed != ['prototype/configuration.py', 'prototype/demo.py']:
         raise RuntimeError(f'Unexpected changes to frozen baseline: {changed}')
     diff = ''.join(difflib.unified_diff((archive / changed[0]).read_text().splitlines(True),
                                      (ROOT / changed[0]).read_text().splitlines(True),
                                      fromfile='baseline/configuration.py', tofile='extended/configuration.py'))
-    (ROOT / 'evidence/registration.diff').write_text(diff, encoding='utf-8')
+    (run_dir() / 'registration.diff').write_text(diff, encoding='utf-8')
     frozen_modules = {Path(name).relative_to('prototype').as_posix() for name in manifest['sha256'] if name.startswith('prototype/')}
     current = {p.relative_to(ROOT / 'prototype').as_posix() for p in (ROOT / 'prototype').rglob('*.py')}
     additions = sorted(current - frozen_modules)
@@ -94,7 +100,27 @@ CALCULATOR_CASES = [
 
 
 def main():
-    checks = {'captured_files_verified': check_inputs()}
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--full', action='store_true', help='Require the original research environment')
+    args = parser.parse_args()
+    run = run_dir()
+    checks = {'captured_files_verified': check_inputs(), 'baseline': check_baseline(),
+              'mode': 'full' if args.full else 'offline'}
+    if os.environ.get('REGISTRY_RUN_ID'):
+        for name in ('baseline.html', 'baseline.json', 'extended.html', 'extended.json'):
+            original = (ROOT / 'output' / name).read_text(encoding='utf-8')
+            if (run / name).read_text(encoding='utf-8') != original:
+                raise RuntimeError(f'Regenerated demo differs from recorded output: {name}')
+        checks['demo_outputs_verified'] = 4
+    if args.full:
+        verify_external(checks)
+    checks['verified_at_utc'] = datetime.now(timezone.utc).isoformat()
+    checks['passed'] = True
+    write_json(run / 'verification.json', checks)
+    print(f"Verified {checks['captured_files_verified']} inputs and frozen baseline ({checks['mode']}).")
+
+
+def verify_external(checks):
     calculator, calculator_source = load_calculator()
     bindings, sources, envelopes = load_inputs()
     from prototype.core import context_from_envelope
@@ -132,7 +158,6 @@ def main():
     checks['calculator_source'] = calculator_source
     checks['fixture_reconciliation'] = reconciled
     checks['calculator_cases'] = cases
-    checks['baseline'] = check_baseline()
     # Produce visible missing/zero cases without relabelling captured evidence.
     context = context_from_envelope(envelopes[0], bindings, sources)
     html = []
@@ -142,14 +167,9 @@ def main():
                             result=freeze(result), content_hash='synthetic:no-assessment-content',
                             source_result_ref=digest(result), envelope_ref=f'synthetic:{name}')
         html.append(render_record(name, synthetic, registry, entries)[0])
-    (ROOT / 'output/edge-cases.html').write_text(document('Synthetic missing and zero examples',
+    (run_dir() / 'edge-cases.html').write_text(document('Synthetic missing and zero examples',
         '<p>All-zero identifiers are placeholders. These are isolated display tests, not assessed attempts.</p>' + '\n'.join(html)), encoding='utf-8')
     checks['protected_external_files_unchanged'] = check_protected()
-    checks['verified_at_utc'] = datetime.now(timezone.utc).isoformat()
-    checks['passed'] = True
-    write_json(ROOT / 'evidence/verification.json', checks)
-    print(f"Verified 4 fixtures / 40 metric values, {len(cases)} calculator scenarios, "
-          f"{checks['captured_files_verified']} captured files, {checks['protected_external_files_unchanged']} protected files.")
 
 
 if __name__ == '__main__':

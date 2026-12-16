@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from urllib.parse import urlencode
 from urllib.request import Request, build_opener, ProxyHandler
 
-from connector import ROOT, envelope
+from connector import ROOT, RUNS, envelope
 
 
 def request(token, function, **fields):
@@ -37,10 +37,8 @@ def main():
                                        'exact_corrupted_bytes': True}, 'correct_retry': retry,
               'intended_sha256': hashlib.sha256(intended.encode()).hexdigest(),
               'corrupted_sha256': hashlib.sha256(corrupted.encode()).hexdigest()}
-    output = ROOT / 'evidence/first_delivery_baseline.json'
-    output.parent.mkdir(exist_ok=True)
-    if output.exists():
-        raise RuntimeError('Baseline evidence already exists; choose a fresh evidence path rather than overwrite it')
+    output = RUNS / f'first-delivery-{uuid.uuid4().hex}' / 'results.json'
+    output.parent.mkdir(parents=True)
     output.write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(record, indent=2))
 

@@ -5,6 +5,7 @@ import re
 
 from prototype.demo import ROOT
 from scripts.capture_inputs import write_json
+from scripts.run_output import run_dir
 
 
 def run():
@@ -26,7 +27,7 @@ def run():
     for phase in effort['phases']:
         phase['elapsed_seconds'] = (datetime.fromisoformat(phase['ended_at_utc']) -
                                     datetime.fromisoformat(phase['started_at_utc'])).total_seconds()
-    write_json(evidence / 'effort.json', effort)
+    write_json(run_dir() / 'effort.json', effort)
     phases = '\n'.join(f"| {p['phase']} | {p['elapsed_seconds']:.2f} |" for p in effort['phases'])
     rows = []
     for name, stage in benchmark['stages'].items():
@@ -85,14 +86,14 @@ See `README.md` for commands and `INTERFACE.md` for the provisional version-1 AP
 
 This case supports metric/presentation extensibility only. It does not establish arbitrary assessment-tool/language support, a Moodle plugin, participant understanding, educational benefit, complete game-behaviour verification, numeric rubric scoring or a scheduling improvement. Methodology consolidation remains the report-owning task's work.
 '''
-    (ROOT / 'FINDINGS.md').write_text(text, encoding='utf-8')
-    write_json(evidence / 'visual-qa.json', {
+    (run_dir() / 'FINDINGS.md').write_text(text, encoding='utf-8')
+    write_json(run_dir() / 'visual-qa.json', {
         'status': 'browser_visual_inspection_blocked',
         'reason': 'Browser URL policy disallowed file: protocol; no workaround attempted.',
         'fallback': 'Static balanced-tag, metric-count, state/association text and escaping checks.',
         'limitations': ['Browser layout', 'interactive details disclosure', 'responsive layout'],
     })
-    print('Updated FINDINGS.md from recorded verification, timings and effort.')
+    print('Exported historical FINDINGS.md from recorded verification, timings and effort.')
 
 
 if __name__ == '__main__':

@@ -191,5 +191,5 @@ $manifest = [
 ];
 file_put_contents($taskroot . '/runtime/tokens.json', json_encode($tokens, JSON_PRETTY_PRINT));
 file_put_contents($taskroot . '/runtime/manifest.json', json_encode($manifest, JSON_PRETTY_PRINT));
-file_put_contents($taskroot . '/evidence/seed-manifest.json', json_encode($manifest, JSON_PRETTY_PRINT));
+file_put_contents($taskroot . '/runtime/seed-manifest.json', json_encode($manifest, JSON_PRETTY_PRINT));
 echo json_encode(['course_id' => $course->id, 'bindings' => count($bindings), 'tokens' => 'Written privately; values omitted'], JSON_PRETTY_PRINT) . "\n";

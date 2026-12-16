@@ -12,7 +12,7 @@ from html.parser import HTMLParser
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import Request, build_opener, HTTPCookieProcessor, ProxyHandler
 
-from connector import ROOT, TASK2
+from connector import ROOT, RUNS, TASK2
 
 BASE = 'http://localhost:8081'
 manifest = json.loads((ROOT / 'runtime/student-manifest.json').read_text(encoding='utf-8'))
@@ -115,7 +115,7 @@ class MainExcerpt(HTMLParser):
 class StudentEvidence:
     def __init__(self, suite):
         self.run_id = uuid.uuid4().hex
-        self.folder = ROOT / 'evidence' / f'{suite}-{self.run_id}'
+        self.folder = RUNS / f'{suite}-{self.run_id}'
         self.report = {
             'run_id': self.run_id, 'command': f'python -B scripts/{suite}.py',
             'started_at_utc': datetime.now(timezone.utc).isoformat(),
@@ -128,7 +128,7 @@ class StudentEvidence:
         }
 
     def __enter__(self):
-        self.folder.mkdir()
+        self.folder.mkdir(parents=True)
         return self
 
     def __exit__(self, exc_type, error, traceback):

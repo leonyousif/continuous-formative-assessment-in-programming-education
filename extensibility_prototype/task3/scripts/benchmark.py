@@ -9,7 +9,8 @@ import sys
 from time import perf_counter_ns
 
 from prototype.core import observe, render_card
-from prototype.demo import ROOT, build_registry, scenarios
+from prototype.demo import build_registry, scenarios
+from scripts.run_output import run_dir
 from prototype.configuration import BASELINE, EXTENSIONS
 from scripts.capture_inputs import write_json
 
@@ -120,7 +121,7 @@ def run():
         result['stages'][name]['paired_delta'] = summary(paired)
         print(f"{name}: registry {statistics.median(observed['registry']):.3f} us; "
               f"direct {statistics.median(observed['direct']):.3f} us; paired median delta {statistics.median(paired):.3f} us")
-    write_json(ROOT / 'evidence/benchmark.json', result)
+    write_json(run_dir() / 'benchmark.json', result)
 
 
 if __name__ == '__main__':

@@ -29,5 +29,5 @@ Offline checks do not exercise live Moodle. Only run integration scripts for an 
 
 - Preserve the [v0.1.0 release](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/releases/tag/v0.1.0), tag and history. Keep changes in new commits.
 - Treat archived inputs, evidence and example outputs as read-only during routine work. Preserve byte-level hashes and the repository's Git attributes. Check readers and links before proposing any move or removal.
-- The historical Task 3 `scripts/run_checks.py` rewrites outputs and logs. Use the root command above for routine verification. Run any requested regeneration in a disposable copy and review the differences separately.
+- Run `python -B extensibility_prototype/task3/scripts/run_checks.py` to regenerate and compare registry examples. Keep new reports in ignored `runs/<id>/` directories and private site state in ignored `runtime/` directories.
 - Keep runtime directories, tokens, credentials, database copies, real student data and unpublished thesis files out of Git. Avoid personal machine paths in new code and documentation.

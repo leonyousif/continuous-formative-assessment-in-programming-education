@@ -89,8 +89,8 @@ def main():
         html, values = render_record(label, context, registry, entries)
         records.append(html)
         observations[label] = values
-    output = ROOT / 'output'
-    output.mkdir(exist_ok=True)
+    from scripts.run_output import run_dir
+    output = run_dir()
     name = 'extended' if args.extended else 'baseline'
     (output / f'{name}.html').write_text(document(f'Task 3 — {name} metrics', '\n'.join(records)), encoding='utf-8')
     (output / f'{name}.json').write_text(json.dumps(observations, indent=2) + '\n', encoding='utf-8')

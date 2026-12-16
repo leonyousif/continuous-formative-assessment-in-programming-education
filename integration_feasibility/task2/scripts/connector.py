@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import hashlib
+from functools import cache
+import uuid
 from html import escape
 import json
 from pathlib import Path
@@ -21,6 +23,14 @@ STATES = {
     "available": "Available feedback",
     "error": "Processing error — results are provisional",
 }
+
+
+@cache
+def run_dir():
+    folder = ROOT.parents[1] / "runs" / f"comments-{uuid.uuid4().hex}"
+    folder.mkdir(parents=True)
+    print(f"Comments run: {folder}")
+    return folder
 
 
 class Rejected(ValueError):
@@ -228,7 +238,7 @@ def publish(client, envelope, manifest):
                "binding": envelope["binding_key"], "identity": identity,
                "source_content_hash": binding["content_hash"],
                "verified_at_utc": datetime.now(timezone.utc).isoformat()}
-    evidence = ROOT / "evidence/deliveries"
+    evidence = run_dir() / "deliveries"
     evidence.mkdir(exist_ok=True)
     (evidence / f"{reference}.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
     (evidence / f"{reference}.html").write_text("\n".join(saved_texts), encoding="utf-8")

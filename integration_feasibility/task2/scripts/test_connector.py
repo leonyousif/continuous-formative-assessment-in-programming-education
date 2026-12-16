@@ -14,6 +14,39 @@ class BoundaryTests(unittest.TestCase):
         self.manifest = {"bindings": {"test": {"fixture": "a1", "content_hash": self.result["content_hash"], "identity": self.identity}}}
         self.envelope = make_envelope(self.manifest, "test", "available")
 
+    def test_retry_reads_only_this_runtime_and_preserves_previous_report(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        import connector
+        import extended_experiment as experiment
+
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / 'experiments/moodle-comments'
+            runtime = site / 'runtime'
+            runtime.mkdir(parents=True)
+            (runtime / 'manifest.json').write_text('{}')
+            (runtime / 'tokens.json').write_text('{"connector":"synthetic"}')
+            latest = runtime / 'last-extended-results.json'
+            with (patch('builtins.print'), patch.object(connector, 'ROOT', site), patch.object(experiment, 'ROOT', site),
+                  patch.object(experiment.sys, 'argv', ['experiment', '--retry-failed']),
+                  patch.object(experiment, 'php_state', return_value={}) as snapshot):
+                connector.run_dir.cache_clear()
+                self.addCleanup(connector.run_dir.cache_clear)
+                with self.assertRaisesRegex(SystemExit, 'No prior report'):
+                    experiment.main()
+                previous = connector.run_dir() / 'extended-results.json'
+                data = json.dumps({'cases': [{'case': 'final_database_snapshot', 'outcome': 'fail'}]})
+                previous.write_text(data)
+                latest.write_text(data)
+                connector.run_dir.cache_clear()
+                self.assertFalse(experiment.main())
+                snapshot.assert_called_once_with('snapshot', 'final')
+                current = connector.run_dir() / 'extended-results.json'
+                self.assertEqual(json.loads(current.read_text())['passed'], 1)
+                self.assertEqual(current.read_bytes(), latest.read_bytes())
+                self.assertEqual(previous.read_text(), data)
+
     def test_genuine_result_is_accepted(self):
         validate(self.envelope, self.manifest)
 

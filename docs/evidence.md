@@ -14,7 +14,7 @@ This guide covers the synthetic experiments in [Thesis A v0.1.0](https://github.
 
 ## Files that code reads
 
-Run `python -B scripts/check.py` from the repository root for read-only checks. The [runner](../scripts/check.py) runs 33 tests and checks the two registry manifests. It does not reproduce live deliveries, benchmark results or external source checks.
+Run `python -B scripts/check.py` from the repository root for read-only checks. The [runner](../scripts/check.py) runs the offline suites and checks the two registry manifests. It does not reproduce live deliveries, benchmark results or external source checks.
 
 ### Original connector and Moodle plugin
 
@@ -22,7 +22,7 @@ Paths below start in [Task 2](../integration_feasibility/task2/). The [revision 
 
 - Keep `evidence/analysis/{a1,a2,b1,invalid}.majordomo.json`. The [offline connector tests](../integration_feasibility/task2/scripts/test_connector.py) read a1 and invalid. Both delivery routes and the student checks use the fixture-specific results.
 - Keep `fixtures/*/Task2Sketch.pde` for analysis and seeding. The registry capture also reads these sketches, the four analysis results, `evidence/analysis/provenance.json` and `evidence/final-reconciliation.json`.
-- Keep `evidence/extended-results.json` for retrying failed cases. Retain the [initial failure](../integration_feasibility/task2/evidence/extended-results.initial.json) alongside the [corrected results](../integration_feasibility/task2/evidence/extended-results.json) so reviewers can trace the reporting correction.
+- Retries use the latest private runtime report. Retain the [initial failure](../integration_feasibility/task2/evidence/extended-results.initial.json) alongside the [corrected results](../integration_feasibility/task2/evidence/extended-results.json) so reviewers can trace the reporting correction.
 - Keep delivery receipts, snapshots, synthetic seed records, screenshots and live reports as supporting evidence. Recreating a live test also needs private runtime manifests, database state and credentials. Keep those outside Git.
 
 ### Standalone metric registry
@@ -32,7 +32,7 @@ Paths below start in [Task 3](../extensibility_prototype/task3/).
 - The [input manifest](../extensibility_prototype/task3/inputs/manifest.json) covers ten captured files and two derived files. The [demo](../extensibility_prototype/task3/prototype/demo.py) reads `inputs/bindings.json`, `inputs/envelopes.json` and the four copied analysis results. Preserve these copies independently of Task 2.
 - Keep the entire `evidence/baseline/` directory. Its manifest covers eight archived source, test and output files. The [full verifier](../extensibility_prototype/task3/scripts/verify.py) also compares their active counterparts and checks which extension modules were added. Retain the baseline test log and all five files under `output/` for comparison.
 - The full verifier reads the calculator location and digest from the captured provenance and checks 102 original paths in `evidence/protected-before.json`. The list includes 91 Task 2 paths. Even removing a setup log can affect this historical comparison.
-- The [findings generator](../extensibility_prototype/task3/scripts/write_findings.py) reads `verification.json`, `benchmark.json`, `unit-tests.log` and `effort.json` under `evidence/`. Keep the benchmark samples and chronology. The historical runner rewrites logs and outputs, so use a disposable copy for reruns.
+- The [findings generator](../extensibility_prototype/task3/scripts/write_findings.py) reads `verification.json`, `benchmark.json`, `unit-tests.log` and `effort.json` under `evidence/`. Keep the benchmark samples and chronology. New reports go under `runs/<id>/`. The offline registry runner checks the renderer and compares regenerated examples against the archived files.
 
 ## Candidates for later archival
 

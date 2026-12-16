@@ -23,7 +23,7 @@ from urllib.parse import urlencode
 from urllib.error import HTTPError
 from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
 
-from connector import ROOT, TASK2, envelope
+from connector import ROOT, RUNS, TASK2, envelope
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -72,7 +72,7 @@ class Verification:
         self.report = {'run_id': self.run_id, 'started_at_utc': datetime.now(timezone.utc).isoformat(),
                        'command': 'python -B scripts/test_verification.py', 'python': sys.version.split()[0],
                        'checks': {}, 'boundary_checks': {}, 'failures': []}
-        self.output = ROOT / 'evidence' / ('verification-' + self.run_id + '.json')
+        self.output = RUNS / f'verification-{self.run_id}' / 'results.json'
         self.backup = None
 
     def php_command(self, script):
@@ -94,7 +94,7 @@ class Verification:
         print('PASS ' + name, flush=True)
 
     def save(self):
-        self.output.parent.mkdir(exist_ok=True)
+        self.output.parent.mkdir(parents=True, exist_ok=True)
         self.output.write_text(json.dumps(self.report, indent=2) + '\n', encoding='utf-8')
 
     def request(self, function, *, token=None, worker=0, **fields):

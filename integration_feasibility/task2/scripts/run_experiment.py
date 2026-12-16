@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import json
 import sys
 
-from connector import ROOT, Moodle, RemoteError, Rejected, load_json, make_envelope, publish, attempt_record, feedback_text, render_feedback
+from connector import ROOT, run_dir, Moodle, RemoteError, Rejected, load_json, make_envelope, publish, attempt_record, feedback_text, render_feedback
 
 
 def main():
@@ -83,7 +83,7 @@ def main():
     report = {'executed_at_utc': datetime.now(timezone.utc).isoformat(), 'cases': results,
               'passed': sum(item['outcome'] == 'pass' for item in results),
               'failed': sum(item['outcome'] == 'fail' for item in results)}
-    (ROOT / 'evidence/live-results.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    (run_dir() / 'live-results.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
     print(f"Live cases: {report['passed']} passed, {report['failed']} failed")
     return bool(report['failed'])
 

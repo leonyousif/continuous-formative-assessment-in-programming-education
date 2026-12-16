@@ -39,3 +39,11 @@ function Get-TaskMoodleSource {
     }
     return $source
 }
+
+function New-TaskRunDirectory {
+    param([ValidateSet('prepare', 'install', 'followup')][string]$Purpose)
+    $folder = Join-Path (Split-Path -Parent $PSScriptRoot) ("runs/$Purpose-" + [guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $folder -ErrorAction Stop | Out-Null
+    Write-Host "Run directory: $folder"
+    return $folder
+}

@@ -29,8 +29,9 @@ if (-not $Task2DbExists) {
     if ($LASTEXITCODE -ne 0) { throw 'Creating the isolated Moodle database failed.' }
 }
 if (-not (Test-Path -LiteralPath (Join-Path $Task2Root 'runtime\installed'))) {
-    & $Task2Php -c $Task2PhpIni (Join-Path $PSScriptRoot 'install.php') *> (Join-Path $Task2Root 'evidence\moodle-install.log')
-    if ($LASTEXITCODE -ne 0) { throw 'Moodle installation failed. Inspect evidence/moodle-install.log.' }
+    $run = New-TaskRunDirectory 'install'
+    & $Task2Php -c $Task2PhpIni (Join-Path $PSScriptRoot 'install.php') *> (Join-Path $run 'moodle-install.log')
+    if ($LASTEXITCODE -ne 0) { throw "Moodle installation failed. Inspect $run/moodle-install.log." }
     New-Item -ItemType File -Path (Join-Path $Task2Root 'runtime\installed') | Out-Null
 }
 $Task2PhpRunning = $false

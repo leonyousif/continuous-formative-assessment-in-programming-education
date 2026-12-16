@@ -68,7 +68,7 @@ The [plugin metadata](integration_feasibility/revision_ingestion/plugin/version.
 ## Reproduce the experiments
 
 - [Run fresh analysis](docs/setup.md#rerun-analysis) with the optional Compose profile and authorised local sources. Compare four sketches, 1,032 rule outcomes and 40 metric values.
-- [Review the evidence](docs/evidence.md) for the original comments experiment, plugin checks and standalone registry. Some historical native scripts overwrite results or check unpublished files. Run them only in a disposable copy.
+- [Review the evidence](docs/evidence.md) for the original comments experiment, plugin checks and standalone registry. New experiment reports go under ignored `runs/` directories. Only use native integration scripts with a disposable site.
 - [Install the plugin manually](docs/setup.md#install-on-an-existing-test-site) on a separate test site with synthetic users.
 
 ## Scope and reuse

@@ -55,7 +55,7 @@ python -B scripts/verify_existing.py
 ./scripts/stop_native.ps1
 ```
 
-`verify_existing.py` performs source/identity preflight, recognizes existing deliveries and reconciles all five current/historical result records. It writes `evidence/final-reconciliation.json`. The normal repeat route does not re-run the one-time interruption injection. Failed extended cases can be targeted with `python -B scripts/extended_experiment.py --retry-failed`; preserve the prior evidence before retesting.
+`verify_existing.py` performs source/identity preflight, recognizes existing deliveries and reconciles all five current/historical result records. It writes `runs/comments-<id>/final-reconciliation.json` under the repository root alongside the receipts. The normal repeat route does not re-run the one-time interruption injection. Failed extended cases can be targeted with `python -B scripts/extended_experiment.py --retry-failed`. The retry reads `runtime/last-extended-results.json` from this site. Each run keeps its own report under `runs/`.
 
 ## Evidence
 
