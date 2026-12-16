@@ -25,7 +25,7 @@ This demo replays captured results. It requires no private repositories or host 
 | Goal | Start here |
 | --- | --- |
 | Compare two student attempts | Compare the saved Moodle excerpts for [Attempt 1](integration_feasibility/revision_ingestion/evidence/test_student-fec07b204add4e82ad18c647629fda43/a1_main.html) and [Attempt 2](integration_feasibility/revision_ingestion/evidence/test_student-fec07b204add4e82ad18c647629fda43/a2_default.html). See [what happens when the source changes](integration_feasibility/revision_ingestion/STUDENT_VIEW_FINDINGS.md). |
-| Try a demo without Moodle | Download or clone the repository. Open [extended.html](extensibility_prototype/task3/output/extended.html) locally in a browser, then compare it with [baseline.html](extensibility_prototype/task3/output/baseline.html). The new table displays an existing nesting-depth measurement. |
+| Try a demo without Moodle | Download or clone the repository. Open [extended.html](experiments/metric-registry/output/extended.html) locally in a browser, then compare it with [baseline.html](experiments/metric-registry/output/baseline.html). The new table displays an existing nesting-depth measurement. |
 | Understand why a plugin was needed | The earlier [Moodle comments experiment](integration_feasibility/task2/FEASIBILITY.md) found that the API retained earlier ungraded feedback while the default history page hid it. |
 
 GitHub shows HTML source. The saved Moodle excerpts contain the main page content only. The standalone metric demo renders locally without a server. An interactive attempt history needs an isolated Moodle installation.
@@ -48,7 +48,7 @@ Zita and Majordomo analyse four synthetic Processing sketches, including one wit
 | --- | --- |
 | [Moodle assignment comments](integration_feasibility/task2/) | The original connector sends feedback through Moodle's REST API. Students can see the current feedback on the assignment page. |
 | [Revision-bound feedback](integration_feasibility/revision_ingestion/) | A [Python connector](integration_feasibility/revision_ingestion/scripts/connector.py) sends the result and submission identity to a [Moodle plugin](integration_feasibility/revision_ingestion/plugin/). The plugin checks the assignment, student, attempt, modification time and source hash. It stores feedback separately from grades and marks analysis errors as provisional. |
-| [Metric registry](extensibility_prototype/task3/INTERFACE.md) | A standalone Python demo reads archived results. A [nesting-depth extension](extensibility_prototype/task3/prototype/extensions/nesting_depth.py) registers a metric and a table that displays it. This demo runs independently of Moodle. |
+| [Metric registry](experiments/metric-registry/INTERFACE.md) | A standalone Python demo reads archived results. A [nesting-depth extension](experiments/metric-registry/prototype/extensions/nesting_depth.py) registers a metric and a table that displays it. This demo runs independently of Moodle. |
 
 ## Languages and recorded versions
 

@@ -8,7 +8,7 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTRY = ROOT / "extensibility_prototype/task3"
+REGISTRY = ROOT / "experiments/metric-registry"
 CONNECTOR = ROOT / "integration_feasibility/task2"
 
 

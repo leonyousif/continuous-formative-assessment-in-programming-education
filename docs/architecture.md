@@ -20,7 +20,7 @@ flowchart LR
 
 - The [original experiment](../integration_feasibility/task2/FEASIBILITY.md) used the assignment comments API. Moodle retained ungraded comments that the default history page hid.
 - The [plugin](../integration_feasibility/revision_ingestion/plugin/) stores a separate record for each result. **This is the route the Compose demo runs.** The original experiments used two separate native Moodle installations. Compose needs only one.
-- The [metric registry](../extensibility_prototype/task3/INTERFACE.md) renders static HTML using its own frozen input copies. Its extension displays an existing nesting-depth measurement. It runs outside Moodle.
+- The [metric registry](../experiments/metric-registry/INTERFACE.md) renders static HTML using its own frozen input copies. Its extension displays an existing nesting-depth measurement. It runs outside Moodle.
 
 ## What starts on a new machine
 
