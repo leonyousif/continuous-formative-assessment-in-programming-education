@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 - The [original experiment](../integration_feasibility/task2/FEASIBILITY.md) used the assignment comments API. Moodle retained ungraded comments that the default history page hid.
-- The [plugin](../integration_feasibility/revision_ingestion/plugin/) stores a separate record for each result. **This is the route the Compose demo runs.** The original experiments used two separate native Moodle installations. Compose needs only one.
+- The [plugin](../moodle/local/revisioningest/) stores a separate record for each result. **This is the route the Compose demo runs.** The original experiments used two separate native Moodle installations. Compose needs only one.
 - The [metric registry](../experiments/metric-registry/INTERFACE.md) renders static HTML using its own frozen input copies. Its extension displays an existing nesting-depth measurement. It runs outside Moodle.
 
 ## What starts on a new machine
@@ -76,7 +76,7 @@ sequenceDiagram
 
 [The connector](../integration_feasibility/revision_ingestion/scripts/connector.py) computes a deterministic result ID from the envelope before adding the ID. It then hashes the final UTF-8 JSON bytes for transport. An identical retry returns the existing record. Reusing a key for different content fails.
 
-The [student page](../integration_feasibility/revision_ingestion/plugin/student.php) defaults to the latest attempt. It checks assignment access, the logged-in owner and any marking-workflow release condition. Stale, missing or ambiguous records suppress feedback. A parser failure shows provisional checks without final measurements. Neither route assigns numeric grades in the demo.
+The [student page](../moodle/local/revisioningest/student.php) defaults to the latest attempt. It checks assignment access, the logged-in owner and any marking-workflow release condition. Stale, missing or ambiguous records suppress feedback. A parser failure shows provisional checks without final measurements. Neither route assigns numeric grades in the demo.
 
 ## What the checks establish
 

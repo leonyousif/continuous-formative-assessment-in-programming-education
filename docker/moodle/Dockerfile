@@ -21,7 +21,7 @@ RUN curl -fsSL --retry 3 https://codeload.github.com/moodle/moodle/tar.gz/2df605
 
 FROM runtime
 COPY --from=build /var/www/moodle/ ./
-COPY integration_feasibility/revision_ingestion/plugin/ public/local/revisioningest/
+COPY moodle/local/revisioningest/ public/local/revisioningest/
 COPY integration_feasibility/task2/fixtures/ /demo/task2/fixtures/
 COPY integration_feasibility/task2/evidence/analysis/*.majordomo.json /demo/task2/evidence/analysis/
 COPY integration_feasibility/revision_ingestion/scripts/connector.py /demo/revision/scripts/

@@ -11,8 +11,10 @@
 !integration_feasibility/task2/evidence/analysis/
 !integration_feasibility/task2/evidence/analysis/**
 !integration_feasibility/revision_ingestion/
-!integration_feasibility/revision_ingestion/plugin/
-!integration_feasibility/revision_ingestion/plugin/**
+!moodle/
+!moodle/local/
+!moodle/local/revisioningest/
+!moodle/local/revisioningest/**
 !integration_feasibility/revision_ingestion/scripts/
 !integration_feasibility/revision_ingestion/scripts/connector.py
 **/.env*

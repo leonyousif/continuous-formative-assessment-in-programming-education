@@ -4,7 +4,7 @@ This repository accompanies a thesis on connecting programming feedback to the c
 
 ## Find the relevant component
 
-- [Revision ingestion](integration_feasibility/revision_ingestion/) contains the Moodle plugin, Python delivery scripts and student attempt history. Preserve the checks on student identity, assignment, attempt, timestamp and source hash. The plugin checks freshness at a point in time.
+- [Revision ingestion](integration_feasibility/revision_ingestion/) contains the Python delivery and student tests. The [Moodle plugin](moodle/local/revisioningest/) implements ingestion and student attempt history. Preserve the checks on student identity, assignment, attempt, timestamp and source hash. The plugin checks freshness at a point in time.
 - [Task 2](integration_feasibility/task2/) is the earlier assignment comments experiment. Its fixtures and captured Majordomo results also feed the revision tests.
 - [Task 3](experiments/metric-registry/) is a standalone Python metric registry and HTML demo. Follow the [extension interface](experiments/metric-registry/INTERFACE.md) when adding metrics. Edit the active implementation in `prototype/`, never the frozen baseline.
 

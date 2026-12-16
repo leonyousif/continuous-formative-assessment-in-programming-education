@@ -8,7 +8,9 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK2 = ROOT.parent / 'task2'
-RUNS = ROOT.parents[1] / 'runs'
+PROJECT = ROOT.parents[1]
+PLUGIN = PROJECT / 'moodle/local/revisioningest'
+RUNS = PROJECT / 'runs'
 
 
 def envelope(binding_key, manifest_path=TASK2 / 'runtime/manifest.json'):

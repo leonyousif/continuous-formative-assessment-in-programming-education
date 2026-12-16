@@ -40,7 +40,7 @@ python -B scripts/test_live.py
 python -B -c "import ast,pathlib; [ast.parse(p.read_text(encoding='utf-8')) for p in pathlib.Path('scripts').glob('*.py')]"
 $php = '..\task2\runtime\php\php.exe'
 $ini = '..\task2\runtime\php\php.ini'
-Get-ChildItem -LiteralPath 'plugin','scripts' -Recurse -Filter '*.php' |
+Get-ChildItem -LiteralPath '../../moodle/local/revisioningest','scripts' -Recurse -Filter '*.php' |
     ForEach-Object { & $php -c $ini -l $_.FullName; if ($LASTEXITCODE -ne 0) { throw 'PHP lint failed' } }
 ```
 

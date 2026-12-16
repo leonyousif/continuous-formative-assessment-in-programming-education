@@ -23,7 +23,7 @@ from urllib.parse import urlencode
 from urllib.error import HTTPError
 from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
 
-from connector import ROOT, RUNS, TASK2, envelope
+from connector import PLUGIN, ROOT, RUNS, TASK2, envelope
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -151,7 +151,7 @@ class Verification:
 
     def setup(self):
         # Copy only this prototype's plugin into its own runtime. No core/source edits.
-        shutil.copytree(ROOT / 'plugin', self.installed, dirs_exist_ok=True)
+        shutil.copytree(PLUGIN, self.installed, dirs_exist_ok=True)
         for script in [self.runtime / 'moodle/admin/cli/upgrade.php', ROOT / 'scripts/setup_service.php']:
             cmd = self.php_command(script)
             if script.name == 'upgrade.php':
@@ -468,7 +468,7 @@ class Verification:
         finally:
             if self.canonical is not None:
                 self.external.write_bytes(self.canonical)
-                assert self.external.read_bytes() == (ROOT / 'plugin/classes/external.php').read_bytes()
+                assert self.external.read_bytes() == (PLUGIN / 'classes/external.php').read_bytes()
                 self.report['runtime_instrumentation_removed'] = True
 
     def run(self):

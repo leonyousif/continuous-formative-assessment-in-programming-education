@@ -22,7 +22,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 $destination = Join-Path $env:REVISION_MOODLE_ROOT 'public\local\revisioningest'
 if (!(Test-Path $destination)) { New-Item -ItemType Directory -Path $destination | Out-Null }
-Copy-Item (Join-Path $root 'plugin\*') $destination -Recurse -Force
+Copy-Item (Join-Path $root '..\..\moodle\local\revisioningest\*') $destination -Recurse -Force
 & $php -c $ini (Join-Path $env:REVISION_MOODLE_ROOT 'admin\cli\upgrade.php') --non-interactive
 if ($LASTEXITCODE -ne 0) { throw 'Moodle plugin upgrade failed.' }
 & $php -c $ini (Join-Path $PSScriptRoot 'setup_service.php')
