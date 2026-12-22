@@ -71,6 +71,10 @@ The [plugin metadata](moodle/local/revisioningest/version.php) declares componen
 - [Review the evidence](docs/evidence.md) for the original comments experiment, plugin checks and standalone registry. New experiment reports go under ignored `runs/` directories. Only use native integration scripts with a disposable site.
 - [Install the plugin manually](docs/setup.md#install-on-an-existing-test-site) on a separate test site with synthetic users.
 
+## Citation
+
+**LEON YOUSIF**. *Continuous Formative Assessment in Programming Education* [software]. Use the [citation metadata](CITATION.cff) and include the version you evaluated. Cite the [original thesis snapshot](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/releases/tag/v0.1.0) for the recorded experiments. For a development checkout, record the commit from `git rev-parse HEAD`.
+
 ## Scope and reuse
 
 A student can change a submission after the plugin checks it. The plugin cannot guarantee that the revision stays current through storage or display. The experiments assume a trusted producer and trusted Python extensions. They do not establish learning gains, production scalability or support for graded and group assignments. The staff dashboard belongs to [Majordomo](https://github.com/MQ-EdTech/majordomo).

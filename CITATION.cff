@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this software and include the release tag or commit you used. The original thesis snapshot is v0.1.0."
+type: software
+title: Continuous Formative Assessment in Programming Education
+authors:
+  - family-names: YOUSIF
+    given-names: LEON
+repository-code: https://github.com/leonyousif/continuous-formative-assessment-in-programming-education
+abstract: >-
+  Research software for matching automated programming feedback to Moodle
+  submission attempts. Includes a synthetic Moodle demonstration, a comparison
+  with assignment comments and a standalone metric registry.
+keywords:
+  - formative assessment
+  - programming education
+  - Moodle
+  - reproducibility
