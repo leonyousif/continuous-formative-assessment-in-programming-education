@@ -26,3 +26,5 @@ Use the issue templates for a reproducible bug or a proposal. Include the commit
 | Documentation | Run `python -B scripts/check_docs.py` for tracked Markdown links and images. Preview diagrams on GitHub. Validate citation changes with `cffconvert --validate`. |
 
 Use only disposable synthetic sites for live tests. Avoid broad test discovery in `connector/scripts/` because historical scripts can mutate a running site. Automated agents should also read [AGENTS.md](AGENTS.md).
+
+For the next release, see the [v0.2.0 notes and maintainer checklist](docs/releases/v0.2.0.md).
