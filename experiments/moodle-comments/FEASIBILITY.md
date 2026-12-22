@@ -8,8 +8,8 @@ Use the existing local Majordomo and Moodle copies, with dependency downloads al
 
 ## Inspected baseline and provenance
 
-- Majordomo source: `C:\Users\leony\Desktop\majordomo`; `engine/VERSION` reports **4.5.17** and `.zita-version` pins **v4.2.5**. The Python package metadata is older (4.2.0); it is not used as the application version.
-- Moodle source: `D:\moodle`; `public/version.php` reports **5.2.4 (Build: 20261005)**, core version **2026042004.00**. Its environment matrix requires PHP >=8.3 and PostgreSQL >=16. No root installation config was present when inspected.
+- Majordomo source: `TASK2_MAJORDOMO`; `engine/VERSION` reports **4.5.17** and `.zita-version` pins **v4.2.5**. The Python package metadata is older (4.2.0); it is not used as the application version.
+- Moodle source: `MOODLE_SOURCE`; `public/version.php` reports **5.2.4 (Build: 20261005)**, core version **2026042004.00**. Its environment matrix requires PHP >=8.3 and PostgreSQL >=16. No root installation config was present when inspected.
 - Existing feedback return: Majordomo's `engine/ilearn/upload.py:upload_feedback` already posts feedback to Moodle's grading form, including extracted attemptnumber. Its surrounding iLearn authentication is institution-specific. This experiment investigates an alternative local transfer route; it does not claim to introduce Moodle feedback return for the first time.
 - Cloned dependency after the user's review: `MQ-EdTech/Zita`, tag **v4.2.5**, detached commit **0f479da2b43830195d4d4ae4a805f75e48e636c9**. The upstream tag's instructions and pom confirm Java sources, PMD 7.22.0, Java 11 main target and Java 17 test target. The older instructions in Majordomo's bundled source snapshot disagree; the reviewed clone was used for the build.
 - Source checksums, actual Java/Python versions, JAR checksum and analysis configuration are in [analysis/provenance.json](evidence/analysis/provenance.json). Source inspection did not read Majordomo's private database or credentials.
@@ -27,7 +27,7 @@ The user then approved isolated native runtimes. The successful environment is:
 | Host | Windows 11 build 26200; AMD Ryzen 7 5700X, 8 cores / 16 logical processors; 34,243,227,648 bytes physical memory reported by Windows |
 | PHP | PHP 8.3.36 x64 NTS; official Windows package version 8.3.36-1; task-local extracted runtime; memory_limit 512M, max_input_vars 5000 |
 | PostgreSQL | Installed 18.3 binaries; separate task-local cluster and database `moodle_task2`; TCP 127.0.0.1:55432; 128MB shared_buffers, max_connections 100 |
-| Moodle | Existing local 5.2.4 source copied to `runtime/moodle`; original `D:\moodle` unchanged; separate `runtime/moodledata`; successful CLI installation |
+| Moodle | Existing local 5.2.4 source copied to `runtime/moodle`; original `MOODLE_SOURCE` unchanged; separate `runtime/moodledata`; successful CLI installation |
 | HTTP | PHP built-in development server, single worker; 127.0.0.1:8080; site URL http://localhost:8080 |
 | Test data | One course, two individual file-submission assignments, two students, one teacher, one restricted connector account and one unenrolled account; numeric grading disabled; email disabled |
 
