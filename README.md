@@ -1,5 +1,7 @@
 # Continuous Formative Assessment in Programming Education
 
+[![Offline checks](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/actions/workflows/offline-checks.yml/badge.svg?branch=main)](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/actions/workflows/offline-checks.yml) [![Moodle demo](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/actions/workflows/moodle-demo.yml/badge.svg?branch=main)](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/actions/workflows/moodle-demo.yml)
+
 When a student resubmits code, how can Moodle show which feedback belongs to each attempt? This thesis project tests a Moodle plugin that matches analysis results to a specific submission and hides feedback when the source changes.
 
 **Research snapshot** · [Thesis A v0.1.0](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/releases/tag/v0.1.0) · Individual, ungraded assignments · Synthetic data only
@@ -19,6 +21,16 @@ docker compose exec moodle demo-info
 Use the generated student logins at [localhost:8080](http://localhost:8080). Open the main assignment as `task2a` and select **Programming feedback** to switch between attempts. Run `docker compose exec moodle demo-verify` to check the five results, then `docker compose down` to stop the demo and keep its data.
 
 This demo replays captured results. It requires no private repositories or host language runtimes. See the [setup guide](docs/setup.md) for fresh analysis, configuration and manual test-site installation, and the [architecture diagrams](docs/architecture.md) for the feedback lifecycle.
+
+## What students see
+
+The main assignment opens on Attempt 2. Choosing Attempt 1 retrieves feedback for the earlier submission.
+
+![Programming feedback showing both attempts and the selected second attempt](docs/images/attempt-history.png)
+
+When Zita cannot parse a sketch, the plugin labels the checks provisional and hides final measurements.
+
+![Student feedback showing the provisional warning for a parser error](docs/images/parser-error.png)
 
 ## See the results
 
@@ -43,6 +55,17 @@ The [offline runner](scripts/check.py) runs 23 registry and HTML tests, 13 comme
 ## Architecture
 
 Zita and Majordomo analyse four synthetic Processing sketches, including one with a parser error. Three experiments use the captured results.
+
+```mermaid
+flowchart LR
+    A[Four sketches] --> B[Zita and Majordomo]
+    B --> C[Captured results]
+    C --> D[Python connector]
+    D -->|REST| E[Moodle plugin]
+    F[Submission attempt] -->|Identity and source hash| E
+    E --> G[Student feedback]
+    C --> H[Standalone metric registry]
+```
 
 | Experiment | How it works |
 | --- | --- |
