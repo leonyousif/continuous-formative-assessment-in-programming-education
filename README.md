@@ -81,4 +81,4 @@ A student can change a submission after the plugin checks it. The plugin cannot 
 
 The evidence includes synthetic inputs and selected results, including failed runs. Runtime databases, credentials, tokens, downloaded dependencies and the thesis report are excluded.
 
-This research snapshot has no specified code licence. [Moodle](https://moodle.org/), [Majordomo](https://github.com/MQ-EdTech/majordomo) and [Zita](https://github.com/MQ-EdTech/Zita) are maintained separately.
+This repository has no declared project-wide licence. See [third-party credits and licence status](docs/third-party.md) for Moodle, Majordomo, Zita and the tools used to run the experiments.
