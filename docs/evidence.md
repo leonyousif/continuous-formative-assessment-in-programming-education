@@ -61,7 +61,11 @@ The original run retried a blocked source checkout, built Zita, switched to an i
 
 ## Machine-specific data
 
-Review these files before republishing evidence. Use relative paths or logical source names for new captures.
+The publication review covered the current tracked tree. Thirteen historical files still contain workstation paths, including the original Windows account or workspace location. The paths remain public to preserve the archived bytes and checksum chain. Earlier releases and Git history also retain the original transcripts.
+
+A search for embedded credentials, private key headers, token literals and email addresses found no apparent live credentials. The installer addresses use synthetic .invalid domains. This pattern check cannot rule out every secret. Before attaching logs or screenshots to an issue, remove personal paths, session identifiers and any real student data. Keep local settings, generated credentials, runtime databases and rerun reports outside Git.
+
+Use relative paths or logical source names for new captures. Review these groups before republishing evidence.
 
 - **Task 2** includes local paths in the analysis provenance, archived command diary, native environment report, Moodle installation log, native preparation log and Zita build log.
 - **Revision ingestion** includes paths in the archived PHP lint transcript and the three failed verification reports beginning with `2ef4fe94`, `646f188e` and `a63174e5`. Preserve the failure explanations in the findings.
