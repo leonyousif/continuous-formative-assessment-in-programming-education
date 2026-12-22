@@ -23,6 +23,6 @@ Use the issue templates for a reproducible bug or a proposal. Include the commit
 | PHP | Run `php -n -l path/to/file.php` with PHP 8.3 on each affected file |
 | Moodle, connector or containers | Follow the [demo setup](docs/setup.md), run `docker compose exec moodle demo-verify`, restart and check redelivery with `docker compose exec moodle demo-verify --deliver` |
 | Analysis | Follow [fresh analysis](docs/setup.md#rerun-analysis) with authorised checkouts, or explain which checks were unavailable |
-| Documentation | Check relative links, images and anchors on GitHub. Validate citation changes with `cffconvert --validate`. |
+| Documentation | Run `python -B scripts/check_docs.py` for tracked Markdown links and images. Preview diagrams on GitHub. Validate citation changes with `cffconvert --validate`. |
 
 Use only disposable synthetic sites for live tests. Avoid broad test discovery in `connector/scripts/` because historical scripts can mutate a running site. Automated agents should also read [AGENTS.md](AGENTS.md).
