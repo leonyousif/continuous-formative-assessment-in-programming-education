@@ -173,6 +173,18 @@ def _build_strict_loader_class(yaml_mod: Any) -> type:
                             column=key_col,
                         )
                     )
+                elif key in mapping:
+                    raise _StrictYamlAbort(
+                        ValidationIssue(
+                            code=INVALID_YAML_DOCUMENT,
+                            message=(
+                                f"YAML key {key!r} collides with an existing key of another type; "
+                                "quote string keys explicitly."
+                            ),
+                            line=key_line,
+                            column=key_col,
+                        )
+                    )
                 else:
                     seen_keys[key_identity] = (key_line, key_col)
 
