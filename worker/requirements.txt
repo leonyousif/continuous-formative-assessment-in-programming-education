@@ -1,0 +1,3 @@
+# Worker-specific dependencies.
+# Keep these separate from the repository's standard-library offline checks (scripts/check.py).
+PyYAML>=6.0,<7

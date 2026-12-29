@@ -1,0 +1,20 @@
+# Example Processing assessment pipeline (schema version 1).
+# The worker checks the Moodle claim before any task starts.
+schema_version: 1
+pipeline_id: processing
+revision: 1
+language: processing
+
+tasks:
+  validate:
+    adapter: processing_validator
+    depends_on: []
+  zita:
+    adapter: zita
+    depends_on: [validate]
+  metrics:
+    adapter: processing_metrics
+    depends_on: [validate]
+  derived_rules:
+    adapter: majordomo_rules
+    depends_on: [zita]
