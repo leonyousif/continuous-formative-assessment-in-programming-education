@@ -1,0 +1,33 @@
+# Metadata-only adapter contract registry (schema version 1).
+# Pipeline files reference these adapter names.
+# The worker provides submission.files.v1 for the current verified job only.
+schema_version: 1
+adapters:
+  processing_validator:
+    languages: [processing]
+    requires: [submission.files.v1]
+    produces: [processing.source.v1]
+  zita:
+    languages: [processing]
+    requires: [processing.source.v1]
+    produces: [zita.analysis.v1]
+  processing_metrics:
+    languages: [processing]
+    requires: [processing.source.v1]
+    produces: [processing.metrics.v1]
+  majordomo_rules:
+    languages: [processing]
+    requires: [zita.analysis.v1]
+    produces: [majordomo.rules.v1]
+  python_validator:
+    languages: [python]
+    requires: [submission.files.v1]
+    produces: [python.source.v1]
+  ruff:
+    languages: [python]
+    requires: [python.source.v1]
+    produces: [ruff.diagnostics.v1]
+  python_ast:
+    languages: [python]
+    requires: [python.source.v1]
+    produces: [python.ast_metrics.v1]

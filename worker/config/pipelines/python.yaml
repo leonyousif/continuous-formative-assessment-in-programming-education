@@ -1,0 +1,17 @@
+# Example Python assessment pipeline (schema version 1).
+# File validation allows source with syntax errors through.
+schema_version: 1
+pipeline_id: python
+revision: 1
+language: python
+
+tasks:
+  validate:
+    adapter: python_validator
+    depends_on: []
+  lint:
+    adapter: ruff
+    depends_on: [validate]
+  metrics:
+    adapter: python_ast
+    depends_on: [validate]
