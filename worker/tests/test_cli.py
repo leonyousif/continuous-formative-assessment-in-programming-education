@@ -135,6 +135,44 @@ class CliTests(unittest.TestCase):
         self.assertEqual(stdout.getvalue(), "")
         self.assertIn("CONFIG_READ_ERROR", stderr.getvalue())
 
+    def test_cli_reports_malformed_yaml_scalars_and_nul_without_traceback(self) -> None:
+        cases = {
+            "invalid_timestamp": (
+                "schema_version: 1\nrevision: 2026-02-30\n",
+                "INVALID_YAML_DOCUMENT",
+                "line 2, col 11",
+                "2026-02-30",
+            ),
+            "invalid_int_tag": (
+                "schema_version: 1\nrevision: !!int nope\n",
+                "INVALID_YAML_DOCUMENT",
+                "line 2, col 11",
+                "nope",
+            ),
+            "embedded_nul": (
+                "schema_version: 1\nrevision: 1\x00\n",
+                "YAML_SYNTAX_ERROR",
+                "line 2, col 12",
+                "#x0000",
+            ),
+        }
+        with tempfile.TemporaryDirectory() as tmpdir:
+            for label, (content, expected_code, expected_loc, expected_detail) in cases.items():
+                with self.subTest(case=label):
+                    bad_path = Path(tmpdir) / f"{label}.yaml"
+                    bad_path.write_text(content, encoding="utf-8")
+
+                    result = self._run_cli("validate", str(bad_path))
+
+                    self.assertEqual(result.returncode, 1)
+                    self.assertEqual(result.stdout, "")
+                    self.assertNotIn("Traceback", result.stderr)
+                    self.assertIn("Configuration load failed", result.stderr)
+                    self.assertIn(str(bad_path), result.stderr)
+                    self.assertIn(expected_code, result.stderr)
+                    self.assertIn(expected_loc, result.stderr)
+                    self.assertIn(expected_detail, result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
