@@ -1,85 +1,66 @@
-# Architecture and feedback lifecycle
+# Architecture and component boundaries
 
-A student can submit the same sketch twice or submit identical code in two assignments. A source hash alone cannot tell those submissions apart. The plugin combines a hash with Moodle's assignment, student and attempt identifiers so a learner can select the right feedback.
+This repository contains two production components on `main`: the Moodle revision-bound ingestion plugin ([`moodle/local/revisioningest/`](../moodle/local/revisioningest/)) and the declarative assessment worker pipeline validator ([`worker/`](../worker/README.md)).
 
-## Three experiments
+## System overview
+
+A student can submit the same sketch twice or submit identical code across two assignments; a source hash alone cannot distinguish those submissions. The Moodle plugin combines a SHA-256 content hash with Moodle's course, course-module, assignment, user, submission, attempt number and modification timestamp so each learner sees feedback bound to the right attempt.
 
 ```mermaid
 flowchart LR
-    S[Four synthetic Processing sketches] --> Z[Zita]
-    Z --> M[Majordomo rules and metrics]
-    M --> A[Captured analysis JSON]
-    A --> C[Original comments connector]
-    C --> H[Moodle assignment comments]
-    A --> R[Revision connector]
-    R --> P[Local Moodle plugin]
-    P --> V[Student attempt history]
-    A --> I[Archived registry inputs]
-    I --> T[Standalone HTML demo]
-```
-
-- The [original experiment](../experiments/moodle-comments/FEASIBILITY.md) used the assignment comments API. Moodle retained ungraded comments that the default history page hid.
-- The [plugin](../moodle/local/revisioningest/) stores a separate record for each result. **This is the route the Compose demo runs.** The original experiments used two separate native Moodle installations. Compose needs only one.
-- The [metric registry](../experiments/metric-registry/INTERFACE.md) renders static HTML using its own frozen input copies. Its extension displays an existing nesting-depth measurement. It runs outside Moodle.
-
-## What starts on a new machine
-
-```mermaid
-flowchart TB
-    B[Browser on localhost] --> W[Apache and Moodle]
-    subgraph Web container
-        W --> P[Revision ingestion plugin]
-        S[CLI fixture seeder] --> W
-        S --> F[Local submission bindings]
-        F --> C[Python connector]
-        J[Captured JSON] --> C
-        C -->|REST put and verify| P
+    subgraph Worker ["Assessment Worker (worker/)"]
+        P[Pipeline YAML] --> L[Strict YAML Loader]
+        R[Adapter Registry YAML] --> L
+        L --> V[Schema & Contract Validator]
+        V --> G[Deterministic DAG Layers]
     end
-    P --> DB[(PostgreSQL)]
-    W --> DB
-    W --> D[(Moodle data)]
-    subgraph Optional analysis profile
-        U[Authorised pinned Git sources] --> Z[Build Zita and run Majordomo]
-        Z --> X[Compare with archived results]
-        X --> O[Local run report]
+
+    subgraph Moodle ["Moodle Local Plugin (local_revisioningest)"]
+        API["REST API: put / verify"] --> REV["revision::check()"]
+        REV --> DB[(local_revisioningest_result)]
+        STU["student.php + student_view"] --> REV
+        DB --> STU
     end
 ```
 
-The web port is bound to loopback. PostgreSQL has no published host port. Named volumes keep database files, the database password, Moodle files and private demo state across container recreation. The web service token belongs to the connector. Students sign in with ordinary Moodle sessions.
+*(Note: Runtime adapter execution and automated Moodle queue polling are planned for subsequent releases; the current worker package provides static YAML, schema, contract and DAG validation only.)*
 
-The seeder creates two individual, ungraded assignments and records the IDs Moodle actually allocated. Five bindings reuse four captured fixtures. Students A and B submit to the main assignment, A reopens it for a second attempt, and each student also submits to the second assignment. Student B's second-assignment sketch contains a parser error.
-
-## Delivery and display
+## Moodle delivery and display lifecycle
 
 ```mermaid
 sequenceDiagram
-    participant C as Python connector
-    participant P as Moodle plugin
-    participant D as Moodle database and files
+    participant C as Authenticated producer
+    participant P as local_revisioningest
+    participant D as Moodle DB and File API
     participant S as Student
     C->>P: put(envelope, payloadsha256)
-    P->>P: Check digest, schema, tool versions and capability
+    P->>P: Check SHA-256 digest, schema, versions and capability
     P->>D: Match assignment, student, attempt, timestamp and source hash
     alt Current revision
-        P->>D: Lock result ID and store or recognise identical delivery
+        P->>D: Acquire per-result lock; store or recognise identical delivery
         P-->>C: stored or existing
         C->>P: verify(resultkey)
         P->>D: Recheck revision and stored digest
-        P-->>C: Status and original envelope
+        P-->>C: status and original envelope
     else Stale or unverifiable
         P-->>C: Reject delivery
     end
     S->>P: Open Programming feedback
     P->>D: Select logged-in student's attempt and recheck revision
-    P-->>S: Visible rules and measurements, or a status
+    P-->>S: Visible rules and measurements, or status notice
 ```
 
-[The connector](../connector/scripts/connector.py) computes a deterministic result ID from the envelope before adding the ID. It then hashes the final UTF-8 JSON bytes for transport. An identical retry returns the existing record. Reusing a key for different content fails.
+- [`classes/external.php`](../moodle/local/revisioningest/classes/external.php): Validates `payloadsha256`, decodes the JSON envelope, enforces `local/revisioningest:exchange`, checks current revision freshness, acquires a per-result Moodle lock, and stores or verifies records idempotently.
+- [`classes/revision.php`](../moodle/local/revisioningest/classes/revision.php): Performs point-in-time verification against Moodle's assignment, submission record and stored `.pde` file content hashes.
+- [`classes/student_view.php`](../moodle/local/revisioningest/classes/student_view.php) and [`student.php`](../moodle/local/revisioningest/student.php): Default to the logged-in student's latest attempt, enforce assignment access and marking-workflow release checks, project only allowlisted display fields, hide stale/malformed/conflicting records, and label parser failures as provisional without final measurements.
 
-The [student page](../moodle/local/revisioningest/student.php) defaults to the latest attempt. It checks assignment access, the logged-in owner and any marking-workflow release condition. Stale, missing or ambiguous records suppress feedback. A parser failure shows provisional checks without final measurements. Neither route assigns numeric grades in the demo.
+## Assessment worker pipeline validation
 
-## What the checks establish
+The [`worker/pipeline/`](../worker/pipeline/) package parses declarative v1 pipeline and adapter-contract YAML files as plain data only (rejecting unsafe tags, merge keys, duplicate keys, recursive aliases and executable command fields), enforces typed versioned input/output contract bindings across direct dependencies, detects cycles, and computes deterministic concurrent execution layers via `graphlib.TopologicalSorter`. See [`worker/README.md`](../worker/README.md) for the module breakdown and contract rules.
 
-A digest detects byte changes. The plugin still trusts the producer to provide truthful analysis and the intended student-visible rules. The result lock serialises plugin writers only. A student can change a submission after validation or after the page loads.
+## Boundaries and limits
 
-The optional analysis profile compares four new results with the archive. It does not publish the new results to Moodle. This keeps delivery replay and analysis reproducibility independently testable. See [setup](setup.md) for the commands and [evidence](evidence.md) for the original claims and their limits.
+- **Point-in-time freshness:** `revision::check()` observes submission state at check time; Moodle submission writers do not share the plugin's per-result lock, so a submission can change between validation and storage or after page load.
+- **Trusted producer:** `payloadsha256` detects byte corruption in transit or storage against an independently retained digest; it does not prove that an authenticated producer ran truthful analysis.
+- **Assignment scope:** Individual, ungraded assignments only; group submissions and numeric grades are explicitly rejected.
+- **Research history:** The synthetic Docker demo, replay connector, Thesis A experiments and archived evidence are maintained on the [`testing` branch](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/tree/testing) and the [Thesis A `v0.1.0` release](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/releases/tag/v0.1.0). See [installation and setup](setup.md) for deployment steps.
