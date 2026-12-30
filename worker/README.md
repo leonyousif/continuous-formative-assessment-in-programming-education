@@ -141,7 +141,7 @@ In-memory Python dictionaries can also be validated without reading YAML files v
 
 ## Testing
 
-Run the worker unit tests explicitly from the repository root:
+Automated test suites reside on the `testing` integration branch. From a `testing` checkout at the repository root, run the worker unit tests explicitly:
 
 ```sh
 python -B -m unittest discover -s worker/tests -v
