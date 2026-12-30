@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "sync_paths": [
+    ".gitattributes",
+    ".gitignore",
+    "CITATION.cff",
+    "moodle/local/revisioningest/**",
+    "worker/__init__.py",
+    "worker/__main__.py",
+    "worker/cli.py",
+    "worker/README.md",
+    "worker/requirements.txt",
+    "worker/config/**",
+    "worker/pipeline/**",
+    "docs/images/attempt-history.png",
+    "docs/images/parser-error.png",
+    ".github/ISSUE_TEMPLATE/bug_report.md",
+    ".github/ISSUE_TEMPLATE/feature_request.md",
+    "scripts/check_docs.py"
+  ],
+  "exclude_patterns": [
+    "**/tests/**",
+    "**/test_*.py",
+    "**/*_test.py",
+    "**/__pycache__/**",
+    "**/fixtures/**",
+    "**/evidence/**",
+    "**/runs/**",
+    "**/runtime/**"
+  ],
+  "main_only_paths": [
+    "README.md",
+    "docs/architecture.md",
+    "docs/setup.md",
+    "docs/third-party.md",
+    ".github/pull_request_template.md",
+    ".github/workflows/production-checks.yml"
+  ],
+  "forbidden_on_main": [
+    "worker/tests/**",
+    "connector/**",
+    "experiments/**",
+    "docker/**",
+    "compose.yaml",
+    ".dockerignore",
+    ".env.example",
+    "scripts/check.py",
+    "scripts/native-env.ps1",
+    "scripts/promote_release.py",
+    "scripts/verify_release_candidate.py",
+    "scripts/test_release_tooling.py",
+    "release/**",
+    "docs/evidence.md",
+    "docs/releases/**",
+    ".github/workflows/offline-checks.yml",
+    ".github/workflows/moodle-demo.yml",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "TESTING.md"
+  ]
+}
