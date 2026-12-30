@@ -2,15 +2,16 @@ name: Offline checks
 
 on:
   pull_request:
+    branches: [testing]
   push:
-    branches: [main]
+    branches: [testing]
 
 permissions:
   contents: read
 
 jobs:
   python:
-    name: Python 3.14 tests and evidence checks
+    name: Python 3.14 baseline tests and evidence checks
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -29,6 +30,30 @@ jobs:
           python -B experiments/metric-registry/scripts/run_checks.py
           python -B experiments/metric-registry/scripts/run_checks.py
           test "$(find runs -name checks.json | wc -l)" -eq 2
+          test -z "$(git status --porcelain)"
+
+  worker:
+    name: Python 3.14 worker tests and pipeline validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14'
+      - name: Install worker dependencies
+        run: python -m pip install --disable-pip-version-check -r worker/requirements.txt
+      - name: Run worker unit tests
+        run: python -B -m unittest discover -s worker/tests -v
+      - name: Validate bundled example pipelines
+        run: |
+          python -B -m worker validate worker/config/pipelines/processing.yaml
+          python -B -m worker validate worker/config/pipelines/python.yaml
+      - name: Confirm clean checkout
+        run: |
+          git diff --check
           test -z "$(git status --porcelain)"
 
   php:

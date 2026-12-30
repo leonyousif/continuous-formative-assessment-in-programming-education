@@ -2,8 +2,9 @@ name: Moodle demo
 
 on:
   pull_request:
+    branches: [testing]
   push:
-    branches: [main]
+    branches: [testing]
   workflow_dispatch:
     inputs:
       analysis:
@@ -63,7 +64,7 @@ jobs:
 
   analysis:
     name: Compare fresh analysis with archived results
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.analysis
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/testing' && inputs.analysis
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

@@ -1,6 +1,6 @@
 # Continuous Formative Assessment in Programming Education
 
-[![Offline checks](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/actions/workflows/offline-checks.yml/badge.svg?branch=main)](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/actions/workflows/offline-checks.yml) [![Moodle demo](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/actions/workflows/moodle-demo.yml/badge.svg?branch=main)](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/actions/workflows/moodle-demo.yml)
+[![Offline checks](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/actions/workflows/offline-checks.yml/badge.svg?branch=testing)](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/actions/workflows/offline-checks.yml) [![Moodle demo](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/actions/workflows/moodle-demo.yml/badge.svg?branch=testing)](https://github.com/leonyousif/continuous-formative-assessment-in-programming-education/actions/workflows/moodle-demo.yml)
 
 When a student resubmits code, how can Moodle show which feedback belongs to each attempt? This thesis project tests a Moodle plugin that matches analysis results to a specific submission and hides feedback when the source changes.
 
@@ -51,6 +51,15 @@ python -B scripts/check.py
 ```
 
 The [offline runner](scripts/check.py) runs 23 registry and HTML tests, 13 comments and analysis tests and two offline revision tests. It also verifies 12 input checksums and eight frozen baseline files.
+
+To run the [assessment worker](worker/README.md) unit tests and validate the bundled example pipelines, install its dependencies in an isolated Python 3.14 environment:
+
+```sh
+python -m pip install -r worker/requirements.txt
+python -B -m unittest discover -s worker/tests -v
+python -B -m worker validate worker/config/pipelines/processing.yaml
+python -B -m worker validate worker/config/pipelines/python.yaml
+```
 
 ## Architecture
 
